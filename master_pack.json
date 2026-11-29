@@ -1,0 +1,1351 @@
+{
+  "mock_tests": {
+    "English": {
+      "Mock Test 1": [
+        {
+          "question": "Neither the principal nor the teachers _____ present at the meeting.",
+          "options": [
+            "was",
+            "were",
+            "is",
+            "has been"
+          ],
+          "answer": "were",
+          "subject": "English"
+        },
+        {
+          "question": "Each of the students _____ given a certificate of participation.",
+          "options": [
+            "were",
+            "are",
+            "was",
+            "have been"
+          ],
+          "answer": "was",
+          "subject": "English"
+        },
+        {
+          "question": "She has been living in Bhubaneswar _____ 2018.",
+          "options": [
+            "for",
+            "from",
+            "since",
+            "by"
+          ],
+          "answer": "since",
+          "subject": "English"
+        },
+        {
+          "question": "The jury _____ divided in their opinions regarding the verdict.",
+          "options": [
+            "was",
+            "were",
+            "is",
+            "has"
+          ],
+          "answer": "were",
+          "subject": "English"
+        },
+        {
+          "question": "He is senior _____ me by three years.",
+          "options": [
+            "than",
+            "from",
+            "to",
+            "over"
+          ],
+          "answer": "to",
+          "subject": "English"
+        },
+        {
+          "question": "Hardly had he reached the station _____ the train departed.",
+          "options": [
+            "than",
+            "when",
+            "then",
+            "while"
+          ],
+          "answer": "when",
+          "subject": "English"
+        },
+        {
+          "question": "No sooner did the bell ring _____ the students rushed out of the classroom.",
+          "options": [
+            "when",
+            "then",
+            "than",
+            "before"
+          ],
+          "answer": "than",
+          "subject": "English"
+        },
+        {
+          "question": "If I _____ a bird, I would fly across the sky.",
+          "options": [
+            "am",
+            "was",
+            "were",
+            "had been"
+          ],
+          "answer": "were",
+          "subject": "English"
+        },
+        {
+          "question": "She prefers coffee _____ tea.",
+          "options": [
+            "than",
+            "over",
+            "to",
+            "from"
+          ],
+          "answer": "to",
+          "subject": "English"
+        },
+        {
+          "question": "The quality of these mangoes _____ not good.",
+          "options": [
+            "are",
+            "were",
+            "is",
+            "have been"
+          ],
+          "answer": "is",
+          "subject": "English"
+        },
+        {
+          "question": "He abstained _____ voting in the recent election.",
+          "options": [
+            "of",
+            "from",
+            "with",
+            "at"
+          ],
+          "answer": "from",
+          "subject": "English"
+        },
+        {
+          "question": "The patient had died before the doctor _____.",
+          "options": [
+            "arrives",
+            "had arrived",
+            "arrived",
+            "was arriving"
+          ],
+          "answer": "arrived",
+          "subject": "English"
+        },
+        {
+          "question": "One of my friends _____ going to London next week.",
+          "options": [
+            "are",
+            "were",
+            "is",
+            "have"
+          ],
+          "answer": "is",
+          "subject": "English"
+        },
+        {
+          "question": "Bread and butter _____ his only food.",
+          "options": [
+            "are",
+            "is",
+            "were",
+            "have been"
+          ],
+          "answer": "is",
+          "subject": "English"
+        },
+        {
+          "question": "You must abide _____ the rules of the organization.",
+          "options": [
+            "with",
+            "to",
+            "by",
+            "in"
+          ],
+          "answer": "by",
+          "subject": "English"
+        },
+        {
+          "question": "He is accused _____ stealing a gold watch.",
+          "options": [
+            "for",
+            "with",
+            "of",
+            "by"
+          ],
+          "answer": "of",
+          "subject": "English"
+        },
+        {
+          "question": "Work hard lest you _____ fail.",
+          "options": [
+            "will",
+            "would",
+            "should",
+            "might"
+          ],
+          "answer": "should",
+          "subject": "English"
+        },
+        {
+          "question": "By the end of next month, she _____ her project.",
+          "options": [
+            "will finish",
+            "will have finished",
+            "finishes",
+            "finished"
+          ],
+          "answer": "will have finished",
+          "subject": "English"
+        },
+        {
+          "question": "He is good _____ mathematics.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "with"
+          ],
+          "answer": "at",
+          "subject": "English"
+        },
+        {
+          "question": "The news _____ too good to be true.",
+          "options": [
+            "are",
+            "were",
+            "is",
+            "have been"
+          ],
+          "answer": "is",
+          "subject": "English"
+        },
+        {
+          "question": "I look forward to _____ you soon.",
+          "options": [
+            "meet",
+            "meeting",
+            "met",
+            "have met"
+          ],
+          "answer": "meeting",
+          "subject": "English"
+        },
+        {
+          "question": "She is married _____ a famous cardiologist.",
+          "options": [
+            "with",
+            "by",
+            "to",
+            "from"
+          ],
+          "answer": "to",
+          "subject": "English"
+        },
+        {
+          "question": "Unless you _____ hard, you will not succeed.",
+          "options": [
+            "don't work",
+            "work",
+            "worked",
+            "will work"
+          ],
+          "answer": "work",
+          "subject": "English"
+        },
+        {
+          "question": "The furniture in this room _____ very expensive.",
+          "options": [
+            "are",
+            "were",
+            "is",
+            "have been"
+          ],
+          "answer": "is",
+          "subject": "English"
+        },
+        {
+          "question": "He died _____ cholera last year.",
+          "options": [
+            "from",
+            "with",
+            "of",
+            "by"
+          ],
+          "answer": "of",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the synonym of 'PRAGMATIC':",
+          "options": [
+            "Idealistic",
+            "Practical",
+            "Theoretical",
+            "Vague"
+          ],
+          "answer": "Practical",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the synonym of 'BENEVOLENT':",
+          "options": [
+            "Cruel",
+            "Kind",
+            "Selfish",
+            "Greedy"
+          ],
+          "answer": "Kind",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the synonym of 'EPHEMERAL':",
+          "options": [
+            "Permanent",
+            "Eternal",
+            "Short-lived",
+            "Strong"
+          ],
+          "answer": "Short-lived",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the synonym of 'CANDID':",
+          "options": [
+            "Deceitful",
+            "Frank",
+            "Secretive",
+            "Rude"
+          ],
+          "answer": "Frank",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the synonym of 'DILIGENT':",
+          "options": [
+            "Lazy",
+            "Hardworking",
+            "Careless",
+            "Slow"
+          ],
+          "answer": "Hardworking",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the synonym of 'OBSOLETE':",
+          "options": [
+            "Modern",
+            "Outdated",
+            "Useful",
+            "Fresh"
+          ],
+          "answer": "Outdated",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the synonym of 'METICULOUS':",
+          "options": [
+            "Careless",
+            "Careful and precise",
+            "Hasty",
+            "Reckless"
+          ],
+          "answer": "Careful and precise",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the synonym of 'UBIQUITOUS':",
+          "options": [
+            "Rare",
+            "Scarce",
+            "Omnipresent",
+            "Hidden"
+          ],
+          "answer": "Omnipresent",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the synonym of 'LOQUACIOUS':",
+          "options": [
+            "Silent",
+            "Talkative",
+            "Shy",
+            "Reserved"
+          ],
+          "answer": "Talkative",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the synonym of 'MITIGATE':",
+          "options": [
+            "Aggravate",
+            "Lessen",
+            "Increase",
+            "Worsen"
+          ],
+          "answer": "Lessen",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the antonym of 'ABUNDANT':",
+          "options": [
+            "Plentiful",
+            "Scarce",
+            "Ample",
+            "Rich"
+          ],
+          "answer": "Scarce",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the antonym of 'OPTIMISTIC':",
+          "options": [
+            "Hopeful",
+            "Positive",
+            "Pessimistic",
+            "Cheerful"
+          ],
+          "answer": "Pessimistic",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the antonym of 'TRANSPARENT':",
+          "options": [
+            "Clear",
+            "Lucid",
+            "Opaque",
+            "Bright"
+          ],
+          "answer": "Opaque",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the antonym of 'ARROGANT':",
+          "options": [
+            "Proud",
+            "Humble",
+            "Haughty",
+            "Boastful"
+          ],
+          "answer": "Humble",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the antonym of 'HOSTILE':",
+          "options": [
+            "Unfriendly",
+            "Aggressive",
+            "Friendly",
+            "Bitter"
+          ],
+          "answer": "Friendly",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the antonym of 'FERTILE':",
+          "options": [
+            "Productive",
+            "Barren",
+            "Rich",
+            "Lush"
+          ],
+          "answer": "Barren",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the antonym of 'AMBIGUOUS':",
+          "options": [
+            "Vague",
+            "Unclear",
+            "Explicit",
+            "Doubtful"
+          ],
+          "answer": "Explicit",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the antonym of 'RELUCTANT':",
+          "options": [
+            "Unwilling",
+            "Hesitant",
+            "Eager",
+            "Averse"
+          ],
+          "answer": "Eager",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the antonym of 'FRAGILE':",
+          "options": [
+            "Delicate",
+            "Brittle",
+            "Sturdy",
+            "Weak"
+          ],
+          "answer": "Sturdy",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the antonym of 'EXPAND':",
+          "options": [
+            "Enlarge",
+            "Contract",
+            "Stretch",
+            "Grow"
+          ],
+          "answer": "Contract",
+          "subject": "English"
+        },
+        {
+          "question": "What does the idiom 'Once in a blue moon' mean?",
+          "options": [
+            "Very frequently",
+            "Very rarely",
+            "Every night",
+            "Never"
+          ],
+          "answer": "Very rarely",
+          "subject": "English"
+        },
+        {
+          "question": "What does 'To spill the beans' mean?",
+          "options": [
+            "To cook food",
+            "To waste money",
+            "To reveal a secret",
+            "To make a mess"
+          ],
+          "answer": "To reveal a secret",
+          "subject": "English"
+        },
+        {
+          "question": "What does 'A piece of cake' mean?",
+          "options": [
+            "A very difficult task",
+            "A delicious dessert",
+            "A very easy task",
+            "A small portion"
+          ],
+          "answer": "A very easy task",
+          "subject": "English"
+        },
+        {
+          "question": "What does 'Burn the midnight oil' mean?",
+          "options": [
+            "To waste fuel",
+            "To study or work late at night",
+            "To start a fire",
+            "To sleep early"
+          ],
+          "answer": "To study or work late at night",
+          "subject": "English"
+        },
+        {
+          "question": "What does 'Bite the bullet' mean?",
+          "options": [
+            "To eat quickly",
+            "To face a difficult situation bravely",
+            "To shoot a gun",
+            "To run away"
+          ],
+          "answer": "To face a difficult situation bravely",
+          "subject": "English"
+        },
+        {
+          "question": "What does 'Under the weather' mean?",
+          "options": [
+            "Feeling slightly unwell",
+            "Walking in the rain",
+            "Enjoying good weather",
+            "Being outdoors"
+          ],
+          "answer": "Feeling slightly unwell",
+          "subject": "English"
+        },
+        {
+          "question": "What does 'Hit the nail on the head' mean?",
+          "options": [
+            "To get hurt",
+            "To do or say something exactly right",
+            "To build furniture",
+            "To miss the target"
+          ],
+          "answer": "To do or say something exactly right",
+          "subject": "English"
+        },
+        {
+          "question": "What does 'Break the ice' mean?",
+          "options": [
+            "To freeze water",
+            "To initiate a conversation in an awkward situation",
+            "To cause a fight",
+            "To end a friendship"
+          ],
+          "answer": "To initiate a conversation in an awkward situation",
+          "subject": "English"
+        },
+        {
+          "question": "What does 'A blessing in disguise' mean?",
+          "options": [
+            "A hidden curse",
+            "Something that seems bad at first but turns out good",
+            "A religious ceremony",
+            "An obvious gift"
+          ],
+          "answer": "Something that seems bad at first but turns out good",
+          "subject": "English"
+        },
+        {
+          "question": "What does 'Cost an arm and a leg' mean?",
+          "options": [
+            "To be very cheap",
+            "To be very expensive",
+            "To cause an injury",
+            "To be free"
+          ],
+          "answer": "To be very expensive",
+          "subject": "English"
+        },
+        {
+          "question": "What does 'Let the cat out of the bag' mean?",
+          "options": [
+            "To adopt a pet",
+            "To accidentally reveal a secret",
+            "To lose something",
+            "To be careless"
+          ],
+          "answer": "To accidentally reveal a secret",
+          "subject": "English"
+        },
+        {
+          "question": "What does 'At the eleventh hour' mean?",
+          "options": [
+            "At 11 AM",
+            "At the very last moment",
+            "Very early",
+            "On time"
+          ],
+          "answer": "At the very last moment",
+          "subject": "English"
+        },
+        {
+          "question": "What does 'Cry over spilt milk' mean?",
+          "options": [
+            "To waste food",
+            "To regret something that cannot be undone",
+            "To be very hungry",
+            "To clean up a mess"
+          ],
+          "answer": "To regret something that cannot be undone",
+          "subject": "English"
+        },
+        {
+          "question": "What does 'In hot water' mean?",
+          "options": [
+            "Taking a warm bath",
+            "In serious trouble",
+            "Feeling comfortable",
+            "Cooking dinner"
+          ],
+          "answer": "In serious trouble",
+          "subject": "English"
+        },
+        {
+          "question": "What does 'Call it a day' mean?",
+          "options": [
+            "To start working",
+            "To stop working for the day",
+            "To name a day",
+            "To wake up early"
+          ],
+          "answer": "To stop working for the day",
+          "subject": "English"
+        },
+        {
+          "question": "One who loves mankind:",
+          "options": [
+            "Misanthrope",
+            "Philanthropist",
+            "Optimist",
+            "Altruist"
+          ],
+          "answer": "Philanthropist",
+          "subject": "English"
+        },
+        {
+          "question": "A person who does not believe in the existence of God:",
+          "options": [
+            "Theist",
+            "Atheist",
+            "Agnostic",
+            "Fanatic"
+          ],
+          "answer": "Atheist",
+          "subject": "English"
+        },
+        {
+          "question": "A life history of a person written by himself:",
+          "options": [
+            "Biography",
+            "Autobiography",
+            "Memoir",
+            "Chronicle"
+          ],
+          "answer": "Autobiography",
+          "subject": "English"
+        },
+        {
+          "question": "A speech delivered without any previous preparation:",
+          "options": [
+            "Oration",
+            "Extempore",
+            "Soliloquy",
+            "Monologue"
+          ],
+          "answer": "Extempore",
+          "subject": "English"
+        },
+        {
+          "question": "One who knows everything:",
+          "options": [
+            "Omnipotent",
+            "Omnipresent",
+            "Omniscient",
+            "Invincible"
+          ],
+          "answer": "Omniscient",
+          "subject": "English"
+        },
+        {
+          "question": "A place where birds are kept:",
+          "options": [
+            "Apiary",
+            "Aviary",
+            "Aquarium",
+            "Sanctuary"
+          ],
+          "answer": "Aviary",
+          "subject": "English"
+        },
+        {
+          "question": "A medicine that counteracts the effect of poison:",
+          "options": [
+            "Antibiotic",
+            "Antidote",
+            "Antiseptic",
+            "Analgesic"
+          ],
+          "answer": "Antidote",
+          "subject": "English"
+        },
+        {
+          "question": "One who can use both hands equally well:",
+          "options": [
+            "Ambiguous",
+            "Ambidextrous",
+            "Ambivalent",
+            "Amphibious"
+          ],
+          "answer": "Ambidextrous",
+          "subject": "English"
+        },
+        {
+          "question": "A government by the people, of the people, and for the people:",
+          "options": [
+            "Autocracy",
+            "Monarchy",
+            "Democracy",
+            "Oligarchy"
+          ],
+          "answer": "Democracy",
+          "subject": "English"
+        },
+        {
+          "question": "Something that cannot be read:",
+          "options": [
+            "Eligible",
+            "Illegible",
+            "Inaudible",
+            "Invisible"
+          ],
+          "answer": "Illegible",
+          "subject": "English"
+        },
+        {
+          "question": "A person who looks at the bright side of things:",
+          "options": [
+            "Pessimist",
+            "Optimist",
+            "Realist",
+            "Cynic"
+          ],
+          "answer": "Optimist",
+          "subject": "English"
+        },
+        {
+          "question": "One who eats too much:",
+          "options": [
+            "Gourmet",
+            "Glutton",
+            "Cannibal",
+            "Vegetarian"
+          ],
+          "answer": "Glutton",
+          "subject": "English"
+        },
+        {
+          "question": "A period of one hundred years:",
+          "options": [
+            "Decade",
+            "Century",
+            "Millennium",
+            "Fortnight"
+          ],
+          "answer": "Century",
+          "subject": "English"
+        },
+        {
+          "question": "Murder of one's own brother:",
+          "options": [
+            "Patricide",
+            "Matricide",
+            "Fratricide",
+            "Homicide"
+          ],
+          "answer": "Fratricide",
+          "subject": "English"
+        },
+        {
+          "question": "A person who is unable to pay his debts:",
+          "options": [
+            "Solvent",
+            "Insolvent",
+            "Creditor",
+            "Debtor"
+          ],
+          "answer": "Insolvent",
+          "subject": "English"
+        },
+        {
+          "question": "Change to Passive Voice: 'She writes a letter.'",
+          "options": [
+            "A letter is written by her.",
+            "A letter was written by her.",
+            "A letter has been written by her.",
+            "A letter is being written by her."
+          ],
+          "answer": "A letter is written by her.",
+          "subject": "English"
+        },
+        {
+          "question": "Change to Passive Voice: 'The police caught the thief.'",
+          "options": [
+            "The thief is caught by the police.",
+            "The thief was caught by the police.",
+            "The thief had been caught by the police.",
+            "The thief has been caught by the police."
+          ],
+          "answer": "The thief was caught by the police.",
+          "subject": "English"
+        },
+        {
+          "question": "Change to Passive Voice: 'Open the door.'",
+          "options": [
+            "Let the door be opened.",
+            "The door is opened.",
+            "Let the door opened.",
+            "The door should open."
+          ],
+          "answer": "Let the door be opened.",
+          "subject": "English"
+        },
+        {
+          "question": "Change to Passive Voice: 'Who broke the glass?'",
+          "options": [
+            "By whom was the glass broken?",
+            "By whom is the glass broken?",
+            "Who was the glass broken by?",
+            "By whom had the glass been broken?"
+          ],
+          "answer": "By whom was the glass broken?",
+          "subject": "English"
+        },
+        {
+          "question": "Change to Passive Voice: 'They are playing cricket.'",
+          "options": [
+            "Cricket is played by them.",
+            "Cricket was being played by them.",
+            "Cricket is being played by them.",
+            "Cricket has been played by them."
+          ],
+          "answer": "Cricket is being played by them.",
+          "subject": "English"
+        },
+        {
+          "question": "Change to Passive Voice: 'She has completed the assignment.'",
+          "options": [
+            "The assignment was completed by her.",
+            "The assignment has been completed by her.",
+            "The assignment is completed by her.",
+            "The assignment had been completed by her."
+          ],
+          "answer": "The assignment has been completed by her.",
+          "subject": "English"
+        },
+        {
+          "question": "Change to Active Voice: 'The cake was baked by Mary.'",
+          "options": [
+            "Mary bakes the cake.",
+            "Mary baked the cake.",
+            "Mary is baking the cake.",
+            "Mary has baked the cake."
+          ],
+          "answer": "Mary baked the cake.",
+          "subject": "English"
+        },
+        {
+          "question": "Change to Indirect Speech: He said, 'I am busy now.'",
+          "options": [
+            "He said that he is busy now.",
+            "He said that he was busy then.",
+            "He said that I was busy then.",
+            "He told that he was busy now."
+          ],
+          "answer": "He said that he was busy then.",
+          "subject": "English"
+        },
+        {
+          "question": "Change to Indirect Speech: She said to me, 'Where do you live?'",
+          "options": [
+            "She asked me where did I live.",
+            "She asked me where I lived.",
+            "She told me where I live.",
+            "She asked me that where I lived."
+          ],
+          "answer": "She asked me where I lived.",
+          "subject": "English"
+        },
+        {
+          "question": "Change to Indirect Speech: The teacher said, 'The earth revolves around the sun.'",
+          "options": [
+            "The teacher said that the earth revolved around the sun.",
+            "The teacher said that the earth revolves around the sun.",
+            "The teacher told that the earth is revolving around the sun.",
+            "The teacher asked if the earth revolves around the sun."
+          ],
+          "answer": "The teacher said that the earth revolves around the sun.",
+          "subject": "English"
+        },
+        {
+          "question": "Change to Indirect Speech: He said, 'I will go to Puri tomorrow.'",
+          "options": [
+            "He said that he will go to Puri tomorrow.",
+            "He said that he would go to Puri the next day.",
+            "He said that he would go to Puri tomorrow.",
+            "He said that he goes to Puri the next day."
+          ],
+          "answer": "He said that he would go to Puri the next day.",
+          "subject": "English"
+        },
+        {
+          "question": "Change to Indirect Speech: She said to him, 'Please help me.'",
+          "options": [
+            "She ordered him to help her.",
+            "She requested him to help her.",
+            "She said him to please help her.",
+            "She asked him if he could help her."
+          ],
+          "answer": "She requested him to help her.",
+          "subject": "English"
+        },
+        {
+          "question": "Change to Indirect Speech: Ravi said, 'I have finished my work.'",
+          "options": [
+            "Ravi said that he has finished his work.",
+            "Ravi said that he had finished his work.",
+            "Ravi said that he finished his work.",
+            "Ravi said that I had finished my work."
+          ],
+          "answer": "Ravi said that he had finished his work.",
+          "subject": "English"
+        },
+        {
+          "question": "Change to Indirect Speech: He said to me, 'Do you like tea?'",
+          "options": [
+            "He asked me if I liked tea.",
+            "He asked me did I like tea.",
+            "He asked me that I liked tea.",
+            "He told me whether I like tea."
+          ],
+          "answer": "He asked me if I liked tea.",
+          "subject": "English"
+        },
+        {
+          "question": "Change to Indirect Speech: The captain said, 'Hurrah! We have won the match.'",
+          "options": [
+            "The captain said with joy that they won the match.",
+            "The captain exclaimed with joy that they had won the match.",
+            "The captain shouted that we have won the match.",
+            "The captain told with joy that they had won the match."
+          ],
+          "answer": "The captain exclaimed with joy that they had won the match.",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the correctly spelt word:",
+          "options": [
+            "Accomodation",
+            "Accommodation",
+            "Acommodation",
+            "Accommodasion"
+          ],
+          "answer": "Accommodation",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the correctly spelt word:",
+          "options": [
+            "Embarass",
+            "Embarrass",
+            "Embaras",
+            "Embarras"
+          ],
+          "answer": "Embarrass",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the correctly spelt word:",
+          "options": [
+            "Committee",
+            "Comittee",
+            "Committe",
+            "Commitee"
+          ],
+          "answer": "Committee",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the correctly spelt word:",
+          "options": [
+            "Maintanance",
+            "Maintainance",
+            "Maintenance",
+            "Maintenence"
+          ],
+          "answer": "Maintenance",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the correctly spelt word:",
+          "options": [
+            "Recieve",
+            "Receive",
+            "Receve",
+            "Receeve"
+          ],
+          "answer": "Receive",
+          "subject": "English"
+        },
+        {
+          "question": "Fill in the blank with the correct article: He is _____ honest man.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "no article"
+          ],
+          "answer": "an",
+          "subject": "English"
+        },
+        {
+          "question": "Fill in the blank with the correct article: She is _____ university professor.",
+          "options": [
+            "an",
+            "a",
+            "the",
+            "no article"
+          ],
+          "answer": "an",
+          "subject": "English"
+        },
+        {
+          "question": "Fill in the blank with the correct article: _____ Ganga is a sacred river.",
+          "options": [
+            "A",
+            "An",
+            "The",
+            "No article"
+          ],
+          "answer": "The",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the grammatically correct sentence:",
+          "options": [
+            "He is more taller than his brother.",
+            "He is taller than his brother.",
+            "He is taller from his brother.",
+            "He is most tall than his brother."
+          ],
+          "answer": "He is taller than his brother.",
+          "subject": "English"
+        },
+        {
+          "question": "Choose the grammatically correct sentence:",
+          "options": [
+            "She returned back yesterday.",
+            "She returned yesterday.",
+            "She was return yesterday.",
+            "She has returned yesterday."
+          ],
+          "answer": "She returned yesterday.",
+          "subject": "English"
+        }
+      ],
+      "Mock Test 2": [],
+      "Mock Test 3": [],
+      "Mock Test 4": [],
+      "Mock Test 5": [],
+      "Mock Test 6": [],
+      "Mock Test 7": [],
+      "Mock Test 8": [],
+      "Mock Test 9": [],
+      "Mock Test 10": []
+    },
+    "Odia": {
+      "Mock Test 1": [],
+      "Mock Test 2": [],
+      "Mock Test 3": [],
+      "Mock Test 4": [],
+      "Mock Test 5": [],
+      "Mock Test 6": [],
+      "Mock Test 7": [],
+      "Mock Test 8": [],
+      "Mock Test 9": [],
+      "Mock Test 10": []
+    },
+    "GK": {
+      "Mock Test 1": [
+        {
+          "question": "What is the capital of Odisha?",
+          "options": [
+            "Cuttack",
+            "Bhubaneswar",
+            "Puri",
+            "Sambalpur"
+          ],
+          "answer": "Bhubaneswar",
+          "subject": "GK"
+        }
+      ],
+      "Mock Test 2": [],
+      "Mock Test 3": [],
+      "Mock Test 4": [],
+      "Mock Test 5": [],
+      "Mock Test 6": [],
+      "Mock Test 7": [],
+      "Mock Test 8": [],
+      "Mock Test 9": [],
+      "Mock Test 10": []
+    },
+    "Reasoning": {
+      "Mock Test 1": [],
+      "Mock Test 2": [],
+      "Mock Test 3": [],
+      "Mock Test 4": [],
+      "Mock Test 5": [],
+      "Mock Test 6": [],
+      "Mock Test 7": [],
+      "Mock Test 8": [],
+      "Mock Test 9": [],
+      "Mock Test 10": []
+    },
+    "Math": {
+      "Mock Test 1": [],
+      "Mock Test 2": [],
+      "Mock Test 3": [],
+      "Mock Test 4": [],
+      "Mock Test 5": [],
+      "Mock Test 6": [],
+      "Mock Test 7": [],
+      "Mock Test 8": [],
+      "Mock Test 9": [],
+      "Mock Test 10": []
+    },
+    "Computer": {
+      "Mock Test 1": [],
+      "Mock Test 2": [],
+      "Mock Test 3": [],
+      "Mock Test 4": [],
+      "Mock Test 5": [],
+      "Mock Test 6": [],
+      "Mock Test 7": [],
+      "Mock Test 8": [],
+      "Mock Test 9": [],
+      "Mock Test 10": []
+    }
+  },
+  "pyq_papers": {
+    "OPSC ASO 2022": [
+      {
+        "question": "[OPSC ASO 2022] Who was the first Chief Minister of Odisha after independence?",
+        "options": [
+          "Harekrushna Mahatab",
+          "Nabakrushna Choudhury",
+          "Biju Patnaik",
+          "Biswanath Das"
+        ],
+        "answer": "Harekrushna Mahatab",
+        "subject": "GK"
+      },
+      {
+        "question": "[OPSC ASO 2022] Which Article of the Indian Constitution deals with 'Right to Constitutional Remedies'?",
+        "options": [
+          "Article 14",
+          "Article 19",
+          "Article 21",
+          "Article 32"
+        ],
+        "answer": "Article 32",
+        "subject": "GK"
+      },
+      {
+        "question": "[OPSC ASO 2022] Chilika Lake is located at the mouth of which river?",
+        "options": [
+          "Mahanadi",
+          "Daya",
+          "Brahmani",
+          "Baitarani"
+        ],
+        "answer": "Daya",
+        "subject": "GK"
+      },
+      {
+        "question": "[OPSC ASO 2022] Choose the synonym of 'PRAGMATIC':",
+        "options": [
+          "Idealistic",
+          "Practical",
+          "Theoretical",
+          "Vague"
+        ],
+        "answer": "Practical",
+        "subject": "English"
+      },
+      {
+        "question": "[OPSC ASO 2022] Fill in the blank: Neither the manager nor the employees _____ present.",
+        "options": [
+          "was",
+          "were",
+          "is",
+          "has been"
+        ],
+        "answer": "were",
+        "subject": "English"
+      },
+      {
+        "question": "[OPSC ASO 2022] If 20% of a number is 120, what is 120% of that number?",
+        "options": [
+          "600",
+          "720",
+          "480",
+          "360"
+        ],
+        "answer": "720",
+        "subject": "Math"
+      },
+      {
+        "question": "[OPSC ASO 2022] A train 150m long crosses a pole in 15 seconds. What is its speed in km/hr?",
+        "options": [
+          "36 km/hr",
+          "45 km/hr",
+          "54 km/hr",
+          "72 km/hr"
+        ],
+        "answer": "36 km/hr",
+        "subject": "Math"
+      }
+    ],
+    "OPSC ASO 2019": [
+      {
+        "question": "[OPSC ASO 2019] Which shortcut key opens Task Manager directly in Windows?",
+        "options": [
+          "Ctrl + Shift + Esc",
+          "Alt + F4",
+          "Ctrl + Alt + Tab",
+          "Win + R"
+        ],
+        "answer": "Ctrl + Shift + Esc",
+        "subject": "Computer"
+      },
+      {
+        "question": "[OPSC ASO 2019] What does HTTP stand for?",
+        "options": [
+          "HyperText Transfer Protocol",
+          "High Transfer Text Protocol",
+          "HyperText Transmission Program",
+          "Hyperlink Text Tracking Protocol"
+        ],
+        "answer": "HyperText Transfer Protocol",
+        "subject": "Computer"
+      },
+      {
+        "question": "[OPSC ASO 2019] Find the next number in the series: 2, 6, 12, 20, 30, ?",
+        "options": [
+          "40",
+          "42",
+          "44",
+          "48"
+        ],
+        "answer": "42",
+        "subject": "Reasoning"
+      },
+      {
+        "question": "[OPSC ASO 2019] Pointing to a man, a woman said, 'His mother is the only daughter of my mother.' How is the woman related to the man?",
+        "options": [
+          "Mother",
+          "Sister",
+          "Aunt",
+          "Grandmother"
+        ],
+        "answer": "Mother",
+        "subject": "Reasoning"
+      },
+      {
+        "question": "[OPSC ASO 2019] The Konark Sun Temple was built by which ruler of the Eastern Ganga dynasty?",
+        "options": [
+          "Anantavarman Chodaganga",
+          "Narasimhadeva I",
+          "Kapilendra Deva",
+          "Purushottama Deva"
+        ],
+        "answer": "Narasimhadeva I",
+        "subject": "GK"
+      }
+    ],
+    "OPSC ASO 2015": [
+      {
+        "question": "[OPSC ASO 2015] Which is the largest brackish water lagoon in Asia?",
+        "options": [
+          "Pulicat Lake",
+          "Chilika Lake",
+          "Vembanad Lake",
+          "Kolleru Lake"
+        ],
+        "answer": "Chilika Lake",
+        "subject": "GK"
+      },
+      {
+        "question": "[OPSC ASO 2015] Which of the following is a volatile memory?",
+        "options": [
+          "ROM",
+          "Hard Disk",
+          "RAM",
+          "SSD"
+        ],
+        "answer": "RAM",
+        "subject": "Computer"
+      }
+    ]
+  }
+}
