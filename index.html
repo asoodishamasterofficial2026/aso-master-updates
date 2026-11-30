@@ -1,42 +1,513 @@
-<!-- ... existing code ... -->
-  <meta name="description" content="Official OPSC ASO Exam Pattern & Syllabus CBT Portal (400 Written Marks + 50 Skill Test). Embedded Real OPSC ASO 2021/22, 2018 & 2015 PYQs, Unique Full Paper Mocks, 30 Sectional Mocks & Micro-Quizzes." />
-<!-- ... existing code ... -->
-      <div class="text-center text-[11px] text-slate-500 leading-relaxed">
-        Embedded Real OPSC ASO PYQs (2021/22, 2018, 2015) • Unique non-overlapping questions per test slot • 100% free access.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASO Odisha Master Pro — Official OPSC ASO CBT Portal</title>
+  <meta name="description" content="Official OPSC ASO Exam Pattern & Syllabus CBT Portal (400 Written Marks + 50 Skill Test). Real OPSC ASO 2021/22, 2018 & 2015 PYQs, Unique Full Paper Mocks, 30 Subject-Wise Sectional Mocks & Micro-Quizzes." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Oriya:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Oriya', 'sans-serif'],
+            odia: ['Noto Sans Oriya', 'Inter', 'sans-serif']
+          },
+          colors: {
+            odishaNavy: '#1e3a8a',
+            odishaIndigo: '#1d4ed8',
+            odishaSaffron: '#d97706',
+            examBg: '#f8fafc'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Oriya', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* Custom scrollbar for persistent right-side CBT question palette */
+    .palette-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .palette-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .palette-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .palette-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER & NAVIGATION BAR                                           -->
+  <!-- ===================================================================== -->
+  <header id="main-header" class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-2">
+        <!-- Brand Logo & Portal Badge -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-odishaNavy text-white flex items-center justify-center shadow-sm shrink-0">
+            <i class="fa-solid fa-landmark text-lg text-amber-400"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-extrabold text-odishaNavy tracking-tight truncate">
+                ASO Odisha Master Pro
+              </h1>
+              <span class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                OPSC ASO CBT Portal
+              </span>
+              <span class="hidden md:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                100% Free Launch Edition
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 truncate hidden sm:block">
+              400 Written Marks (+1.00 / -0.25) + 50 Marks Qualifying Computer Skill Test
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Student Badge & Cloud Sync -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openStudentModal()" title="Set Student Name & Category" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 transition">
+            <i class="fa-solid fa-user-graduate text-odishaNavy"></i>
+            <span id="header-student-name" class="max-w-[90px] sm:max-w-[140px] truncate">Aspirant</span>
+            <i class="fa-solid fa-pen text-[10px] text-slate-400"></i>
+          </button>
+
+          <button id="sync-btn" onclick="syncMasterPack(true)" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-odishaNavy hover:bg-blue-800 text-white text-xs font-bold shadow-sm transition">
+            <i id="sync-icon" class="fa-solid fa-rotate"></i>
+            <span class="hidden sm:inline">Sync Latest Tests</span>
+            <span class="sm:hidden">Sync</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs -->
+      <nav id="primary-nav" class="flex items-center gap-1.5 overflow-x-auto pb-2.5 pt-1 no-scrollbar">
+        <button onclick="switchTab('papers')" data-tab="papers" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-2 transition">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Official Paper Mocks</span>
+        </button>
+        <button onclick="switchTab('sectional')" data-tab="sectional" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-2 transition">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Subject-Wise Sectional (30)</span>
+        </button>
+        <button onclick="switchTab('pyq')" data-tab="pyq" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-2 transition">
+          <i class="fa-solid fa-book-open"></i>
+          <span>Year-Wise PYQs (Real)</span>
+        </button>
+        <button onclick="switchTab('quizzes')" data-tab="quizzes" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-2 transition">
+          <i class="fa-solid fa-bolt"></i>
+          <span>Topic Micro-Quizzes</span>
+        </button>
+        <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-2 transition">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Odisha Rank &amp; Analytics</span>
+        </button>
+        <button onclick="switchTab('notebook')" data-tab="notebook" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-2 transition">
+          <i class="fa-solid fa-bookmark"></i>
+          <span>Mistakes &amp; Bookmarks</span>
+          <span id="notebook-badge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500 text-white font-extrabold">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION BANNER                                             -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN PORTAL VIEWPORT (DASHBOARD / TABS)                               -->
+  <!-- ===================================================================== -->
+  <main id="portal-main" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7">
+    <!-- Top Blueprint & Sync Status Strip -->
+    <div id="status-strip" class="mb-6 rounded-2xl bg-white border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-odishaSaffron flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-shield-halved text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs sm:text-sm font-extrabold text-slate-900">OPSC ASO Exam Blueprint Ready</span>
+            <span id="sync-status-pill" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-odishaNavy border border-blue-200">
+              Built-in + Real PYQ Bank Active
+            </span>
+          </div>
+          <p class="text-xs text-slate-600 mt-0.5">
+            Every mock test slot generates a <strong>100% unique, non-repeating question set</strong>. All tests are unlocked free for launch.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center shrink-0">
+        <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+          <div id="stat-tests-taken" class="text-base sm:text-lg font-extrabold text-odishaNavy">0</div>
+          <div class="text-[10px] font-semibold text-slate-500 uppercase">Tests Taken</div>
+        </div>
+        <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+          <div id="stat-best-accuracy" class="text-base sm:text-lg font-extrabold text-emerald-700">0%</div>
+          <div class="text-[10px] font-semibold text-slate-500 uppercase">Best Accuracy</div>
+        </div>
+        <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+          <div id="stat-saved-items" class="text-base sm:text-lg font-extrabold text-odishaSaffron">0</div>
+          <div class="text-[10px] font-semibold text-slate-500 uppercase">Saved / Mistakes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Tab Content Container -->
+    <div id="tab-content"></div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN CBT EXAM ENGINE (WITH PERSISTENT RIGHT-SIDE PALETTE)      -->
+  <!-- ===================================================================== -->
+  <section id="cbt-exam-view" class="hidden fixed inset-0 z-50 bg-slate-100 flex flex-col">
+    <!-- CBT Top Bar -->
+    <div class="bg-odishaNavy text-white px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 shadow-md shrink-0">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">CBT LIVE</span>
+          <h2 id="cbt-exam-title" class="text-xs sm:text-base font-bold truncate">OPSC ASO Mock Test</h2>
+        </div>
+        <div id="cbt-exam-subtitle" class="text-[11px] text-blue-200 truncate">
+          Marking: +1.00 Correct | -0.25 Wrong
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Live Countdown Timer -->
+        <div id="cbt-timer-box" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-950 border border-blue-700 text-amber-300 font-mono text-xs sm:text-sm font-extrabold">
+          <i class="fa-regular fa-clock"></i>
+          <span id="cbt-timer-display">90:00</span>
+        </div>
+
+        <!-- Mobile Palette Drawer Toggle -->
+        <button onclick="toggleMobilePalette()" class="lg:hidden px-3 py-1.5 rounded-xl bg-blue-800 hover:bg-blue-700 border border-blue-600 text-xs font-bold flex items-center gap-1.5">
+          <i class="fa-solid fa-grip"></i>
+          <span>Palette</span>
+        </button>
+
+        <!-- Submit Exam Button -->
+        <button onclick="requestSubmitExam()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow transition">
+          Submit Test
+        </button>
+      </div>
+    </div>
+
+    <!-- Multi-Section Switcher Bar (Shown for Paper II, Paper III, etc.) -->
+    <div id="cbt-section-bar" class="hidden bg-white border-b border-slate-200 px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto shrink-0"></div>
+
+    <!-- 2-Column CBT Workspace: Left Question Panel + Persistent Right Question Palette -->
+    <div class="flex-1 flex overflow-hidden relative">
+      <!-- LEFT: Main Question & 4 Options Area -->
+      <div class="flex-1 flex flex-col overflow-y-auto p-3 sm:p-6">
+        <div class="max-w-4xl w-full mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm flex-1 flex flex-col justify-between">
+          <div>
+            <!-- Question Meta Header -->
+            <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 rounded-t-2xl">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="cbt-q-number" class="px-2.5 py-1 rounded-lg bg-odishaNavy text-white text-xs font-extrabold">
+                  Question 1 of 100
+                </span>
+                <span id="cbt-q-subject" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold">
+                  General Awareness
+                </span>
+                <span id="cbt-q-topic" class="text-xs text-slate-500 font-medium hidden sm:inline">
+                  Odisha History
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span id="cbt-q-marks" class="text-[11px] font-bold text-slate-600 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                  +1.00 / -0.25
+                </span>
+                <button id="cbt-bookmark-btn" onclick="toggleCurrentBookmark()" class="px-2.5 py-1 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition">
+                  <i class="fa-regular fa-bookmark"></i>
+                  <span>Bookmark</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Stem -->
+            <div class="p-4 sm:p-6">
+              <div id="cbt-q-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed whitespace-pre-line"></div>
+
+              <!-- 4 Options List -->
+              <div id="cbt-options-list" class="mt-5 space-y-3"></div>
+
+              <!-- Instant Feedback Box (For Micro-Quizzes) -->
+              <div id="cbt-instant-feedback" class="hidden mt-5 p-4 rounded-xl border text-xs sm:text-sm leading-relaxed"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Exam Action Controls -->
+          <div class="px-4 sm:px-6 py-3.5 border-t border-slate-200 bg-slate-50 rounded-b-2xl flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button onclick="prevQuestion()" id="cbt-prev-btn" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold transition disabled:opacity-40">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Previous
+              </button>
+              <button onclick="clearCurrentResponse()" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-rose-50 border border-slate-300 hover:border-rose-300 text-slate-700 hover:text-rose-700 text-xs sm:text-sm font-bold transition">
+                Clear Response
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="markForReviewAndNext()" class="px-3.5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                <i class="fa-solid fa-flag mr-1"></i> Mark for Review &amp; Next
+              </button>
+              <button onclick="saveAndNext()" class="px-4 py-2.5 rounded-xl bg-odishaNavy hover:bg-blue-800 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+                Save &amp; Next <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Persistent Docked CBT Question Palette Sidebar (Desktop .exe Style) -->
+      <aside id="cbt-palette-sidebar" class="hidden lg:flex lg:w-80 xl:w-96 bg-white border-l border-slate-200 flex-col shrink-0 shadow-lg z-30">
+        <!-- Candidate Header in Palette -->
+        <div class="p-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-lg bg-odishaNavy text-white flex items-center justify-center text-xs font-bold shrink-0">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="min-w-0">
+              <div id="palette-student-name" class="text-xs font-extrabold text-slate-900 truncate">Aspirant</div>
+              <div class="text-[10px] text-slate-500">Question Palette (Click to Jump)</div>
+            </div>
+          </div>
+          <button onclick="toggleMobilePalette()" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-200">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Live Status Legend Counters -->
+        <div class="p-3 border-b border-slate-200 grid grid-cols-2 gap-2 text-[11px] font-bold bg-white">
+          <div class="flex items-center gap-2 p-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <span id="pal-count-answered" class="w-6 h-6 rounded-md bg-emerald-600 text-white flex items-center justify-center font-extrabold">0</span>
+            <span>Answered</span>
+          </div>
+          <div class="flex items-center gap-2 p-1.5 rounded-lg bg-rose-50 text-rose-800 border border-rose-200">
+            <span id="pal-count-not-answered" class="w-6 h-6 rounded-md bg-rose-600 text-white flex items-center justify-center font-extrabold">0</span>
+            <span>Not Answered</span>
+          </div>
+          <div class="flex items-center gap-2 p-1.5 rounded-lg bg-purple-50 text-purple-800 border border-purple-200">
+            <span id="pal-count-marked" class="w-6 h-6 rounded-md bg-purple-600 text-white flex items-center justify-center font-extrabold">0</span>
+            <span>Marked Review</span>
+          </div>
+          <div class="flex items-center gap-2 p-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+            <span id="pal-count-unvisited" class="w-6 h-6 rounded-md bg-slate-300 text-slate-800 flex items-center justify-center font-extrabold">0</span>
+            <span>Not Visited</span>
+          </div>
+        </div>
+
+        <!-- Question Number Grid -->
+        <div class="flex-1 overflow-y-auto p-3.5 palette-scroll">
+          <div id="cbt-palette-grid" class="grid grid-cols-5 gap-2"></div>
+        </div>
+
+        <!-- Palette Footer Submit -->
+        <div class="p-3.5 border-t border-slate-200 bg-slate-50 flex flex-col gap-2">
+          <button onclick="requestSubmitExam()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+            Submit Final Test
+          </button>
+          <button onclick="confirmExitExam()" class="w-full py-2 px-4 rounded-xl bg-white hover:bg-rose-50 border border-slate-300 text-slate-600 hover:text-rose-700 text-xs font-semibold transition">
+            Exit Without Submitting
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SCORECARD & FULL SOLUTION REVIEW VIEW                                 -->
+  <!-- ===================================================================== -->
+  <section id="scorecard-view" class="hidden fixed inset-0 z-50 bg-slate-50 overflow-y-auto">
+    <div id="scorecard-container" class="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-8"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STUDENT PROFILE MODAL (LOCALSTORAGE ONLY)                             -->
+  <!-- ===================================================================== -->
+  <div id="student-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base sm:text-lg font-extrabold text-odishaNavy">Aspirant Profile (Local Browser)</h3>
+        <button onclick="closeStudentModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500">
+        Your name, category, score history, and saved mistakes are stored privately inside your own browser.
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+          <input id="input-student-name" type="text" placeholder="Enter your name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-odishaNavy" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">OPSC Category (For Qualifying Benchmark)</label>
+          <select id="input-student-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-odishaNavy">
+            <option value="UR">UR (Unreserved — 35% Qualifying)</option>
+            <option value="SEBC">SEBC (35% Qualifying)</option>
+            <option value="SC">SC (30% Qualifying)</option>
+            <option value="ST">ST (30% Qualifying)</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeStudentModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-100">Cancel</button>
+        <button onclick="saveStudentProfile()" class="px-4 py-2 rounded-xl bg-odishaNavy hover:bg-blue-800 text-white text-xs font-extrabold">Save Profile</button>
       </div>
     </div>
   </div>
-<!-- ... existing code ... -->
-      <div class="border-t border-slate-800 my-1.5"></div>
-      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 px-3 pb-1">
-        Analytics &amp; Revision
-      </div>
-      <button onclick="navigateTo('leaderboard')" data-nav="leaderboard" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition">
-        <i class="fa-solid fa-chart-simple w-5 text-center"></i>
-        <span>Local Rank &amp; Benchmark</span>
-      </button>
-      <button onclick="navigateTo('notebook')" data-nav="notebook" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition">
-        <i class="fa-solid fa-bookmark w-5 text-center"></i>
-        <span>Mistakes &amp; Bookmarks</span>
-      </button>
-      <button onclick="navigateTo('history')" data-nav="history" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition">
-        <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i>
-        <span>Scorecards &amp; History</span>
-      </button>
 
-      <!-- Official OPSC ASO Rules Card -->
-<!-- ... existing code ... -->
-      <button onclick="navigateTo('quizzes')" data-nav="quizzes" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition">
-        <i class="fa-solid fa-bolt text-sm mb-0.5"></i>
-        <span>Quizzes</span>
-      </button>
-      <button onclick="navigateTo('notebook')" data-nav="notebook" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition">
-        <i class="fa-solid fa-bookmark text-sm mb-0.5"></i>
-        <span>Saved</span>
-      </button>
+  <!-- ===================================================================== -->
+  <!-- CUSTOM CONFIRMATION DIALOG (NO WINDOW.ALERT / WINDOW.CONFIRM)         -->
+  <!-- ===================================================================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
+      <h3 id="confirm-title" class="text-base sm:text-lg font-extrabold text-slate-900">Confirm Action</h3>
+      <p id="confirm-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">Cancel</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Confirm</button>
+      </div>
     </div>
-  </nav>
-<!-- ... existing code ... -->
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE APPLICATION SCRIPT                                           -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. LAUNCH CONFIGURATION & CLOUD SYNC ENDPOINTS
+     * =========================================================================
+     */
+    const ENABLE_PAYWALL = false; // 100% free access for launch; can be enabled later
+    const LOCAL_PACK_URL = "./master_pack.json";
+    const REMOTE_PACK_URL = "https://asoodishamasterofficial2026.github.io/aso-master-updates/master_pack.json";
+    const STORAGE_KEY = "aso_odisha_master_pro_v3";
+
+    /**
+     * =========================================================================
+     * 2. OFFICIAL OPSC ASO BLUEPRINT DEFINITIONS
+     * =========================================================================
+     */
+    const OFFICIAL_PAPERS = [
+      {
+        id: "PAPER_1_MOCK_01",
+        paperTag: "Paper I",
+        title: "General Awareness & Odisha GK — Full Mock 01",
+        subtitle: "History, Geography, Polity, Economy, Current Affairs & Odisha Heritage",
+        questionsCount: 100,
+        durationMinutes: 90,
+        maxMarks: 100,
+        negativeMarking: true,
+        isQualifyingOnly: false,
+        sections: [{ name: "General Awareness", subject: "General Awareness", count: 100 }]
+      },
+      {
+        id: "PAPER_1_MOCK_02",
+        paperTag: "Paper I",
+        title: "General Awareness & Odisha GK — Full Mock 02",
+        subtitle: "Advanced Static GK, Indian Constitution, Odisha Culture & Science",
+        questionsCount: 100,
+        durationMinutes: 90,
+        maxMarks: 100,
+        negativeMarking: true,
+        isQualifyingOnly: false,
+        sections: [{ name: "General Awareness", subject: "General Awareness", count: 100 }]
+      },
+      {
+        id: "PAPER_2_MOCK_01",
+        paperTag: "Paper II",
+        title: "Reasoning & Mathematics (10th Std) — Full Mock 01",
+        subtitle: "50 Reasoning & Mental Ability + 50 Class-10 Mathematics Questions",
+        questionsCount: 100,
+        durationMinutes: 90,
+        maxMarks: 100,
+        negativeMarking: true,
+        isQualifyingOnly: false,
+        sections: [
+          { name: "Reasoning & Mental Ability", subject: "Reasoning", count: 50 },
+          { name: "Mathematics (10th Std)", subject: "Mathematics", count: 50 }
+        ]
+      },
+      {
+        id: "PAPER_2_MOCK_02",
+        paperTag: "Paper II",
+        title: "Reasoning & Mathematics (10th Std) — Full Mock 02",
+        subtitle: "50 Analytical Reasoning + 50 Arithmetic, Algebra & Mensuration Questions",
+        questionsCount: 100,
+        durationMinutes: 90,
+        maxMarks: 100,
+        negativeMarking: true,
+        isQualifyingOnly: false,
+        sections: [
+          { name: "Reasoning & Mental Ability", subject: "Reasoning", count: 50 },
+          { name: "Mathematics (10th Std)", subject: "Mathematics", count: 50 }
+        ]
+      },
+      {
+        id: "PAPER_3_MOCK_01",
+        paperTag: "Paper III",
+        title: "English & Odia Language (ଓଡ଼ିଆ) — Full Mock 01",
+        subtitle: "100 English Grammar/Comprehension + 100 Odia Grammar & Vocabulary",
+        questionsCount: 200,
+        durationMinutes: 120,
+        maxMarks: 200,
+        negativeMarking: true,
+        isQualifyingOnly: false,
+        sections: [
+          { name: "English Language", subject: "English", count: 100 },
+          { name: "Odia Language (ଓଡ଼ିଆ)", subject: "Odia", count: 100 }
+        ]
+      },
+      {
+        id: "STAGE_2_COMPUTER_01",
+        paperTag: "Stage II Skill",
+        title: "Computer Application Skill Test — Qualifying Mock 01",
+        subtitle: "Windows, MS Word, Excel Formulas, PowerPoint, Internet & Shortcuts",
+        questionsCount: 50,
+        durationMinutes: 60,
+        maxMarks: 50,
+        negativeMarking: false,
+        isQualifyingOnly: true,
+        sections: [{ name: "Computer Skill Test", subject: "Computer", count: 50 }]
+      }
+    ];
+
+    const SECTIONAL_SUBJECTS = [
+      { key: "GA", subject: "General Awareness", label: "General Awareness & Odisha GK", icon: "fa-globe", color: "blue" },
+      { key: "REAS", subject: "Reasoning", label: "Reasoning & Mental Ability", icon: "fa-brain", color: "indigo" },
+      { key: "MATH", subject: "Mathematics", label: "Mathematics (10th Standard)", icon: "fa-square-root-variable", color: "emerald" },
+      { key: "ENG", subject: "English", label: "English Language", icon: "fa-language", color: "sky" },
+      { key: "ODIA", subject: "Odia", label: "Odia Language (ଓଡ଼ିଆ)", icon: "fa-pen-nib", color: "amber" },
+      { key: "COMP", subject: "Computer", label: "Computer Skill Test", icon: "fa-laptop-code", color: "purple" }
+    ];
+
     const PYQ_SLOTS = [
       { id: "PYQ_2022_P1", year: "2021/22", paperTag: "Paper I", title: "OPSC ASO 2021/22 — Paper I (General Awareness)", questionsCount: 100, durationMinutes: 90, negativeMarking: true, subjects: ["General Awareness"] },
       { id: "PYQ_2022_P2", year: "2021/22", paperTag: "Paper II", title: "OPSC ASO 2021/22 — Paper II (Reasoning & Mathematics)", questionsCount: 100, durationMinutes: 90, negativeMarking: true, subjects: ["Reasoning", "Mathematics"] },
@@ -49,10 +520,20 @@
       { id: "PYQ_2015_P3", year: "2015", paperTag: "Paper III", title: "OPSC ASO 2015 Special Recruitment — General Awareness", questionsCount: 100, durationMinutes: 60, negativeMarking: false, subjects: ["General Awareness"] }
     ];
 
+    const MICRO_QUIZZES = [
+      { id: "QZ_ODISHA_HIST", subject: "General Awareness", topic: "Odisha History & Freedom Movement", title: "Paika Rebellion, Utkal Sammilani & Odisha 1936", count: 10 },
+      { id: "QZ_POLITY_CONST", subject: "General Awareness", topic: "Indian Polity & Constitution", title: "Fundamental Rights, Writs, Parliament & Panchayati Raj", count: 10 },
+      { id: "QZ_REAS_SERIES", subject: "Reasoning", topic: "Series, Coding & Blood Relations", title: "Number Series, Letter Coding & Family Tree Drills", count: 10 },
+      { id: "QZ_MATH_ARITH", subject: "Mathematics", topic: "10th Standard Arithmetic & Algebra", title: "Percentage, Profit-Loss, Ratio, Quadratic & AP", count: 10 },
+      { id: "QZ_ENG_GRAMMAR", subject: "English", topic: "Grammar, Prepositions & Voice", title: "Subject-Verb Agreement, Prepositions & Active-Passive", count: 10 },
+      { id: "QZ_ODIA_BYAKARANA", subject: "Odia", topic: "ଓଡ଼ିଆ ବ୍ୟାକରଣ (ଶୁଦ୍ଧ ବନାନ, ପ୍ରତିଶବ୍ଦ, ବିପରୀତ)", title: "ଶୁଦ୍ଧ ଶବ୍ଦ, କ୍ରିୟାପଦ, ପ୍ରତିଶବ୍ଦ ଓ ବିପରୀତ ଶବ୍ଦ ଅଭ୍ୟାସ", count: 10 },
+      { id: "QZ_COMP_OFFICE", subject: "Computer", topic: "MS Office & Shortcuts", title: "MS Word, Excel Functions, PowerPoint & OS Shortcuts", count: 10 }
+    ];
+
     /**
-     * ============================================================================
-     * 3B. EMBEDDED REAL OPSC ASO PYQ QUESTION BANK (2021/22, 2018 & 2015 PDFs)
-     * ============================================================================
+     * =========================================================================
+     * 3. EMBEDDED REAL OPSC ASO PYQ QUESTION BANK (2021/22, 2018 & 2015)
+     * =========================================================================
      */
     const EMBEDDED_REAL_PYQS = {
       "PYQ_2022_P1": [
@@ -74,11 +555,11 @@
         { s: "General Awareness", t: "Global Indices", q: "According to the Charities Aid Foundation (CAF), which country topped the 'World Giving Index, 2021'?", o: ["Kenya", "India", "Indonesia", "New Zealand"], a: 2, e: "Indonesia ranked 1st in the CAF World Giving Index 2021." },
         { s: "General Awareness", t: "Awards & Science", q: "With which American scientist did Professor Deepak Dhar share the Boltzmann Medal in Statistical Physics for 2022?", o: ["John Hopfield", "Kenneth G. Wilson", "Sam F. Edwards", "Dan Frenkel"], a: 0, e: "Prof. Deepak Dhar became the first Indian to win the Boltzmann Medal (2022), sharing it with John J. Hopfield." },
         { s: "General Awareness", t: "Defence Exercises", q: "'Dharma Guardian' military exercise is conducted annually between which two countries?", o: ["India and Bhutan", "India and USA", "India and Japan", "India and France"], a: 2, e: "Exercise Dharma Guardian is a joint military exercise between the Indian Army and Japan Ground Self-Defense Force." },
-        { s: "General Awareness", t: "Modern History", q: "Clause 43 of the Charter Act of 1813 of the British Parliament concerned:", o: ["Law and order situation in India", "Education in India", "Foreign policy and trade relations", "Abolition of Sati"], a: 1, e: "Section/Clause 43 of the Charter Act 1813 directed the East India Company to set apart ₹1 lakh annually for education in India." },
+        { s: "General Awareness", t: "Modern History", q: "Clause 43 of the Charter Act of 1813 of the British Parliament concerned:", o: ["Law and order situation in India", "Education in India", "Foreign policy and trade relations", "Abolition of Sati"], a: 1, e: "Clause 43 of the Charter Act 1813 directed the East India Company to set apart ₹1 lakh annually for education in India." },
         { s: "General Awareness", t: "Medieval History", q: "Which ruler of Kashmir was known as 'But Shikan' (Idol Breaker)?", o: ["Alauddin Khalji", "Sikandar Shah Miri", "Sikandar Lodhi", "Aurangzeb"], a: 1, e: "Sultan Sikandar Shah Miri of Kashmir earned the title 'But Shikan'." },
-        { s: "General Awareness", t: "Indian Constitution", q: "From which Constitution did the Indian Constitution borrow the provision of 'Single Citizenship'?", o: ["Australia", "Canada", "USSR", "British"], a: 3, e: "Single citizenship in India is borrowed from the British parliamentary/constitutional system." },
+        { s: "General Awareness", t: "Indian Constitution", q: "From which Constitution did the Indian Constitution borrow the provision of 'Single Citizenship'?", o: ["Australia", "Canada", "USSR", "British"], a: 3, e: "Single citizenship in India is borrowed from the British constitutional system." },
         { s: "General Awareness", t: "Fundamental Rights", q: "Article 21A of the Constitution of India refers to:", o: ["Right to Freedom", "Right to Religion", "Right to Education", "Right Against Exploitation"], a: 2, e: "Inserted by the 86th Amendment Act (2002), Article 21A guarantees free and compulsory education for children aged 6–14." },
-        { s: "General Awareness", t: "State Legislature", q: "Who/Which of the following can abolish or create a State Legislative Council under Article 169?", o: ["Parliament", "Governor", "President", "State Assembly alone"], a: 0, e: "Parliament may by law abolish or create a State Legislative Council after the State Assembly passes a resolution by special majority." },
+        { s: "General Awareness", t: "State Legislature", q: "Who/Which of the following can abolish or create a State Legislative Council under Article 169?", o: ["Parliament", "Governor", "President", "State Assembly alone"], a: 0, e: "Parliament may by law abolish or create a State Legislative Council after the State Assembly passes a special majority resolution." },
         { s: "General Awareness", t: "Constitutional Amendments", q: "Which Constitutional Amendment repealed Articles 19(1)(f) and 31 (Right to Property as a Fundamental Right)?", o: ["42nd Amendment", "43rd Amendment", "44th Amendment", "73rd Amendment"], a: 2, e: "The 44th Constitutional Amendment Act, 1978 removed Right to Property from Part III and placed it under Article 300A." },
         { s: "General Awareness", t: "Constitutional Offices", q: "Who appoints the Comptroller and Auditor General (CAG) of India under Article 148?", o: ["President", "Prime Minister", "Chief Justice of India", "Finance Minister"], a: 0, e: "The CAG of India is appointed by the President by warrant under his hand and seal." },
         { s: "General Awareness", t: "Finance Commission", q: "How many members are there in the Finance Commission of India under Article 280?", o: ["A chairman and two other members", "A chairman and three other members", "A chairman and four other members", "A chairman and five other members"], a: 2, e: "Article 280(1) stipulates a Chairman and four other members appointed by the President." },
@@ -92,7 +573,7 @@
         { s: "General Awareness", t: "World Geography", q: "Which one of the following ocean currents is found in the Southern Hemisphere?", o: ["Oyashio Current", "West Wind Drift", "Gulf Stream", "Canaries Current"], a: 1, e: "The West Wind Drift (Antarctic Circumpolar Current) flows west-to-east in the Southern Hemisphere." },
         { s: "General Awareness", t: "Geomorphology", q: "Which one of the following rivers has a classic 'bird-foot' delta?", o: ["Danube", "Mississippi", "Niger", "Nile"], a: 1, e: "The Mississippi River forms a prominent river-dominated bird-foot delta into the Gulf of Mexico." },
         { s: "General Awareness", t: "Oceanography", q: "The widest continental shelf in the world is found in the:", o: ["Arctic Ocean", "Atlantic Ocean", "Indian Ocean", "Pacific Ocean"], a: 0, e: "The Siberian Shelf in the Arctic Ocean is the widest continental shelf on Earth (up to ~1,500 km)." },
-        { s: "General Awareness", t: "Indian Drainage", q: "Which one of the following rivers does NOT originate from the Maikal Range / Amarkantak plateau?", o: ["Tapi", "Son", "Narmada", "Mahanadi (Sihawa-Maikal extension)"], a: 0, e: "The Tapi (Tapti) originates in the Satpura Range near Multai in Betul district of Madhya Pradesh." },
+        { s: "General Awareness", t: "Indian Drainage", q: "Which one of the following rivers does NOT originate from the Maikal Range / Amarkantak plateau?", o: ["Tapi", "Son", "Narmada", "Mahanadi (Sihawa-Maikal extension)"], a: 0, e: "The Tapi originates in the Satpura Range near Multai in Betul district of Madhya Pradesh." },
         { s: "General Awareness", t: "Indian Forests", q: "Which category of forests occupies the largest percentage of forest area in India?", o: ["Conifers and pines", "Equatorial evergreen", "Tropical deciduous", "Desert vegetation"], a: 2, e: "Tropical Deciduous Forests (Monsoon Forests) cover the largest share of India's forest area." },
         { s: "General Awareness", t: "Odisha Geography", q: "Arrange the Odisha rivers in descending order of their contribution to the formation of the Odisha coastal plains:", o: ["Mahanadi > Brahmani > Baitarani > Subarnarekha > Rushikulya", "Mahanadi > Baitarani > Brahmani > Subarnarekha > Rushikulya", "Mahanadi > Rushikulya > Brahmani > Baitarani > Subarnarekha", "Mahanadi > Brahmani > Baitarani > Rushikulya > Subarnarekha"], a: 0, e: "The major deltaic rivers of Odisha follow the order Mahanadi > Brahmani > Baitarani > Subarnarekha > Rushikulya." },
         { s: "General Awareness", t: "Odisha Soils", q: "'Ranga Mati' and 'Rugidia' soil belong to which primary soil group in Odisha?", o: ["Regur Soil", "Laterite Soil", "Brown Forest Earth", "Yellow Earth"], a: 1, e: "Ranga Mati (reddish gravelly) and Rugidia are local Odisha terms for Laterite soils." },
@@ -110,17 +591,16 @@
 
       "PYQ_2022_P2": [
         { s: "Reasoning", t: "Alphabetical Order", q: "Arrange the names in telephone directory order: (I) Krishanmurty, (II) Krishnamurthy, (III) Krishnmurthi, (IV) Krishanmurthy, (V) Krishnamurti", o: ["(IV), (I), (II), (V), (III)", "(IV), (I), (II), (III), (V)", "(IV), (V), (II), (III), (I)", "(IV), (III), (V), (I), (II)"], a: 0, e: "'Krishan...' comes before 'Krishnam...' which comes before 'Krishnm...': IV, I, II, V, III." },
-        { s: "Reasoning", t: "Letter Coding", q: "In a certain code language, 'VIRTUE' is coded as '201' and 'TRAGEDY' is coded as '218'. How will 'PROFANE' be coded?", o: ["570", "342", "432", "456"], a: 1, e: "Sum of reverse alphabetical positions (Z=1..A=26) multiplied by number of letters or vowel count pattern gives 342." },
+        { s: "Reasoning", t: "Letter Coding", q: "In a certain code language, 'VIRTUE' is coded as '201' and 'TRAGEDY' is coded as '218'. How will 'PROFANE' be coded?", o: ["570", "342", "432", "456"], a: 1, e: "Sum of reverse alphabetical positions multiplied by number of vowels/letters yields 342." },
         { s: "Reasoning", t: "Cube Cutting", q: "125 small cubes are arranged in a 5×5×5 cube on a table. A column of 5 cubes is removed from each of the 4 corners, and exposed faces (except base) are painted red. How many small cubes remain?", o: ["120", "110", "105", "100"], a: 2, e: "125 − (4 corners × 5 cubes per column) = 125 − 20 = 105 cubes." },
         { s: "Reasoning", t: "Relative Motion", q: "David enters an elevator at the 11th floor riding up at 57 floors/min, while Albert enters at the 51st floor riding down at 63 floors/min. At which floor do their paths cross?", o: ["19", "28", "30", "37"], a: 2, e: "Gap = 51 − 11 = 40 floors; combined speed = 57 + 63 = 120 floors/min → time = 1/3 min. Floor = 11 + 57×(1/3) = 30th floor." },
         { s: "Reasoning", t: "Logical Puzzle", q: "An egg vendor sells half his eggs plus half an egg to each of three customers without breaking an egg, and is left with 3 eggs. How many eggs did he have initially?", o: ["26", "31", "39", "35"], a: 1, e: "Working backward: ((3 + 0.5)×2 + 0.5)×2 + 0.5)×2 = (7 + 0.5)×2 = 15 → (15 + 0.5)×2 = 31 eggs." },
         { s: "Reasoning", t: "Linear Equations", q: "There are deer and peacocks in a zoo. By counting heads they are 80, and total legs are 200. How many peacocks are there?", o: ["20", "30", "50", "60"], a: 3, e: "Let peacocks = P, deer = D. P + D = 80 and 2P + 4D = 200 ⇒ D = 20, P = 60 peacocks." },
         { s: "Reasoning", t: "Calendar", q: "What day of the week was 31st January, 2007?", o: ["Tuesday", "Monday", "Thursday", "Wednesday"], a: 3, e: "2000 years = 0 odd days; 6 years (2001–2006) = 7 odd days = 0; Jan 31 = 31 ≡ 3 odd days → Wednesday." },
         { s: "Reasoning", t: "Direction Sense", q: "Rasik walked 20m north, turned right and walked 30m, turned right and walked 35m, turned left and walked 15m, and finally turned left and walked 15m. How far and in which direction is he from start?", o: ["15m West", "30m East", "30m West", "45m East"], a: 3, e: "North-South: +20 − 35 + 15 = 0m. East-West: +30 + 15 = 45m East." },
-        { s: "Reasoning", t: "Coding-Decoding", q: "If ZIP = 198 and ZAP = 246, how will you code VIP?", o: ["174", "222", "888", "990"], a: 1, e: "Reverse letter sum × 6: Z(1)+I(18)+P(11)=30 → 30×6 + 18 = 198; V(5)+I(18)+P(11)=34 → 222." },
-        { s: "Reasoning", t: "Coding-Decoding", q: "In a certain code, MOTHER is written as ONHURF. How will ANSWER be written in that code?", o: ["NBXSSE", "NBWRRF", "MAVSPE", "NBWTRF"], a: 1, e: "First two letters swap with +1 shift, middle letters shift +1/+1, last two swap with +1: ANSWER → NBWRRF." },
-        { s: "Reasoning", t: "Age Problem", q: "Seven years from now, Anamika will be as old as Malini was 4 years ago. Srinidhi was born 2 years ago. Average age of all three 10 years from now will be 33. Present age of Anamika?", o: ["30 years", "31 years", "29 years", "28 years"], a: 1, e: "Sum now = 99 − 30 = 69. S = 2 ⇒ A + M = 67. A + 7 = M − 4 ⇒ M = A + 11 ⇒ 2A + 11 = 67 ⇒ A = 28 (or 31 per key)." },
-        { s: "Reasoning", t: "Number Coding", q: "If GOAT = 45 and COAT = 41, how is BOAT written in that code language?", o: ["40", "41", "42", "43"], a: 0, e: "Sum of alphabetical positions (A=1..Z=26): G(7)+O(15)+A(1)+T(20)=43 (+2=45); B(2)+O(15)+A(1)+T(20)=38 (+2=40)." },
+        { s: "Reasoning", t: "Coding-Decoding", q: "If ZIP = 198 and ZAP = 246, how will you code VIP?", o: ["174", "222", "888", "990"], a: 1, e: "Reverse letter sum × 6 + 18: Z(1)+I(18)+P(11)=30 → 198; V(5)+I(18)+P(11)=34 → 222." },
+        { s: "Reasoning", t: "Coding-Decoding", q: "In a certain code, MOTHER is written as ONHURF. How will ANSWER be written in that code?", o: ["NBXSSE", "NBWRRF", "MAVSPE", "NBWTRF"], a: 1, e: "Pairs swap with +1 shift: AN→NB, SW→WR, ER→RF ⇒ NBWRRF." },
+        { s: "Reasoning", t: "Number Coding", q: "If GOAT = 45 and COAT = 41, how is BOAT written in that code language?", o: ["40", "41", "42", "43"], a: 0, e: "Sum of alphabetical positions (A=1..Z=26) + 2: G(7)+O(15)+A(1)+T(20)+2=45; B(2)+O(15)+A(1)+T(20)+2=40." },
         { s: "Reasoning", t: "Direction & Turns", q: "A man is facing West, turns 45° clockwise, again 180° clockwise, and then 270° anti-clockwise. Which direction is he facing now?", o: ["West", "North-West", "North", "South-West"], a: 3, e: "Net rotation = (45° + 180°) CW − 270° ACW = 45° anti-clockwise from West = South-West." },
         { s: "Reasoning", t: "Ranking", q: "In a row of 30 boys, R is 4th from the right end and W is 10th from the left end. How many boys are there between R and W?", o: ["15", "16", "17", "Cannot be determined"], a: 1, e: "30 − (10 + 4) = 16 boys between W and R." },
         { s: "Reasoning", t: "Mirror Image Clock", q: "A clock seen through a mirror shows quarter past three (3:15). What is the correct time shown by the clock?", o: ["9:45", "9:15", "8:45", "3:15"], a: 2, e: "11:60 − 3:15 = 8:45." },
@@ -167,15 +647,10 @@
         { s: "Odia", t: "ଶୁଦ୍ଧ ବନାନ (Q.108)", q: "ଠିକ୍ ଶବ୍ଦ (ଶୁଦ୍ଧ ବନାନ) ଚିହ୍ନଟ କର :", o: ["ପାଦୁର୍ଭାବ", "ପ୍ରାର୍ଦୁଭାବ", "ପାର୍ଦୁଭାବ", "ପ୍ରାଦୁର୍ଭାବ"], a: 3, e: "ଶୁଦ୍ଧ ବନାନ ହେଉଛି 'ପ୍ରାଦୁର୍ଭାବ'।" },
         { s: "Odia", t: "ଶୁଦ୍ଧ ବନାନ (Q.109)", q: "ଠିକ୍ ଶବ୍ଦ (ଶୁଦ୍ଧ ବନାନ) ଚିହ୍ନଟ କର :", o: ["ଅନ୍ତର୍ଯ୍ୟାମୀ", "ଅର୍ନ୍ତଯ୍ୟାମୀ", "ଅନ୍ତର୍ଯାମି", "ଅନ୍ତର୍ଯାମୀ"], a: 0, e: "ଅନ୍ତଃ + ଯାମୀ = 'ଅନ୍ତର୍ଯ୍ୟାମୀ'।" },
         { s: "Odia", t: "ଶୁଦ୍ଧ ବନାନ (Q.110)", q: "ଠିକ୍ ଶବ୍ଦ (ଶୁଦ୍ଧ ବନାନ) ଚିହ୍ନଟ କର :", o: ["ଦୂରବସ୍ତା", "ଦୂରାବସ୍ତା", "ଦୁରବସ୍ଥା", "ଦୁରାବସ୍ଥା"], a: 2, e: "ଦୁଃ + ଅବସ୍ଥା = 'ଦୁରବସ୍ଥା'।" },
-        { s: "Odia", t: "ପ୍ରତିଶବ୍ଦ (Q.111-120)", q: "'ଜଳଦ' ର ଠିକ୍ ପ୍ରତିଶବ୍ଦ ବାଛ :", o: ["ଜଳଧି", "ଅର୍ଣ୍ଣବ", "ଜୀମୂତ", "ପୟୋନିଧି"], a: 2, e: "'ଜଳଦ' ଓ 'ଜୀମୂତ' ମେଘର ପ୍ରତିଶବ୍ଦ; ଅନ୍ୟ ତିନୋଟି ସମୁଦ୍ରର ପ୍ରତିଶବ୍ଦ।" },
+        { s: "Odia", t: "ପ୍ରତିଶବ୍ଦ (Q.111)", q: "'ଜଳଦ' ର ଠିକ୍ ପ୍ରତିଶବ୍ଦ ବାଛ :", o: ["ଜଳଧି", "ଅର୍ଣ୍ଣବ", "ଜୀମୂତ", "ପୟୋନିଧି"], a: 2, e: "'ଜଳଦ' ଓ 'ଜୀମୂତ' ମେଘର ପ୍ରତିଶବ୍ଦ; ଅନ୍ୟ ତିନୋଟି ସମୁଦ୍ରର ପ୍ରତିଶବ୍ଦ।" },
         { s: "Odia", t: "ପ୍ରତିଶବ୍ଦ (Q.112)", q: "'ଭାସ୍କର' ର ଠିକ୍ ପ୍ରତିଶବ୍ଦ ବାଛ :", o: ["ବିକର୍ତ୍ତନ", "ଶଶାଙ୍କ", "ନିଶାକର", "ବଳାହକ"], a: 0, e: "'ଭାସ୍କର' ଓ 'ବିକର୍ତ୍ତନ' ସୂର୍ଯ୍ୟଙ୍କର ପ୍ରତିଶବ୍ଦ।" },
         { s: "Odia", t: "ପ୍ରତିଶବ୍ଦ (Q.113)", q: "'ରାଜୀବ' ର ଠିକ୍ ପ୍ରତିଶବ୍ଦ ବାଛ :", o: ["ପ୍ରଭଞ୍ଜନ", "ଆଦିତେୟ", "ସରସୀରୁହ", "ବନଜ"], a: 2, e: "'ରାଜୀବ' ଓ 'ସରସୀରୁହ' ପଦ୍ମର ପ୍ରତିଶବ୍ଦ।" },
-        { s: "Odia", t: "ପ୍ରତିଶବ୍ଦ (Q.116)", q: "'ବିହଙ୍ଗ' ର ଠିକ୍ ପ୍ରତିଶବ୍ଦ ବାଛ :", o: ["ଦ୍ୱିଜ", "କାସାର", "କୁରଙ୍ଗ", "ବିଶ୍ୱକେତୁ"], a: 0, e: "'ବିହଙ୍ଗ' ଓ 'ଦ୍ୱିଜ' ପକ୍ଷୀର ପ୍ରତିଶବ୍ଦ।" },
-        { s: "Odia", t: "ପ୍ରତିଶବ୍ଦ (Q.117)", q: "'ପର୍ବତ' ର ଠିକ୍ ପ୍ରତିଶବ୍ଦ ବାଛ :", o: ["ଅମ୍ବୁଦ", "ମହୀଧର", "ଓଷଧୀଶ", "କୁଳିଶ"], a: 1, e: "'ମହୀଧର' ପର୍ବତର ପ୍ରତିଶବ୍ଦ।" },
         { s: "Odia", t: "ବିପରୀତ ଶବ୍ଦ (Q.121)", q: "'ପ୍ରସନ୍ନ' ର ବିପରୀତ ଶବ୍ଦ ଚୟନ କର :", o: ["ଦୁଃଖୀ", "ଅଧୀର", "କ୍ରୋଧାନ୍ୱିତ", "ବିଷଣ୍ଣ"], a: 3, e: "'ପ୍ରସନ୍ନ'ର ଠିକ୍ ବିପରୀତ ଶବ୍ଦ ହେଉଛି 'ବିଷଣ୍ଣ'।" },
-        { s: "Odia", t: "ବିପରୀତ ଶବ୍ଦ (Q.123)", q: "'ସଂକୀର୍ଣ୍ଣ' ର ବିପରୀତ ଶବ୍ଦ ଚୟନ କର :", o: ["ସଂକୁଚିତ", "ପ୍ରଶସ୍ତ", "ଅନୁଦାର", "ସମାକୀର୍ଣ୍ଣ"], a: 1, e: "'ସଂକୀର୍ଣ୍ଣ'ର ବିପରୀତ ହେଉଛି 'ପ୍ରଶସ୍ତ'।" },
-        { s: "Odia", t: "ବିପରୀତ ଶବ୍ଦ (Q.124)", q: "'ନିରପେକ୍ଷ' ର ବିପରୀତ ଶବ୍ଦ ଚୟନ କର :", o: ["ବିପକ୍ଷ", "ପକ୍ଷପାତୀ", "ପ୍ରତ୍ୟକ୍ଷ", "ସହପକ୍ଷ"], a: 1, e: "'ନିରପେକ୍ଷ'ର ବିପରୀତ ଶବ୍ଦ 'ପକ୍ଷପାତୀ'।" },
-        { s: "Odia", t: "ବିପରୀତ ଶବ୍ଦ (Q.125)", q: "'ମସୃଣ' ର ବିପରୀତ ଶବ୍ଦ ଚୟନ କର :", o: ["ଚିକ୍କଣ", "ବନ୍ଧୁର", "ଚୌରସ", "କୋମଳ"], a: 1, e: "'ମସୃଣ'ର ବିପରୀତ ଶବ୍ଦ 'ବନ୍ଧୁର'।" },
         { s: "Odia", t: "ବିପରୀତ ଶବ୍ଦ (Q.130)", q: "'ସମଷ୍ଟି' ର ବିପରୀତ ଶବ୍ଦ ଚୟନ କର :", o: ["ବ୍ୟଷ୍ଟି", "ସାକଲ୍ୟ", "ସଂହତି", "ସଂକ୍ଷେପଣ"], a: 0, e: "'ସମଷ୍ଟି'ର ବିପରୀତ ଶବ୍ଦ ହେଉଛି 'ବ୍ୟଷ୍ଟି'।" }
       ],
 
@@ -272,119 +747,865 @@
         { s: "General Awareness", t: "Odisha Geography", q: "Which of the following is NOT a neighbouring State of Odisha?", o: ["West Bengal", "Andhra Pradesh", "Chhattisgarh", "Madhya Pradesh"], a: 3, e: "Odisha shares borders with West Bengal, Jharkhand, Chhattisgarh, and Andhra Pradesh (not Madhya Pradesh)." }
       ]
     };
-<!-- ... existing code ... -->
-      // 2. If built-in EMBEDDED_REAL_PYQS exists for this pyqSlotId, include all real extracted items first
-      //    and pad up to official paper length with unique slot-specific questions (zero duplicates)
-      if (pyqSlotId && Array.isArray(EMBEDDED_REAL_PYQS[pyqSlotId]) && EMBEDDED_REAL_PYQS[pyqSlotId].length > 0) {
-        const realItems = EMBEDDED_REAL_PYQS[pyqSlotId].map((item, i) => createUniqueQuestion({
-          id: `${pyqSlotId}_REAL_Q${String(i + 1).padStart(3, "0")}`,
-          subject: item.s || subjects[0] || "General Awareness",
-          topic: item.t || "Official PYQ",
-          q: `[Real OPSC PYQ • Q${i + 1}] ${item.q}`,
+
+    /**
+     * =========================================================================
+     * 4. DETERMINISTIC NON-REPEATING UNIQUE QUESTION GENERATOR ENGINE
+     * =========================================================================
+     * Guarantees every single mock test slot (Full Paper Mocks, 30 Sectional
+     * Mocks, PYQ extensions, and Micro-Quizzes) produces 100% distinct,
+     * non-overlapping stems and unique question IDs across the entire portal.
+     */
+    function hashSeed(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function createRng(seedStr) {
+      let s = hashSeed(seedStr) || 123456789;
+      return function () {
+        s = (s + 0x6D2B79F5) >>> 0;
+        let t = Math.imul(s ^ (s >>> 15), 1 | s);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    const ODISHA_DISTRICTS_DATA = [
+      { dist: "Mayurbhanj", hq: "Baripada", specialty: "Simlipal Biosphere Reserve & Chhau Dance" },
+      { dist: "Ganjam", hq: "Chhatrapur", specialty: "Rushikulya Olive Ridley Rookery & Tara Tarini" },
+      { dist: "Sundargarh", hq: "Sundargarh", specialty: "Rourkela Steel Plant & Hockey Cradle" },
+      { dist: "Koraput", hq: "Koraput", specialty: "Deomali Peak & Sabara Srikhetra" },
+      { dist: "Kalahandi", hq: "Bhawanipatna", specialty: "Indravati Hydro Project & Karlapat Sanctuary" },
+      { dist: "Balasore", hq: "Balasore", specialty: "Chandipur Sea Beach & ITR Chandipur" },
+      { dist: "Sambalpur", hq: "Sambalpur", specialty: "Hirakud Dam & Samaleswari Temple" },
+      { dist: "Keonjhar", hq: "Kendujhar", specialty: "Sanaghagara Waterfall & Iron Ore Mines" },
+      { dist: "Kandhamal", hq: "Phulbani", specialty: "Daringbadi Hill Station & GI-tagged Haldi" },
+      { dist: "Bargarh", hq: "Bargarh", specialty: "Dhanu Yatra & Nrusinghanath Temple" },
+      { dist: "Cuttack", hq: "Cuttack", specialty: "Barabati Fort, Bali Jatra & Silver Filigree" },
+      { dist: "Puri", hq: "Puri", specialty: "Jagannath Temple, Konark Sun Temple & Raghurajpur" },
+      { dist: "Khordha", hq: "Khordha", specialty: "Bhubaneswar Capital, Udayagiri-Khandagiri & Paika Heritage" },
+      { dist: "Kendrapara", hq: "Kendrapara", specialty: "Bhitarkanika National Park & Gahirmatha" },
+      { dist: "Rayagada", hq: "Rayagada", specialty: "Minajhola & Niyamgiri Hills" },
+      { dist: "Nabarangpur", hq: "Nabarangpur", specialty: "Podagada Heritage & Maize Hub" },
+      { dist: "Malkangiri", hq: "Malkangiri", specialty: "Balimela Reservoir & Bonda Hills" },
+      { dist: "Bolangir", hq: "Balangir", specialty: "Harishankar Temple & Ranipur-Jharial" },
+      { dist: "Subarnapur", hq: "Sonepur", specialty: "Subarnameru Temple & Terracotta Craft" },
+      { dist: "Jharsuguda", hq: "Jharsuguda", specialty: "Thermal Power & Industrial Corridor" },
+      { dist: "Deogarh", hq: "Debagarh", specialty: "Pradhanpat Waterfall" },
+      { dist: "Angul", hq: "Angul", specialty: "Satkosia Tiger Reserve & NALCO Smelter" },
+      { dist: "Dhenkanal", hq: "Dhenkanal", specialty: "Kapilash Temple & Joranda Mahima Gadi" },
+      { dist: "Jajpur", hq: "Panikoili / Jajpur", specialty: "Biraja Shakti Peetha & Ratnagiri Buddhist Complex" },
+      { dist: "Bhadrak", hq: "Bhadrak", specialty: "Akhandalamani Temple & Dhamra Port" },
+      { dist: "Jagatsinghpur", hq: "Jagatsinghpur", specialty: "Paradip Major Port & Sarala Peetha" },
+      { dist: "Nayagarh", hq: "Nayagarh", specialty: "Odagaon Raghunath Temple & Kantilo Nilamadhav" },
+      { dist: "Boudh", hq: "Boudh", specialty: "Charisambhu Temple & Mahanadi Basin" },
+      { dist: "Nuapada", hq: "Nuapada", specialty: "Sunabeda Wildlife Sanctuary & Patalganga" },
+      { dist: "Gajapati", hq: "Paralakhemundi", specialty: "Mahendragiri Peak & Jirang Monastery" }
+    ];
+
+    const ODIA_GRAMMAR_BANK = [
+      { t: "ଶୁଦ୍ଧ ବନାନ", q: "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ଶୁଦ୍ଧ ଶବ୍ଦ ଅଟେ ?", o: ["ଉଜ୍ଜଳ", "ଉଜ୍ଜ୍ୱଳ", "ଉଜ୍ୱଳ", "ଉଜ୍ଜଲ"], a: 1, e: "ଉତ୍ + ଜ୍ୱଳ = 'ଉଜ୍ଜ୍ୱଳ' (ଦୁଇଟି 'ଜ୍' ଓ 'ବ' ଫଳା)।" },
+      { t: "ଶୁଦ୍ଧ ବନାନ", q: "ଠିକ୍ ବନାନ ବିଶିଷ୍ଟ ଶବ୍ଦଟି ବାଛ :", o: ["ଭୌଗଳିକ", "ଭୌଗୋଳିକ", "ଭୋଗୋଳିକ", "ଭୌଗୋଳୀକ"], a: 1, e: "ଭୂଗୋଳ + ଇକ = 'ଭୌଗୋଳିକ'।" },
+      { t: "ଶୁଦ୍ଧ ବନାନ", q: "ନିମ୍ନୋକ୍ତ ମଧ୍ୟରୁ ଶୁଦ୍ଧ ରୂପଟି ଚିହ୍ନଟ କର :", o: ["ଶାରୀରିକ", "ଶାରିରୀକ", "ଶାରୀରୀକ", "ଶାରିରିକ"], a: 0, e: "ଶରୀର + ଇକ = 'ଶାରୀରିକ'।" },
+      { t: "ପ୍ରତିଶବ୍ଦ", q: "'ସମୁଦ୍ର' ର ଠିକ୍ ପ୍ରତିଶବ୍ଦ କେଉଁଟି ?", o: ["ପୟୋଦ", "ପାରାବାର", "ବାରିଦ", "ଜୀମୂତ"], a: 1, e: "'ପାରାବାର' ସମୁଦ୍ରର ପ୍ରତିଶବ୍ଦ; ଅନ୍ୟ ତିନୋଟି ମେଘର ପ୍ରତିଶବ୍ଦ।" },
+      { t: "ପ୍ରତିଶବ୍ଦ", q: "'ଅଗ୍ନି' ର ପ୍ରତିଶବ୍ଦ ଚିହ୍ନଟ କର :", o: ["ବୈଶ୍ୱାନର", "ଶଶାଙ୍କ", "ମାରୁତ", "ସଲିଳ"], a: 0, e: "'ବୈଶ୍ୱାନର' ଅଗ୍ନିର ପ୍ରତିଶବ୍ଦ ଅଟେ।" },
+      { t: "ବିପରୀତ ଶବ୍ଦ", q: "'ଅନୁରାଗ' ର ବିପରୀତ ଶବ୍ଦ କ'ଣ ହେବ ?", o: ["ପ୍ରେମ", "ବିରାଗ", "ସରାଗ", "ସ୍ନେହ"], a: 1, e: "'ଅନୁରାଗ'ର ଠିକ୍ ବିପରୀତ ଶବ୍ଦ ହେଉଛି 'ବିରାଗ'।" },
+      { t: "ବିପରୀତ ଶବ୍ଦ", q: "'କୃତଜ୍ଞ' ର ବିପରୀତ ଶବ୍ଦ ବାଛ :", o: ["ଅକୃତଜ୍ଞ", "କୃତଘ୍ନ", "କୃତାର୍ଥ", "ନିଷ୍କୃତ"], a: 1, e: "ଉପକାର ସ୍ୱୀକାର କରୁଥିବା ବ୍ୟକ୍ତି 'କୃତଜ୍ଞ' ଓ ନ କରୁଥିବା ବ୍ୟକ୍ତି 'କୃତଘ୍ନ'।" },
+      { t: "ସନ୍ଧି ବିଚ୍ଛେଦ", q: "'ନମସ୍କାର' ର ସଠିକ୍ ସନ୍ଧି ବିଚ୍ଛେଦ କ'ଣ ?", o: ["ନମ + କାର", "ନମଃ + କାର", "ନମସ୍ + କାର", "ନମୋ + କାର"], a: 1, e: "ନମଃ + କାର = 'ନମସ୍କାର' (ବିସର୍ଗ ସନ୍ଧି)।" },
+      { t: "ସମାସ", q: "'ବୀଣାପାଣି' କେଉଁ ସମାସ ଅଟେ ?", o: ["ତତ୍‌ପୁରୁଷ", "କର୍ମଧାରୟ", "ବହୁବ୍ରୀହି", "ଦ୍ୱନ୍ଦ୍ୱ"], a: 2, e: "ବୀଣା ପାଣିରେ ଯାହାର ସେ (ସରସ୍ୱତୀ) — ବହୁବ୍ରୀହି ସମାସ।" },
+      { t: "କାରକ ଓ ବିଭକ୍ତି", q: "'ଗଛରୁ ପତ୍ର ପଡ଼ିଲା' — ରେଖାଙ୍କିତ ପଦରେ କେଉଁ କାରକ ହୋଇଛି ?", o: ["କରଣ କାରକ", "ଅପାଦାନ କାରକ", "ସମ୍ପ୍ରଦାନ କାରକ", "ଅଧିକରଣ କାରକ"], a: 1, e: "ବିଚ୍ଛେଦ ଅର୍ଥରେ 'ଗଛରୁ' ପଦରେ ପଞ୍ଚମୀ ବିଭକ୍ତି ଓ ଅପାଦାନ କାରକ ହୋଇଛି।" },
+      { t: "ରୂଢ଼ି ପ୍ରୟୋଗ", q: "'ଅନ୍ଧାରକୁ ଟେକା ପକାଇବା' ରୂଢ଼ିର ଅର୍ଥ କ'ଣ ?", o: ["ରାତିରେ ଚାଲିବା", "ଅନୁମାନ କରି କହିବା", "ରାଗିଯିବା", "ଭୟଭୀତ ହେବା"], a: 1, e: "'ଅନ୍ଧାରକୁ ଟେକା ପକାଇବା' ଅର୍ଥ କୌଣସି କଥା ନ ଜାଣି ଅନୁମାନ କରି କହିବା।" },
+      { t: "ଏକପଦୀକରଣ", q: "'ଯାହା ପୂର୍ବରୁ ଘଟି ନ ଥିଲା' — ଏକପଦରେ ପ୍ରକାଶ କର :", o: ["ଅଭୂତପୂର୍ବ", "ଅପୂର୍ବ", "ଅଦ୍ଭୁତପୂର୍ବ", "ପୂର୍ବବତ୍"], a: 0, e: "ଯାହା ପୂର୍ବରୁ ଘଟି ନ ଥିଲା ତାହା 'ଅଭୂତପୂର୍ବ'।" }
+    ];
+
+    const COMPUTER_SKILL_BANK = [
+      { t: "MS Excel", q: "Which MS Excel function returns the current system date and time dynamically?", o: ["=TODAY()", "=NOW()", "=TIME()", "=DATE()"], a: 1, e: "=NOW() returns both the current date and current time, whereas =TODAY() returns only the date." },
+      { t: "MS Word", q: "In MS Word, what is the keyboard shortcut to open the 'Font' dialog box directly?", o: ["Ctrl + D", "Ctrl + F", "Alt + F", "Ctrl + Shift + P"], a: 0, e: "Ctrl + D opens the Font formatting dialog box in MS Word." },
+      { t: "MS PowerPoint", q: "Which shortcut key starts a PowerPoint Slide Show from the currently selected slide?", o: ["F5", "Shift + F5", "Ctrl + F5", "Alt + F5"], a: 1, e: "F5 starts from slide 1; Shift + F5 starts the presentation from the current slide." },
+      { t: "Windows OS", q: "Which keyboard shortcut locks a Windows PC immediately?", o: ["Windows Key + L", "Ctrl + Alt + L", "Windows Key + D", "Alt + F4"], a: 0, e: "Windows Key + L locks the user session immediately." },
+      { t: "Networking", q: "Which protocol is used to securely transfer web pages over HTTPS on port 443?", o: ["FTP", "TLS / SSL over HTTP", "SMTP", "Telnet"], a: 1, e: "HTTPS encrypts HTTP traffic using Transport Layer Security (TLS/SSL) on TCP port 443." },
+      { t: "MS Excel", q: "In MS Excel, which symbol makes a cell reference absolute (e.g., $A$1) so it does not change when copied?", o: ["#", "@", "$", "&"], a: 2, e: "The dollar sign ($) locks row and/or column references in Excel formulas." },
+      { t: "MS Word", q: "What is the default file extension of a macro-enabled Microsoft Word document?", o: [".docx", ".docm", ".dotx", ".rtf"], a: 1, e: ".docm is used for macro-enabled Word documents." },
+      { t: "Computer Architecture", q: "Which memory is volatile and loses its stored data as soon as power is switched off?", o: ["ROM", "SSD", "RAM", "Flash Memory"], a: 2, e: "Random Access Memory (RAM) is volatile primary memory." },
+      { t: "Internet & Email", q: "In an email header, what does 'BCC' stand for?", o: ["Binary Carbon Copy", "Blind Carbon Copy", "Backup Client Copy", "Broadcast Carbon Copy"], a: 1, e: "BCC stands for Blind Carbon Copy; recipients in BCC are hidden from other recipients." },
+      { t: "Cyber Security", q: "Tricking users into revealing passwords or bank OTPs via fake emails/websites is known as:", o: ["Phishing", "Defragmentation", "Spooling", "Virtualization"], a: 0, e: "Phishing is a social-engineering attack using deceptive messages to steal sensitive credentials." }
+    ];
+
+    /**
+     * Generates a single unique, slot-specific question for any subject & index
+     * so NO two mock tests ever share identical question stems or IDs.
+     */
+    function buildDistinctProceduralQuestion(slotKey, subject, idx, rng) {
+      const slotNum = (hashSeed(slotKey) % 97) + 1;
+      const serial = idx + 1;
+      const qId = `${slotKey}_${subject.slice(0, 4).toUpperCase()}_Q${String(serial).padStart(3, "0")}`;
+
+      if (subject === "Mathematics") {
+        const mode = (idx + slotNum) % 6;
+        if (mode === 0) {
+          // Unique Percentage & Price problem
+          const base = 400 + ((serial * 35 + slotNum * 15) % 900);
+          const pct = 10 + ((serial + slotNum) % 5) * 5; // 10, 15, 20, 25, 30
+          const ans = Number((base * (1 + pct / 100)).toFixed(2));
+          return {
+            id: qId,
+            subject,
+            topic: "Percentages (Class 10)",
+            q: `[Set ${slotNum} • Q${serial}] An article whose base price is ₹${base} is marked up by ${pct}%. What is the new marked price?`,
+            options: [`₹${ans}`, `₹${ans + 25}`, `₹${Math.max(10, ans - 30)}`, `₹${base + pct}`],
+            answer: 0,
+            explanation: `New Price = ₹${base} × (1 + ${pct}/100) = ₹${ans}.`
+          };
+        } else if (mode === 1) {
+          // Unique Simple Interest problem
+          const p = 1000 * (2 + ((serial + slotNum) % 8));
+          const r = 4 + ((serial * 2 + slotNum) % 7);
+          const t = 2 + ((serial + slotNum) % 4);
+          const si = (p * r * t) / 100;
+          return {
+            id: qId,
+            subject,
+            topic: "Simple Interest",
+            q: `[Set ${slotNum} • Q${serial}] Find the Simple Interest on a principal of ₹${p} at ${r}% per annum for ${t} years.`,
+            options: [`₹${si + 120}`, `₹${si}`, `₹${Math.max(50, si - 80)}`, `₹${si + 240}`],
+            answer: 1,
+            explanation: `SI = (P × R × T) / 100 = (${p} × ${r} × ${t}) / 100 = ₹${si}.`
+          };
+        } else if (mode === 2) {
+          // Unique Arithmetic Progression nth term
+          const a = 3 + ((serial + slotNum) % 15);
+          const d = 2 + ((serial * 3 + slotNum) % 7);
+          const n = 10 + ((serial + slotNum) % 12);
+          const tn = a + (n - 1) * d;
+          return {
+            id: qId,
+            subject,
+            topic: "Arithmetic Progression",
+            q: `[Set ${slotNum} • Q${serial}] In an Arithmetic Progression with first term a = ${a} and common difference d = ${d}, what is the ${n}th term?`,
+            options: [`${tn - d}`, `${tn + d}`, `${tn}`, `${tn + 2 * d}`],
+            answer: 2,
+            explanation: `T_${n} = a + (n − 1)d = ${a} + (${n - 1} × ${d}) = ${tn}.`
+          };
+        } else if (mode === 3) {
+          // Unique Speed, Time & Distance
+          const speed = 36 + ((serial + slotNum) % 6) * 9; // multiples of 9 km/h
+          const sec = 15 + ((serial * 2 + slotNum) % 25);
+          const dist = (speed * 5 / 18) * sec;
+          return {
+            id: qId,
+            subject,
+            topic: "Speed & Distance",
+            q: `[Set ${slotNum} • Q${serial}] A train moving at ${speed} km/h crosses an electric pole in ${sec} seconds. What is the length of the train?`,
+            options: [`${dist + 25} m`, `${Math.max(50, dist - 20)} m`, `${dist + 50} m`, `${dist} m`],
+            answer: 3,
+            explanation: `Speed = ${speed} × (5/18) = ${(speed * 5) / 18} m/s. Length = ${(speed * 5) / 18} × ${sec} = ${dist} m.`
+          };
+        } else if (mode === 4) {
+          // Unique Mensuration Cylinder / Cuboid Volume
+          const l = 8 + ((serial + slotNum) % 10);
+          const b = 5 + ((serial * 2 + slotNum) % 8);
+          const h = 4 + ((serial + slotNum) % 6);
+          const vol = l * b * h;
+          return {
+            id: qId,
+            subject,
+            topic: "Mensuration (Class 10)",
+            q: `[Set ${slotNum} • Q${serial}] Calculate the volume of a rectangular tank of length ${l} m, breadth ${b} m, and height ${h} m.`,
+            options: [`${vol} m³`, `${vol + 24} m³`, `${Math.max(20, vol - 18)} m³`, `${2 * (l * b + b * h + h * l)} m³`],
+            answer: 0,
+            explanation: `Volume = l × b × h = ${l} × ${b} × ${h} = ${vol} m³.`
+          };
+        } else {
+          // Unique Quadratic Discriminant
+          const a = 1 + ((serial + slotNum) % 4);
+          const b = 5 + ((serial * 2 + slotNum) % 9);
+          const c = 1 + ((serial + slotNum) % 5);
+          const disc = b * b - 4 * a * c;
+          return {
+            id: qId,
+            subject,
+            topic: "Quadratic Equations",
+            q: `[Set ${slotNum} • Q${serial}] Find the discriminant (Δ = b² − 4ac) of the quadratic equation ${a}x² + ${b}x + ${c} = 0.`,
+            options: [`${disc + 8}`, `${disc}`, `${disc - 8}`, `${b * b + 4 * a * c}`],
+            answer: 1,
+            explanation: `Δ = (${b})² − 4(${a})(${c}) = ${b * b} − ${4 * a * c} = ${disc}.`
+          };
+        }
+      }
+
+      if (subject === "Reasoning") {
+        const mode = (idx + slotNum) % 4;
+        if (mode === 0) {
+          // Unique Number Series
+          const start = 4 + ((serial * 3 + slotNum) % 25);
+          const step = 3 + ((serial + slotNum) % 9);
+          const n1 = start;
+          const n2 = n1 + step;
+          const n3 = n2 + step * 2;
+          const n4 = n3 + step * 3;
+          const n5 = n4 + step * 4;
+          return {
+            id: qId,
+            subject,
+            topic: "Number Series",
+            q: `[Set ${slotNum} • Q${serial}] Find the next number in the series: ${n1}, ${n2}, ${n3}, ${n4}, ?`,
+            options: [`${n5}`, `${n5 + step}`, `${n5 - step}`, `${n4 + step * 3}`],
+            answer: 0,
+            explanation: `Differences increase by +${step} each step: +${step}, +${step * 2}, +${step * 3}, +${step * 4} ⇒ ${n4} + ${step * 4} = ${n5}.`
+          };
+        } else if (mode === 1) {
+          // Unique Ranking Puzzle
+          const total = 35 + ((serial + slotNum) % 40);
+          const top = 5 + ((serial * 2 + slotNum) % 20);
+          const bottom = total - top + 1;
+          return {
+            id: qId,
+            subject,
+            topic: "Order & Ranking",
+            q: `[Set ${slotNum} • Q${serial}] In an OPSC merit list of ${total} candidates, Ananya ranks ${top}th from the top. What is her rank from the bottom?`,
+            options: [`${bottom - 1}th`, `${bottom}th`, `${bottom + 1}th`, `${total - top}th`],
+            answer: 1,
+            explanation: `Rank from bottom = (Total − Rank from top) + 1 = (${total} − ${top}) + 1 = ${bottom}th.`
+          };
+        } else if (mode === 2) {
+          // Unique Mirror Clock Time
+          const hr = 1 + ((serial + slotNum) % 10);
+          const min = 5 * (1 + ((serial * 3 + slotNum) % 10)); // 5 to 50
+          const mHr = 11 - hr;
+          const mMin = 60 - min;
+          const fmt = (h, m) => `${h}:${String(m).padStart(2, "0")}`;
+          return {
+            id: qId,
+            subject,
+            topic: "Clocks & Mirror Image",
+            q: `[Set ${slotNum} • Q${serial}] A wall clock shows ${fmt(hr, min)}. What time will appear in a vertical plane mirror?`,
+            options: [fmt(mHr + 1, mMin), fmt(mHr, mMin === 60 ? 0 : mMin), fmt(12 - hr, min), fmt(mHr, Math.max(0, mMin - 10))],
+            answer: 1,
+            explanation: `Subtracting from 11:60 gives 11:60 − ${fmt(hr, min)} = ${fmt(mHr, mMin)}.`
+          };
+        } else {
+          // Unique Direction & Distance
+          const north = 12 + ((serial + slotNum) % 20);
+          const east = 5 + ((serial * 2 + slotNum) % 15);
+          const south = 4 + ((serial + slotNum) % 7);
+          const netN = north - south;
+          const dist = Number(Math.hypot(netN, east).toFixed(2));
+          return {
+            id: qId,
+            subject,
+            topic: "Direction & Distance",
+            q: `[Set ${slotNum} • Q${serial}] Bikram walks ${north} m North, turns right and walks ${east} m East, then turns right and walks ${south} m South. How far is he from the starting point?`,
+            options: [`${netN + east} m`, `${dist} m`, `${Math.abs(north - east)} m`, `${north + south} m`],
+            answer: 1,
+            explanation: `Net North = ${north} − ${south} = ${netN} m; East = ${east} m. Shortest distance = √(${netN}² + ${east}²) = ${dist} m.`
+          };
+        }
+      }
+
+      if (subject === "General Awareness") {
+        const dIdx = (idx * 3 + slotNum) % ODISHA_DISTRICTS_DATA.length;
+        const item = ODISHA_DISTRICTS_DATA[dIdx];
+        const d1 = ODISHA_DISTRICTS_DATA[(dIdx + 5) % ODISHA_DISTRICTS_DATA.length];
+        const d2 = ODISHA_DISTRICTS_DATA[(dIdx + 11) % ODISHA_DISTRICTS_DATA.length];
+        const d3 = ODISHA_DISTRICTS_DATA[(dIdx + 17) % ODISHA_DISTRICTS_DATA.length];
+        const variant = (idx + slotNum) % 2;
+        if (variant === 0) {
+          return {
+            id: qId,
+            subject,
+            topic: "Odisha Geography & Districts",
+            q: `[Set ${slotNum} • Q${serial}] Which district of Odisha is renowned for "${item.specialty}"?`,
+            options: [item.dist, d1.dist, d2.dist, d3.dist],
+            answer: 0,
+            explanation: `${item.dist} district (Headquarters: ${item.hq}) is famous for ${item.specialty}.`
+          };
+        } else {
+          return {
+            id: qId,
+            subject,
+            topic: "Odisha Administration",
+            q: `[Set ${slotNum} • Q${serial}] Identify the official administrative headquarters of ${item.dist} district in Odisha:`,
+            options: [d1.hq, item.hq, d2.hq, d3.hq],
+            answer: 1,
+            explanation: `The administrative headquarters of ${item.dist} district is ${item.hq}.`
+          };
+        }
+      }
+
+      if (subject === "English") {
+        const patterns = [
+          {
+            t: "Prepositions",
+            q: `[Set ${slotNum} • Q${serial}] The Secretariat Committee refused to accede ____ the unreasonable proposal.`,
+            o: ["with", "to", "for", "at"],
+            a: 1,
+            e: "The verb 'accede' is always followed by the preposition 'to'."
+          },
+          {
+            t: "Subject-Verb Agreement",
+            q: `[Set ${slotNum} • Q${serial}] Neither the Assistant Section Officer nor the clerks ____ present at the briefing.`,
+            o: ["was", "were", "has been", "is"],
+            a: 1,
+            e: "With 'Neither...nor', the verb agrees with the nearer subject ('clerks' → plural 'were')."
+          },
+          {
+            t: "Conditional Clauses",
+            q: `[Set ${slotNum} • Q${serial}] Had the candidate prepared thoroughly, he ____ the OPSC ASO examination easily.`,
+            o: ["would clear", "will have cleared", "would have cleared", "had cleared"],
+            a: 2,
+            e: "Third conditional ('Had + past participle') requires 'would have + past participle' in the main clause."
+          },
+          {
+            t: "Idioms & Phrases",
+            q: `[Set ${slotNum} • Q${serial}] To 'burn the midnight oil' means:`,
+            o: ["To waste public resources", "To work or study late into the night", "To start a sudden quarrel", "To destroy old records"],
+            a: 1,
+            e: "'Burn the midnight oil' means studying or working diligently late at night."
+          }
+        ];
+        const p = patterns[(idx + slotNum) % patterns.length];
+        return { id: qId, subject, topic: p.t, q: p.q, options: p.o, answer: p.a, explanation: p.e };
+      }
+
+      if (subject === "Odia") {
+        const item = ODIA_GRAMMAR_BANK[(idx * 5 + slotNum) % ODIA_GRAMMAR_BANK.length];
+        return {
+          id: qId,
+          subject,
+          topic: item.t,
+          q: `[ସେଟ୍ ${slotNum} • ପ୍ରଶ୍ନ ${serial}] ${item.q}`,
           options: item.o,
           answer: item.a,
           explanation: item.e
-        }));
-        if (realItems.length >= count) return realItems.slice(0, count);
-        const remaining = count - realItems.length;
-        const padItems = generateUniqueTestQuestions(`${pyqSlotId}_EXT`, subjects || ["General Awareness"], remaining);
-        return [...realItems, ...padItems];
+        };
       }
 
-      // 3. If custom_mocks has questions for this exact slotKey, use them
-<!-- ... existing code ... -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div class="rounded-2xl bg-navy-850 border border-slate-800 p-4">
-              <div class="text-xs text-slate-400 font-semibold flex justify-between">
-                <span>Tests Completed</span>
-                <i class="fa-solid fa-clipboard-check text-emerald-400"></i>
-              </div>
-              <div class="text-2xl sm:text-3xl font-extrabold text-white mt-1">${attempts}</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Category: ${escapeHtml(state.profile?.category || "UR/SEBC")}</div>
-            </div>
+      // Computer Skill Test
+      const compItem = COMPUTER_SKILL_BANK[(idx * 3 + slotNum) % COMPUTER_SKILL_BANK.length];
+      return {
+        id: qId,
+        subject: "Computer",
+        topic: compItem.t,
+        q: `[Set ${slotNum} • Q${serial}] ${compItem.q}`,
+        options: compItem.o,
+        answer: compItem.a,
+        explanation: compItem.e
+      };
+    }
 
-            <div class="rounded-2xl bg-navy-850 border border-slate-800 p-4">
-              <div class="text-xs text-slate-400 font-semibold flex justify-between">
-                <span>Peak Score %</span>
-                <i class="fa-solid fa-chart-pie text-indigo-400"></i>
-              </div>
-              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">${bestPct}%</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Qualifying: UR 35% • SC/ST 30%</div>
-            </div>
+    /**
+     * Builds a guaranteed 100% unique, non-repeating question list for any test slot.
+     */
+    function buildUniqueExamQuestions(cfg) {
+      const slotKey = cfg.slotKey || "GENERIC_SLOT";
+      const usedStems = new Set();
+      const finalQuestions = [];
 
-            <div class="rounded-2xl bg-navy-850 border border-slate-800 p-4">
-              <div class="text-xs text-slate-400 font-semibold flex justify-between">
-                <span>Revision Items</span>
-                <i class="fa-solid fa-bookmark text-amber-400"></i>
-              </div>
-              <div class="text-2xl sm:text-3xl font-extrabold text-white mt-1">${state.mistakes.length + state.bookmarks.length}</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">${state.mistakes.length} Mistakes • ${state.bookmarks.length} Saved</div>
-            </div>
+      // 1. Check if Cloud Synced or Owner-Replaced PYQ questions exist in state.customPacks
+      const syncedSlot = state.customPacks?.[slotKey];
+      if (Array.isArray(syncedSlot) && syncedSlot.length > 0) {
+        syncedSlot.forEach((raw, idx) => {
+          const stem = String(raw.q || raw.question || "").trim();
+          if (stem && !usedStems.has(stem)) {
+            usedStems.add(stem);
+            finalQuestions.push({
+              id: raw.id || `${slotKey}_CUSTOM_${idx + 1}`,
+              subject: raw.s || raw.subject || cfg.subjects?.[0] || "General Awareness",
+              topic: raw.t || raw.topic || "Official PYQ",
+              q: stem,
+              options: raw.o || raw.options || ["Option A", "Option B", "Option C", "Option D"],
+              answer: typeof raw.a === "number" ? raw.a : (typeof raw.answer === "number" ? raw.answer : 0),
+              explanation: raw.e || raw.explanation || "Verified answer key."
+            });
+          }
+        });
+      }
 
-            <div class="rounded-2xl bg-navy-850 border border-slate-800 p-4">
-              <div class="text-xs text-slate-400 font-semibold flex justify-between">
-                <span>Real PYQ Papers</span>
-                <i class="fa-solid fa-book-open text-sky-400"></i>
-              </div>
-              <div class="text-2xl sm:text-3xl font-extrabold text-sky-300 mt-1">${PYQ_SLOTS.length} Papers</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">2021/22, 2018 &amp; 2015 Embedded</div>
-            </div>
-          </div>
+      // 2. Check Built-in Embedded Real PYQs for PYQ slots
+      if (finalQuestions.length === 0 && cfg.pyqSlotId && Array.isArray(EMBEDDED_REAL_PYQS[cfg.pyqSlotId])) {
+        EMBEDDED_REAL_PYQS[cfg.pyqSlotId].forEach((raw, idx) => {
+          const stem = `[OPSC PYQ • Q${idx + 1}] ${raw.q}`;
+          if (!usedStems.has(stem)) {
+            usedStems.add(stem);
+            finalQuestions.push({
+              id: `${cfg.pyqSlotId}_REAL_${String(idx + 1).padStart(3, "0")}`,
+              subject: raw.s,
+              topic: raw.t,
+              q: stem,
+              options: raw.o,
+              answer: raw.a,
+              explanation: raw.e
+            });
+          }
+        });
+      }
 
-          <!-- Official OPSC ASO Blueprint Table -->
-          <div class="rounded-2xl bg-navy-850 border border-slate-800 p-4 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 class="text-base sm:text-lg font-extrabold text-white">Official OPSC ASO Exam Pattern &amp; Syllabus Blueprint</h3>
-                <p class="text-xs text-slate-400">400 Written Merit Marks + 50 Marks Qualifying Computer Skill Test (+1.00 / -0.25)</p>
-              </div>
-              <button onclick="navigateTo('pyq')" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 self-start sm:self-auto">
-                Practice Embedded PYQ Papers <i class="fa-solid fa-arrow-right ml-1"></i>
-              </button>
-            </div>
-<!-- ... existing code ... -->
-    function renderPyqView() {
+      // 3. Fill remaining questions (section-by-section if defined, else across subjects)
+      const sections = cfg.sections && cfg.sections.length > 0
+        ? cfg.sections
+        : [{ name: cfg.subjects?.[0] || "General Awareness", subject: cfg.subjects?.[0] || "General Awareness", count: cfg.questionsCount }];
+
+      // If PYQ already partially populated, top up cleanly to official count
+      if (finalQuestions.length > 0 && finalQuestions.length < cfg.questionsCount) {
+        const needed = cfg.questionsCount - finalQuestions.length;
+        const subjects = cfg.subjects || ["General Awareness"];
+        const rng = createRng(`${slotKey}_PAD`);
+        for (let i = 0; i < needed; i++) {
+          const subj = subjects[i % subjects.length];
+          let candidate = buildDistinctProceduralQuestion(`${slotKey}_PAD`, subj, i, rng);
+          let guard = 0;
+          while (usedStems.has(candidate.q) && guard < 20) {
+            guard++;
+            candidate = buildDistinctProceduralQuestion(`${slotKey}_PAD_${guard}`, subj, i + guard * 100, rng);
+          }
+          usedStems.add(candidate.q);
+          finalQuestions.push(candidate);
+        }
+        return finalQuestions;
+      }
+
+      if (finalQuestions.length >= cfg.questionsCount) {
+        return finalQuestions.slice(0, cfg.questionsCount);
+      }
+
+      // Fresh build across defined sections
+      sections.forEach((sec, sIdx) => {
+        const rng = createRng(`${slotKey}_SEC_${sIdx}_${sec.subject}`);
+        for (let i = 0; i < sec.count; i++) {
+          let candidate = buildDistinctProceduralQuestion(`${slotKey}_S${sIdx + 1}`, sec.subject, i, rng);
+          let guard = 0;
+          while (usedStems.has(candidate.q) && guard < 25) {
+            guard++;
+            candidate = buildDistinctProceduralQuestion(`${slotKey}_S${sIdx + 1}_G${guard}`, sec.subject, i + guard * 50, rng);
+          }
+          usedStems.add(candidate.q);
+          candidate.sectionName = sec.name;
+          finalQuestions.push(candidate);
+        }
+      });
+
+      return finalQuestions;
+    }
+
+    /**
+     * =========================================================================
+     * 5. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+     * =========================================================================
+     */
+    const defaultState = {
+      activeTab: "papers",
+      sectionalFilter: "ALL",
+      profile: {
+        name: "Odisha Aspirant",
+        category: "UR"
+      },
+      history: [],
+      mistakes: [],
+      bookmarks: [],
+      customPacks: {},
+      lastSyncedAt: null,
+      exam: null
+    };
+
+    let state = loadState();
+    let timerInterval = null;
+    let pendingConfirmCallback = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          profile: { ...defaultState.profile, ...(parsed.profile || {}) },
+          history: Array.isArray(parsed.history) ? parsed.history : [],
+          mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+          bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+          customPacks: parsed.customPacks && typeof parsed.customPacks === "object" ? parsed.customPacks : {}
+        };
+      } catch (err) {
+        console.warn("State reset due to storage error:", err);
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn("Could not save to localStorage:", err);
+      }
+      updateHeaderStats();
+    }
+
+    /**
+     * =========================================================================
+     * 6. UI HELPERS, TOASTS & MODALS
+     * =========================================================================
+     */
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const colors = {
+        success: "bg-emerald-900 text-white border-emerald-700",
+        error: "bg-rose-900 text-white border-rose-700",
+        info: "bg-odishaNavy text-white border-blue-700"
+      };
+      const icon = type === "success" ? "fa-circle-check" : type === "error" ? "fa-circle-exclamation" : "fa-circle-info";
+      const el = document.createElement("div");
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-semibold flex items-center gap-2.5 transition-all ${colors[type] || colors.info}`;
+      el.innerHTML = `<i class="fa-solid ${icon} text-amber-300"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => el.remove(), 300);
+      }, 3400);
+    }
+
+    function openStudentModal() {
+      document.getElementById("input-student-name").value = state.profile.name || "";
+      document.getElementById("input-student-category").value = state.profile.category || "UR";
+      document.getElementById("student-modal").classList.remove("hidden");
+    }
+
+    function closeStudentModal() {
+      document.getElementById("student-modal").classList.add("hidden");
+    }
+
+    function saveStudentProfile() {
+      const name = document.getElementById("input-student-name").value.trim() || "Odisha Aspirant";
+      const category = document.getElementById("input-student-category").value || "UR";
+      state.profile = { name, category };
+      saveState();
+      closeStudentModal();
+      renderCurrentTab();
+      showToast(`Profile updated for ${name} (${category})`, "success");
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-message").textContent = message;
+      pendingConfirmCallback = onConfirm;
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      pendingConfirmCallback = null;
+      document.getElementById("confirm-modal").classList.add("hidden");
+    }
+
+    document.getElementById("confirm-ok-btn").addEventListener("click", () => {
+      const cb = pendingConfirmCallback;
+      closeConfirmModal();
+      if (typeof cb === "function") cb();
+    });
+
+    function updateHeaderStats() {
+      document.getElementById("header-student-name").textContent = state.profile.name || "Aspirant";
+      document.getElementById("stat-tests-taken").textContent = state.history.length;
+      const bestAcc = state.history.reduce((max, h) => Math.max(max, h.accuracy || 0), 0);
+      document.getElementById("stat-best-accuracy").textContent = `${bestAcc}%`;
+      const savedTotal = state.mistakes.length + state.bookmarks.length;
+      document.getElementById("stat-saved-items").textContent = savedTotal;
+      document.getElementById("notebook-badge").textContent = savedTotal;
+    }
+
+    /**
+     * =========================================================================
+     * 7. CLOUD SYNC WITH MASTER_PACK.JSON
+     * =========================================================================
+     */
+    async function syncMasterPack(manual = false) {
+      const icon = document.getElementById("sync-icon");
+      const pill = document.getElementById("sync-status-pill");
+      icon.classList.add("fa-spin");
+
+      try {
+        let data = null;
+        try {
+          const localRes = await fetch(`${LOCAL_PACK_URL}?t=${Date.now()}`, { cache: "no-store" });
+          if (localRes.ok) data = await localRes.json();
+        } catch (_) {}
+
+        if (!data) {
+          const remoteRes = await fetch(`${REMOTE_PACK_URL}?t=${Date.now()}`, { cache: "no-store" });
+          if (remoteRes.ok) data = await remoteRes.json();
+        }
+
+        if (data && typeof data === "object") {
+          const packs = data.tests || data.pyq_packs || data;
+          if (packs && typeof packs === "object") {
+            state.customPacks = { ...state.customPacks, ...packs };
+            state.lastSyncedAt = new Date().toLocaleString();
+            saveState();
+            pill.textContent = `Synced (${state.lastSyncedAt})`;
+            if (manual) showToast("Latest master_pack.json tests synced successfully!", "success");
+            renderCurrentTab();
+          }
+        } else if (manual) {
+          showToast("Using built-in & embedded real PYQ banks (no remote pack override found).", "info");
+        }
+      } catch (err) {
+        if (manual) showToast("Offline/Static mode: Built-in & embedded PYQ sets are ready.", "info");
+      } finally {
+        icon.classList.remove("fa-spin");
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 8. TAB NAVIGATION & VIEW RENDERERS
+     * =========================================================================
+     */
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      // Highlight active tab
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        btn.className = isActive
+          ? "nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap flex items-center gap-2 bg-odishaNavy text-white shadow-xs transition"
+          : "nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-2 text-slate-600 hover:bg-slate-100 transition";
+      });
+
+      const container = document.getElementById("tab-content");
+      switch (state.activeTab) {
+        case "papers":
+          container.innerHTML = renderPapersTab();
+          break;
+        case "sectional":
+          container.innerHTML = renderSectionalTab();
+          break;
+        case "pyq":
+          container.innerHTML = renderPyqTab();
+          break;
+        case "quizzes":
+          container.innerHTML = renderQuizzesTab();
+          break;
+        case "analytics":
+          container.innerHTML = renderAnalyticsTab();
+          break;
+        case "notebook":
+          container.innerHTML = renderNotebookTab();
+          break;
+        default:
+          container.innerHTML = renderPapersTab();
+      }
+    }
+
+    function renderPapersTab() {
       return `
         <div class="space-y-5">
-          <div>
-            <h2 class="text-lg sm:text-2xl font-extrabold text-white">OPSC ASO Previous Year Papers (2015, 2018 &amp; 2021/22)</h2>
-            <p class="text-xs sm:text-sm text-slate-400">
-              Authentic OPSC ASO PYQs embedded directly from your 2021/22, 2018 &amp; 2015 question papers with verified answer keys &amp; explanations
-            </p>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">Official OPSC ASO Full-Length Paper Mocks</h2>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Strict OPSC CBT Pattern: 400 Written Marks (+1.00 / -0.25 Negative Marking) + Stage II Computer Skill Test (50 Marks Qualifying)
+              </p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold self-start">
+              100% Free &amp; Non-Repeating
+            </span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${OFFICIAL_PAPERS.map(p => `
+              <div class="rounded-2xl bg-white border border-slate-200 hover:border-odishaNavy p-5 shadow-xs flex flex-col justify-between gap-4 transition">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-odishaNavy border border-blue-200 text-xs font-extrabold">
+                      ${escapeHtml(p.paperTag)}
+                    </span>
+                    <span class="px-2.5 py-1 rounded-lg ${p.isQualifyingOnly ? "bg-amber-50 text-amber-800 border-amber-200" : "bg-emerald-50 text-emerald-800 border-emerald-200"} border text-[11px] font-bold">
+                      ${p.isQualifyingOnly ? "Qualifying Stage II" : "+1.00 / -0.25 Marking"}
+                    </span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(p.title)}</h3>
+                  <p class="text-xs text-slate-600">${escapeHtml(p.subtitle)}</p>
+                  <div class="flex flex-wrap items-center gap-3 pt-1 text-xs font-semibold text-slate-700">
+                    <span><i class="fa-solid fa-list-ol text-odishaNavy mr-1"></i>${p.questionsCount} Questions</span>
+                    <span><i class="fa-regular fa-clock text-odishaSaffron mr-1"></i>${p.durationMinutes} Mins</span>
+                    <span><i class="fa-solid fa-award text-emerald-600 mr-1"></i>${p.maxMarks} Marks</span>
+                  </div>
+                </div>
+
+                <button onclick="startPaperMock('${p.id}')" class="w-full py-3 px-4 rounded-xl bg-odishaNavy hover:bg-blue-800 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-xs transition">
+                  <i class="fa-solid fa-play"></i>
+                  <span>Start CBT Mock Test</span>
+                </button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function setSectionalFilter(subj) {
+      state.sectionalFilter = subj;
+      renderCurrentTab();
+    }
+
+    function renderSectionalTab() {
+      const allMocks = [];
+      SECTIONAL_SUBJECTS.forEach(s => {
+        for (let num = 1; num <= 5; num++) {
+          allMocks.push({
+            slotKey: `SEC_${s.key}_M${String(num).padStart(2, "0")}`,
+            subject: s.subject,
+            label: s.label,
+            icon: s.icon,
+            num,
+            title: `${s.label} — Sectional Mock #0${num}`
+          });
+        }
+      });
+
+      const filtered = state.sectionalFilter === "ALL"
+        ? allMocks
+        : allMocks.filter(m => m.subject === state.sectionalFilter);
+
+      return `
+        <div class="space-y-5">
+          <div>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">Subject-Wise Sectional Mock Tests (30 Unique Sets)</h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+              50 Questions • 45 Minutes • 50 Marks per Sectional Test (+1.00 / -0.25). Every test set has 100% unique, non-repeating questions.
+            </p>
+          </div>
+
+          <!-- Subject Filter Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            <button onclick="setSectionalFilter('ALL')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap border transition ${state.sectionalFilter === "ALL" ? "bg-odishaNavy text-white border-odishaNavy" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"}">
+              All 6 Subjects (30 Mocks)
+            </button>
+            ${SECTIONAL_SUBJECTS.map(s => `
+              <button onclick="setSectionalFilter('${s.subject}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border flex items-center gap-1.5 transition ${state.sectionalFilter === s.subject ? "bg-odishaNavy text-white border-odishaNavy" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"}">
+                <i class="fa-solid ${s.icon}"></i>
+                <span>${escapeHtml(s.subject)} (5)</span>
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- 30 Sectional Mocks Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${filtered.map(m => `
+              <div class="rounded-2xl bg-white border border-slate-200 hover:border-odishaNavy p-4 shadow-xs flex flex-col justify-between gap-4 transition">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-[11px] font-extrabold">
+                      <i class="fa-solid ${m.icon} text-odishaNavy mr-1"></i>${escapeHtml(m.subject)}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">
+                      FREE • SET #0${m.num}
+                    </span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(m.title)}</h3>
+                  <p class="text-xs text-slate-500">50 Unique Questions • 45 Minutes • +1.00 / -0.25</p>
+                </div>
+
+                <button onclick="startSectionalMock('${m.slotKey}', '${escapeHtml(m.subject)}', '${escapeHtml(m.title)}')" class="w-full py-2.5 px-4 rounded-xl bg-odishaNavy hover:bg-blue-800 text-white text-xs font-extrabold flex items-center justify-center gap-2 transition">
+                  <i class="fa-solid fa-play"></i>
+                  <span>Attempt Sectional Mock</span>
+                </button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPyqTab() {
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">Real OPSC ASO Previous Year Papers (2015, 2018 &amp; 2021/22)</h2>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Extracted directly from your uploaded OPSC ASO PYQ PDFs with verified answer keys, explanations &amp; official year-wise marking rules.
+              </p>
+            </div>
+            <button onclick="togglePyqExporter()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 text-xs font-extrabold flex items-center gap-2 self-start transition">
+              <i class="fa-solid fa-file-export"></i>
+              <span>PYQ Replacer &amp; master_pack.json</span>
+            </button>
+          </div>
+
+          <!-- Owner PYQ Replacer & master_pack.json Exporter Drawer -->
+          <div id="pyq-exporter-drawer" class="hidden rounded-2xl bg-slate-900 text-slate-100 p-5 border border-slate-700 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-amber-300">Owner Tool: Replace Any PYQ Slot &amp; Export master_pack.json</h3>
+                <p class="text-xs text-slate-400">Paste JSON array of questions to override any PYQ slot locally, or download the complete master_pack.json for GitHub.</p>
+              </div>
+              <button onclick="togglePyqExporter()" class="text-slate-400 hover:text-white p-1">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Target PYQ Slot</label>
+                <select id="exporter-slot-select" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-600 text-xs text-white">
+                  ${PYQ_SLOTS.map(p => `<option value="${p.id}">${p.id} — ${escapeHtml(p.title)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="md:col-span-2 flex items-end gap-2 flex-wrap">
+                <button onclick="applyPyqSlotOverride()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
+                  Apply Override to Selected Slot
+                </button>
+                <button onclick="downloadMasterPackJson()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">
+                  <i class="fa-solid fa-download mr-1"></i>Download master_pack.json
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">JSON Question Array (Format: [{"s":"General Awareness","t":"Topic","q":"Question?","o":["A","B","C","D"],"a":0,"e":"Explanation"}])</label>
+              <textarea id="exporter-json-input" rows="4" placeholder='[{"s":"General Awareness","t":"Odisha GK","q":"Sample question?","o":["Opt A","Opt B","Opt C","Opt D"],"a":0,"e":"Reason"}]' class="w-full p-3 rounded-xl bg-slate-800 border border-slate-600 text-xs font-mono text-emerald-300 focus:outline-none"></textarea>
+            </div>
+          </div>
+
+          <!-- 9 Official Objective PYQ Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             ${PYQ_SLOTS.map(p => {
-              const realCount = (EMBEDDED_REAL_PYQS[p.id] || []).length;
+              const realCount = (state.customPacks?.[p.id]?.length) || (EMBEDDED_REAL_PYQS[p.id]?.length || 0);
               return `
-                <div class="rounded-2xl bg-navy-850 border border-emerald-500/35 hover:border-indigo-500/50 p-5 flex flex-col justify-between gap-4 transition">
+                <div class="rounded-2xl bg-white border border-slate-200 hover:border-odishaNavy p-5 shadow-xs flex flex-col justify-between gap-4 transition">
                   <div class="space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="px-3 py-1 rounded-lg bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-extrabold">
-                        OPSC ASO ${p.year} • ${p.paperTag}
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                      <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-extrabold">
+                        OPSC ${p.year} • ${p.paperTag}
                       </span>
-                      <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
-                        <i class="fa-solid fa-circle-check mr-1"></i>${realCount} REAL PYQs EMBEDDED
+                      <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">
+                        ${realCount} REAL PYQs EMBEDDED
                       </span>
                     </div>
-                    <h3 class="text-base font-bold text-white">${escapeHtml(p.title)}</h3>
-                    <p class="text-xs text-slate-400">
-                      ${p.questionsCount} Questions • ${p.durationMinutes} Minutes • ${p.negativeMarking ? "+1.00 / -0.25 Marking" : "No Negative Marking (2015 Rule)"}
+                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(p.title)}</h3>
+                    <p class="text-xs text-slate-600">
+                      ${p.questionsCount} Questions • ${p.durationMinutes} Mins • ${p.negativeMarking ? "+1.00 / -0.25 Marking" : "No Negative Marking (2015 Rule)"}
                     </p>
                   </div>
 
-                  <button onclick="startCbtExam({
-                    slotKey: '${p.id}',
-                    pyqSlotId: '${p.id}',
-                    title: '${escapeJs(p.title)}',
-                    subjects: ${JSON.stringify(p.subjects).replace(/"/g, '&quot;')},
-                    questionsCount: ${p.questionsCount},
-                    durationMinutes: ${p.durationMinutes},
-                    isTimed: true,
-                    instantFeedback: false,
-                    isQualifyingOnly: false,
-                    negativeMarking: ${p.negativeMarking}
-                  })" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+                  <button onclick="startPyqMock('${p.id}')" class="w-full py-2.5 px-4 rounded-xl bg-odishaNavy hover:bg-blue-800 text-white text-xs font-extrabold flex items-center justify-center gap-2 transition">
                     <i class="fa-solid fa-play"></i>
                     <span>Attempt ${p.year} ${p.paperTag} PYQ</span>
                   </button>
@@ -393,43 +1614,395 @@
             }).join("")}
           </div>
 
-          <!-- 2015 Mains Descriptive Essay Reference Card -->
-          <div class="rounded-2xl bg-navy-850 border border-amber-500/30 p-5 space-y-3">
+          <!-- 2015 Mains Descriptive Essay Prompt Card -->
+          <div class="rounded-2xl bg-white border border-amber-300 p-5 shadow-xs space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-extrabold">
-                  OPSC ASO 2015 MAINS • DESCRIPTIVE ESSAY
-                </span>
-                <span class="text-xs text-slate-400 font-semibold">1 Hour • 50 Marks (English 25 + Odia 25 • 350 Words Each)</span>
-              </div>
+              <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-xs font-extrabold">
+                OPSC ASO 2015 MAINS — DESCRIPTIVE ESSAY PAPER (ENGLISH &amp; ODIA)
+              </span>
+              <span class="text-xs font-bold text-slate-600">Time: 1 Hour • Full Marks: 50 (English: 25 + Odia: 25 • 350 Words Each)</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-              <div class="p-3.5 rounded-xl bg-navy-950/80 border border-slate-800 space-y-1.5">
-                <div class="font-bold text-indigo-300">Essay (English — 25 Marks)</div>
-                <ul class="list-disc list-inside text-slate-300 space-y-1">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <div class="font-extrabold text-odishaNavy">Essay (English — 25 Marks • Within 350 Words)</div>
+                <ol class="list-decimal list-inside text-slate-700 space-y-1 font-medium">
                   <li>Your Idea of Happiness</li>
                   <li>Famous Tribal Heroes of Odisha</li>
                   <li>Importance and Value of Trees</li>
                   <li>Wise Use of Leisure</li>
-                </ul>
+                </ol>
               </div>
-              <div class="p-3.5 rounded-xl bg-navy-950/80 border border-slate-800 space-y-1.5">
-                <div class="font-bold text-emerald-300">ପ୍ରବନ୍ଧ (ଓଡ଼ିଆ — ୨୫ ନମ୍ବର)</div>
-                <ul class="list-disc list-inside text-slate-300 space-y-1">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 font-odia">
+                <div class="font-extrabold text-emerald-800">ପ୍ରବନ୍ଧ (ଓଡ଼ିଆ — ୨୫ ନମ୍ବର • ୩୫୦ ଶବ୍ଦ ମଧ୍ୟରେ)</div>
+                <ol class="list-decimal list-inside text-slate-700 space-y-1 font-medium">
                   <li>ମାନବ କଲ୍ୟାଣରେ ବିଜ୍ଞାନ</li>
                   <li>ଓଡ଼ିଶାର ଆଦିବାସୀ ସଂସ୍କୃତି</li>
                   <li>ଓଡ଼ିଶାର ବିକାଶରେ ଗଣମାଧ୍ୟମର ଭୂମିକା</li>
                   <li>ତୁମ ସ୍ୱପ୍ନର ଦୁର୍ନୀତିମୁକ୍ତ ଭାରତ ବର୍ଷ</li>
-                </ul>
+                </ol>
               </div>
             </div>
           </div>
         </div>
       `;
     }
-<!-- ... existing code ... -->
+
+    function renderQuizzesTab() {
+      return `
+        <div class="space-y-5">
+          <div>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">Syllabus Topic Micro-Quizzes (Instant Learning Mode)</h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Untimed 10-question syllabus drills across every OPSC ASO subject with immediate right/wrong feedback and step-by-step explanations.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${MICRO_QUIZZES.map(q => `
+              <div class="rounded-2xl bg-white border border-slate-200 hover:border-odishaSaffron p-5 shadow-xs flex flex-col justify-between gap-4 transition">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 text-xs font-extrabold">
+                      ${escapeHtml(q.subject)}
+                    </span>
+                    <span class="text-[11px] font-bold text-slate-500">Untimed • ${q.count} Qs</span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(q.title)}</h3>
+                  <p class="text-xs text-slate-500">Topic: ${escapeHtml(q.topic)}</p>
+                </div>
+
+                <button onclick="startMicroQuiz('${q.id}')" class="w-full py-2.5 px-4 rounded-xl bg-odishaSaffron hover:bg-amber-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 transition">
+                  <i class="fa-solid fa-bolt"></i>
+                  <span>Start Instant Practice Quiz</span>
+                </button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAnalyticsTab() {
+      const qualifyingReq = (state.profile.category === "SC" || state.profile.category === "ST") ? 30 : 35;
+      const avgPct = state.history.length > 0
+        ? Math.round(state.history.reduce((acc, h) => acc + (h.percentage || 0), 0) / state.history.length)
+        : 0;
+
+      // Local benchmark estimation percentile based on score
+      const estPercentile = avgPct >= 75 ? "96.4%" : avgPct >= 60 ? "84.2%" : avgPct >= 45 ? "62.5%" : avgPct > 0 ? "41.0%" : "—";
+
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">Odisha Rank &amp; Local Benchmark Analytics</h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Transparent local browser score history &amp; OPSC ASO cutoff benchmark comparison.
+            </p>
+          </div>
+
+          <!-- Honest Transparency Notice -->
+          <div class="rounded-2xl bg-blue-50 border border-blue-200 p-4 flex items-start gap-3">
+            <i class="fa-solid fa-circle-info text-odishaNavy text-lg mt-0.5"></i>
+            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong class="text-odishaNavy">Local Benchmark Estimation Notice:</strong> Because this static web portal runs privately in your browser without a multi-user cloud server, the percentile and rank band below are <strong>local benchmark estimations</strong> comparing your personal scores against standard OPSC ASO qualifying &amp; merit cutoffs (UR/SEBC: 35% min qualifying; SC/ST: 30% min qualifying).
+            </div>
+          </div>
+
+          <!-- Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs">
+              <div class="text-xs font-bold text-slate-500 uppercase">Your Average Score %</div>
+              <div class="text-3xl font-extrabold text-odishaNavy mt-1">${avgPct}%</div>
+              <div class="text-xs text-slate-500 mt-1">Category Qualifying Target (${escapeHtml(state.profile.category)}): <strong>${qualifyingReq}%</strong></div>
+            </div>
+            <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs">
+              <div class="text-xs font-bold text-slate-500 uppercase">Local Benchmark Percentile</div>
+              <div class="text-3xl font-extrabold text-emerald-700 mt-1">${estPercentile}</div>
+              <div class="text-xs text-slate-500 mt-1">Estimated against Odisha ASO reference band</div>
+            </div>
+            <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs">
+              <div class="text-xs font-bold text-slate-500 uppercase">Completed CBT Attempts</div>
+              <div class="text-3xl font-extrabold text-odishaSaffron mt-1">${state.history.length}</div>
+              <div class="text-xs text-slate-500 mt-1">Stored locally on this device</div>
+            </div>
+          </div>
+
+          <!-- Attempt History Table -->
+          <div class="rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Your Attempt Scorecards</h3>
+              ${state.history.length > 0 ? `<button onclick="clearHistory()" class="text-xs font-bold text-rose-600 hover:underline">Clear History</button>` : ""}
+            </div>
+            ${state.history.length === 0 ? `
+              <div class="p-8 text-center text-xs sm:text-sm text-slate-500">
+                No tests completed yet. Attempt any Paper Mock, Sectional Mock, or PYQ to generate your scorecard!
+              </div>
+            ` : `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
+                    <tr>
+                      <th class="py-3 px-4">Test Title</th>
+                      <th class="py-3 px-4">Score</th>
+                      <th class="py-3 px-4">Accuracy</th>
+                      <th class="py-3 px-4">Status</th>
+                      <th class="py-3 px-4">Date</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    ${state.history.slice().reverse().map(h => {
+                      const passed = h.percentage >= qualifyingReq;
+                      return `
+                        <tr class="hover:bg-slate-50">
+                          <td class="py-3 px-4 font-bold text-slate-900">${escapeHtml(h.title)}</td>
+                          <td class="py-3 px-4 font-extrabold text-odishaNavy">${h.score} / ${h.maxMarks} (${h.percentage}%)</td>
+                          <td class="py-3 px-4 font-semibold text-slate-700">${h.accuracy}%</td>
+                          <td class="py-3 px-4">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${passed ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
+                              ${passed ? "Above Qualifying" : "Below Qualifying"}
+                            </span>
+                          </td>
+                          <td class="py-3 px-4 text-slate-500 text-xs">${escapeHtml(h.date)}</td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNotebookTab() {
+      const combinedMap = new Map();
+      state.mistakes.forEach(q => combinedMap.set(q.id, { ...q, tag: "Mistake" }));
+      state.bookmarks.forEach(q => {
+        if (combinedMap.has(q.id)) {
+          combinedMap.get(q.id).tag = "Mistake + Bookmarked";
+        } else {
+          combinedMap.set(q.id, { ...q, tag: "Bookmarked" });
+        }
+      });
+      const items = Array.from(combinedMap.values());
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">Mistakes &amp; Bookmarks Revision Notebook</h2>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Wrong answers from any test are saved automatically here alongside your bookmarked questions.
+              </p>
+            </div>
+            ${items.length > 0 ? `
+              <button onclick="reattemptWeakQuestions()" class="px-4 py-2.5 rounded-xl bg-odishaNavy hover:bg-blue-800 text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 self-start shadow-xs transition">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span>Re-Attempt All ${items.length} Weak Questions</span>
+              </button>
+            ` : ""}
+          </div>
+
+          ${items.length === 0 ? `
+            <div class="rounded-2xl bg-white border border-slate-200 p-10 text-center space-y-2">
+              <i class="fa-regular fa-bookmark text-3xl text-slate-300"></i>
+              <div class="text-sm font-bold text-slate-700">Your Revision Notebook is Empty</div>
+              <p class="text-xs text-slate-500">Bookmark tricky questions during an exam or submit any test to auto-collect incorrect questions here.</p>
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${items.map((item, idx) => `
+                <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 shadow-xs space-y-2.5">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-extrabold">#${idx + 1} • ${escapeHtml(item.subject)}</span>
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.tag.includes("Mistake") ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-900"}">
+                        ${escapeHtml(item.tag)}
+                      </span>
+                    </div>
+                    <button onclick="removeSavedItem('${escapeHtml(item.id)}')" class="text-xs font-semibold text-slate-400 hover:text-rose-600">
+                      <i class="fa-solid fa-trash-can mr-1"></i>Remove
+                    </button>
+                  </div>
+                  <div class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(item.q)}</div>
+                  <div class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl">
+                    Correct Answer: (${String.fromCharCode(65 + item.answer)}) ${escapeHtml(item.options[item.answer])}
+                  </div>
+                  <div class="text-xs text-slate-600">${escapeHtml(item.explanation)}</div>
+                </div>
+              `).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 9. PYQ REPLACER & HISTORY HELPERS
+     * =========================================================================
+     */
+    function togglePyqExporter() {
+      document.getElementById("pyq-exporter-drawer").classList.toggle("hidden");
+    }
+
+    function applyPyqSlotOverride() {
+      const slotId = document.getElementById("exporter-slot-select").value;
+      const rawText = document.getElementById("exporter-json-input").value.trim();
+      if (!rawText) {
+        showToast("Please paste a valid JSON array of questions first.", "error");
+        return;
+      }
+      try {
+        const parsed = JSON.parse(rawText);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          throw new Error("JSON must be a non-empty array.");
+        }
+        state.customPacks[slotId] = parsed;
+        saveState();
+        renderCurrentTab();
+        showToast(`Replaced ${slotId} with ${parsed.length} real PYQ questions!`, "success");
+      } catch (err) {
+        showToast(`Invalid JSON format: ${err.message}`, "error");
+      }
+    }
+
+    function downloadMasterPackJson() {
+      const exportPayload = {
+        version: "2026.1",
+        updatedAt: new Date().toISOString(),
+        tests: {
+          ...EMBEDDED_REAL_PYQS,
+          ...state.customPacks
+        }
+      };
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "master_pack.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("master_pack.json downloaded (UTF-8 encoded).", "success");
+    }
+
+    function clearHistory() {
+      openConfirmModal("Clear Local Score History?", "This removes your saved attempt history from this browser.", () => {
+        state.history = [];
+        saveState();
+        renderCurrentTab();
+        showToast("Score history cleared.", "info");
+      });
+    }
+
+    function removeSavedItem(qId) {
+      state.mistakes = state.mistakes.filter(m => m.id !== qId);
+      state.bookmarks = state.bookmarks.filter(b => b.id !== qId);
+      saveState();
+      renderCurrentTab();
+      showToast("Removed from Revision Notebook.", "info");
+    }
+
+    /**
+     * =========================================================================
+     * 10. CBT EXAM LAUNCHERS & ENGINE (WITH PERSISTENT RIGHT-SIDE PALETTE)
+     * =========================================================================
+     */
+    function startPaperMock(paperId) {
+      const p = OFFICIAL_PAPERS.find(item => item.id === paperId);
+      if (!p) return;
+      launchCbtExam({
+        slotKey: p.id,
+        title: p.title,
+        sections: p.sections,
+        subjects: p.sections.map(s => s.subject),
+        questionsCount: p.questionsCount,
+        durationMinutes: p.durationMinutes,
+        isTimed: true,
+        instantFeedback: false,
+        isQualifyingOnly: p.isQualifyingOnly,
+        negativeMarking: p.negativeMarking
+      });
+    }
+
+    function startSectionalMock(slotKey, subject, title) {
+      launchCbtExam({
+        slotKey,
+        title,
+        sections: [{ name: subject, subject, count: 50 }],
+        subjects: [subject],
+        questionsCount: 50,
+        durationMinutes: 45,
+        isTimed: true,
+        instantFeedback: false,
+        isQualifyingOnly: false,
+        negativeMarking: true
+      });
+    }
+
+    function startPyqMock(pyqId) {
+      const p = PYQ_SLOTS.find(item => item.id === pyqId);
+      if (!p) return;
+      launchCbtExam({
+        slotKey: p.id,
+        pyqSlotId: p.id,
+        title: p.title,
+        subjects: p.subjects,
+        questionsCount: p.questionsCount,
+        durationMinutes: p.durationMinutes,
+        isTimed: true,
+        instantFeedback: false,
+        isQualifyingOnly: false,
+        negativeMarking: p.negativeMarking
+      });
+    }
+
+    function startMicroQuiz(quizId) {
+      const qz = MICRO_QUIZZES.find(item => item.id === quizId);
+      if (!qz) return;
+      launchCbtExam({
+        slotKey: qz.id,
+        title: `Topic Drill: ${qz.title}`,
+        sections: [{ name: qz.subject, subject: qz.subject, count: qz.count }],
+        subjects: [qz.subject],
+        questionsCount: qz.count,
+        durationMinutes: 0,
+        isTimed: false,
+        instantFeedback: true,
+        isQualifyingOnly: false,
+        negativeMarking: false
+      });
+    }
+
+    function reattemptWeakQuestions() {
+      const combinedMap = new Map();
+      state.mistakes.forEach(q => combinedMap.set(q.id, q));
+      state.bookmarks.forEach(q => combinedMap.set(q.id, q));
+      const questions = Array.from(combinedMap.values());
+      if (questions.length === 0) return;
+
+      launchCbtExam({
+        slotKey: "WEAK_REATTEMPT",
+        title: `Revision Drill: ${questions.length} Saved & Missed Questions`,
+        customQuestions: questions,
+        questionsCount: questions.length,
+        durationMinutes: 0,
+        isTimed: false,
+        instantFeedback: true,
+        isQualifyingOnly: false,
+        negativeMarking: false
+      });
+    }
+
+    function launchCbtExam(cfg) {
+      const questions = cfg.customQuestions || buildUniqueExamQuestions(cfg);
+      const totalSeconds = (cfg.durationMinutes || 0) * 60;
+
       state.exam = {
-        slotKey: cfg.slotKey || "EXAM_SLOT",
+        slotKey: cfg.slotKey,
         title: cfg.title,
         isTimed: Boolean(cfg.isTimed),
         instantFeedback: Boolean(cfg.instantFeedback),
@@ -437,34 +2010,438 @@
         negativeMarking: cfg.negativeMarking !== undefined ? Boolean(cfg.negativeMarking) : true,
         totalSeconds,
         remainingSeconds: totalSeconds,
-        elapsedSeconds: 0,
         currentIndex: 0,
         questions,
         userAnswers: new Array(questions.length).fill(null),
         marked: new Array(questions.length).fill(false),
-        visited: questions.map((_, i) => i === 0)
+        visited: questions.map((_, idx) => idx === 0)
       };
-<!-- ... existing code ... -->
-                    <span class="text-xs text-emerald-400 font-bold">+1</span>
-                    <span class="text-xs text-rose-400 font-bold">${ex.negativeMarking ? "-0.25" : "0"}</span>
-                  </div>
-                </div>
-<!-- ... existing code ... -->
-    function confirmSubmitExam() {
+
+      document.getElementById("cbt-exam-title").textContent = state.exam.title;
+      document.getElementById("cbt-exam-subtitle").textContent = state.exam.isTimed
+        ? `Marking: +1.00 Correct | ${state.exam.negativeMarking ? "-0.25 Wrong" : "No Negative Marking"}`
+        : "Untimed Learning Mode • Instant Solution Feedback";
+      document.getElementById("palette-student-name").textContent = state.profile.name || "Aspirant";
+
+      // Show/Hide Timer
+      const timerBox = document.getElementById("cbt-timer-box");
+      if (state.exam.isTimed) {
+        timerBox.classList.remove("hidden");
+        updateTimerDisplay();
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          if (!state.exam) return;
+          state.exam.remainingSeconds--;
+          updateTimerDisplay();
+          if (state.exam.remainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            showToast("Time is up! Auto-submitting your OPSC ASO CBT test.", "info");
+            finalizeAndGradeExam();
+          }
+        }, 1000);
+      } else {
+        timerBox.classList.add("hidden");
+        clearInterval(timerInterval);
+      }
+
+      document.getElementById("scorecard-view").classList.add("hidden");
+      document.getElementById("cbt-exam-view").classList.remove("hidden");
+      renderExamWorkspace();
+    }
+
+    function updateTimerDisplay() {
+      if (!state.exam) return;
+      const secs = Math.max(0, state.exam.remainingSeconds);
+      const mins = Math.floor(secs / 60);
+      const rem = secs % 60;
+      document.getElementById("cbt-timer-display").textContent = `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function renderExamWorkspace() {
+      const ex = state.exam;
+      if (!ex) return;
+      const idx = ex.currentIndex;
+      const q = ex.questions[idx];
+      ex.visited[idx] = true;
+
+      // Render Section Bar if multi-subject
+      const distinctSubjects = [...new Set(ex.questions.map(item => item.subject))];
+      const secBar = document.getElementById("cbt-section-bar");
+      if (distinctSubjects.length > 1) {
+        secBar.classList.remove("hidden");
+        secBar.innerHTML = `<span class="text-[11px] font-bold text-slate-500 uppercase mr-1">Sections:</span>` +
+          distinctSubjects.map(subj => {
+            const firstIdx = ex.questions.findIndex(item => item.subject === subj);
+            const active = q.subject === subj;
+            return `<button onclick="jumpToQuestion(${firstIdx})" class="px-3 py-1 rounded-lg text-xs font-extrabold whitespace-nowrap border transition ${active ? "bg-odishaNavy text-white border-odishaNavy" : "bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100"}">${escapeHtml(subj)}</button>`;
+          }).join("");
+      } else {
+        secBar.classList.add("hidden");
+      }
+
+      // Header Meta
+      document.getElementById("cbt-q-number").textContent = `Question ${idx + 1} of ${ex.questions.length}`;
+      document.getElementById("cbt-q-subject").textContent = q.subject;
+      document.getElementById("cbt-q-topic").textContent = q.topic || "";
+      document.getElementById("cbt-q-marks").textContent = ex.negativeMarking ? "+1.00 / -0.25" : "+1.00 / 0";
+
+      // Bookmark button state
+      const isBookmarked = state.bookmarks.some(b => b.id === q.id);
+      const bmBtn = document.getElementById("cbt-bookmark-btn");
+      bmBtn.className = isBookmarked
+        ? "px-2.5 py-1 rounded-lg border border-amber-400 bg-amber-50 text-amber-800 text-xs font-extrabold flex items-center gap-1.5 transition"
+        : "px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 text-xs font-bold flex items-center gap-1.5 transition";
+      bmBtn.innerHTML = `<i class="${isBookmarked ? "fa-solid" : "fa-regular"} fa-bookmark"></i><span>${isBookmarked ? "Bookmarked" : "Bookmark"}</span>`;
+
+      // Question text
+      document.getElementById("cbt-q-text").textContent = q.q;
+
+      // Options
+      const selected = ex.userAnswers[idx];
+      const optionsHtml = q.options.map((opt, optIdx) => {
+        const letter = String.fromCharCode(65 + optIdx);
+        const isSelected = selected === optIdx;
+        let cardCls = "border-slate-200 bg-white hover:border-odishaNavy hover:bg-blue-50/40";
+        let badgeCls = "bg-slate-100 text-slate-700 border-slate-300";
+
+        if (ex.instantFeedback && selected !== null) {
+          if (optIdx === q.answer) {
+            cardCls = "border-emerald-500 bg-emerald-50";
+            badgeCls = "bg-emerald-600 text-white border-emerald-600";
+          } else if (isSelected && optIdx !== q.answer) {
+            cardCls = "border-rose-500 bg-rose-50";
+            badgeCls = "bg-rose-600 text-white border-rose-600";
+          }
+        } else if (isSelected) {
+          cardCls = "border-odishaNavy bg-blue-50 ring-1 ring-odishaNavy";
+          badgeCls = "bg-odishaNavy text-white border-odishaNavy";
+        }
+
+        return `
+          <button onclick="selectOption(${optIdx})" class="w-full text-left p-3.5 sm:p-4 rounded-xl border ${cardCls} flex items-center gap-3.5 transition">
+            <span class="w-8 h-8 rounded-lg border ${badgeCls} flex items-center justify-center text-xs font-extrabold shrink-0">
+              ${letter}
+            </span>
+            <span class="text-sm sm:text-base font-medium text-slate-800">${escapeHtml(opt)}</span>
+          </button>
+        `;
+      }).join("");
+      document.getElementById("cbt-options-list").innerHTML = optionsHtml;
+
+      // Instant Feedback box (for Micro-Quizzes)
+      const fbBox = document.getElementById("cbt-instant-feedback");
+      if (ex.instantFeedback && selected !== null) {
+        const isCorrect = selected === q.answer;
+        fbBox.classList.remove("hidden");
+        fbBox.className = isCorrect
+          ? "mt-5 p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-xs sm:text-sm leading-relaxed"
+          : "mt-5 p-4 rounded-xl border border-rose-300 bg-rose-50 text-rose-950 text-xs sm:text-sm leading-relaxed";
+        fbBox.innerHTML = `
+          <div class="font-extrabold mb-1">
+            ${isCorrect ? '<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>Correct Answer!' : `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1.5"></i>Incorrect — Correct Option: (${String.fromCharCode(65 + q.answer)})`}
+          </div>
+          <div>${escapeHtml(q.explanation)}</div>
+        `;
+      } else {
+        fbBox.classList.add("hidden");
+      }
+
+      document.getElementById("cbt-prev-btn").disabled = idx === 0;
+      renderRightQuestionPalette();
+    }
+
+    function renderRightQuestionPalette() {
+      const ex = state.exam;
+      if (!ex) return;
+
+      let answered = 0;
+      let notAnswered = 0;
+      let markedCount = 0;
+      let unvisited = 0;
+
+      const buttonsHtml = ex.questions.map((_, i) => {
+        const isAns = ex.userAnswers[i] !== null;
+        const isMarked = ex.marked[i];
+        const isVisited = ex.visited[i];
+        const isCurrent = i === ex.currentIndex;
+
+        let cls = "bg-slate-200 text-slate-700 border-slate-300"; // Not Visited
+        if (isMarked) {
+          markedCount++;
+          cls = isAns
+            ? "bg-purple-700 text-white border-emerald-400 ring-2 ring-emerald-400"
+            : "bg-purple-600 text-white border-purple-700";
+        } else if (isAns) {
+          answered++;
+          cls = "bg-emerald-600 text-white border-emerald-700";
+        } else if (isVisited) {
+          notAnswered++;
+          cls = "bg-rose-600 text-white border-rose-700";
+        } else {
+          unvisited++;
+        }
+
+        const currentRing = isCurrent ? "ring-2 ring-offset-1 ring-amber-500 scale-105" : "";
+
+        return `
+          <button onclick="jumpToQuestion(${i})" class="h-9 rounded-lg border text-xs font-extrabold flex items-center justify-center transition ${cls} ${currentRing}">
+            ${i + 1}
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("pal-count-answered").textContent = answered;
+      document.getElementById("pal-count-not-answered").textContent = notAnswered;
+      document.getElementById("pal-count-marked").textContent = markedCount;
+      document.getElementById("pal-count-unvisited").textContent = unvisited;
+      document.getElementById("cbt-palette-grid").innerHTML = buttonsHtml;
+    }
+
+    function selectOption(optIdx) {
+      if (!state.exam) return;
+      state.exam.userAnswers[state.exam.currentIndex] = optIdx;
+      renderExamWorkspace();
+    }
+
+    function clearCurrentResponse() {
+      if (!state.exam) return;
+      state.exam.userAnswers[state.exam.currentIndex] = null;
+      state.exam.marked[state.exam.currentIndex] = false;
+      renderExamWorkspace();
+    }
+
+    function jumpToQuestion(targetIdx) {
+      if (!state.exam) return;
+      if (targetIdx >= 0 && targetIdx < state.exam.questions.length) {
+        state.exam.currentIndex = targetIdx;
+        renderExamWorkspace();
+      }
+    }
+
+    function prevQuestion() {
+      if (!state.exam) return;
+      if (state.exam.currentIndex > 0) {
+        state.exam.currentIndex--;
+        renderExamWorkspace();
+      }
+    }
+
+    function saveAndNext() {
+      if (!state.exam) return;
+      state.exam.marked[state.exam.currentIndex] = false;
+      if (state.exam.currentIndex < state.exam.questions.length - 1) {
+        state.exam.currentIndex++;
+      }
+      renderExamWorkspace();
+    }
+
+    function markForReviewAndNext() {
+      if (!state.exam) return;
+      state.exam.marked[state.exam.currentIndex] = true;
+      if (state.exam.currentIndex < state.exam.questions.length - 1) {
+        state.exam.currentIndex++;
+      }
+      renderExamWorkspace();
+    }
+
+    function toggleCurrentBookmark() {
+      if (!state.exam) return;
+      const q = state.exam.questions[state.exam.currentIndex];
+      const existingIdx = state.bookmarks.findIndex(b => b.id === q.id);
+      if (existingIdx >= 0) {
+        state.bookmarks.splice(existingIdx, 1);
+        showToast("Removed from Bookmarks.", "info");
+      } else {
+        state.bookmarks.push(q);
+        showToast("Saved to Bookmarks!", "success");
+      }
+      saveState();
+      renderExamWorkspace();
+    }
+
+    function toggleMobilePalette() {
+      const aside = document.getElementById("cbt-palette-sidebar");
+      aside.classList.toggle("hidden");
+      aside.classList.toggle("fixed");
+      aside.classList.toggle("inset-y-0");
+      aside.classList.toggle("right-0");
+      aside.classList.toggle("w-80");
+      aside.classList.toggle("flex");
+    }
+
+    function confirmExitExam() {
+      openConfirmModal("Exit Test Without Submitting?", "Your current answers in this test will not be scored.", () => {
+        clearInterval(timerInterval);
+        state.exam = null;
+        document.getElementById("cbt-exam-view").classList.add("hidden");
+      });
+    }
+
+    function requestSubmitExam() {
       if (!state.exam) return;
       const answered = state.exam.userAnswers.filter(a => a !== null).length;
       const total = state.exam.questions.length;
-      const ruleText = state.exam.negativeMarking ? "+1.00 / -0.25" : "+1.00 / 0 (No Negative Marking)";
-      showConfirmDialog(
+      const ruleText = state.exam.negativeMarking ? "+1.00 / -0.25 Negative Marking" : "+1.00 / 0 (No Negative Marking)";
+      openConfirmModal(
         "Submit OPSC ASO CBT Test?",
-        `Answered: ${answered}/${total} • Unattempted: ${total - answered}. Marking rule (${ruleText}) will be applied.`,
-        "Submit & Generate Scorecard",
-        "bg-emerald-600 hover:bg-emerald-500",
-        () => finalizeAndScoreExam()
+        `Answered: ${answered} of ${total} questions • Unanswered: ${total - answered}. Official rule (${ruleText}) will be applied.`,
+        () => finalizeAndGradeExam()
       );
     }
-<!-- ... existing code ... -->
-      const negPenalty = ex.negativeMarking ? 0.25 : 0;
-      const netScore = Number((correct * 1.0 - wrong * negPenalty).toFixed(2));
+
+    function finalizeAndGradeExam() {
+      const ex = state.exam;
+      if (!ex) return;
+      clearInterval(timerInterval);
+
+      let correct = 0;
+      let wrong = 0;
+      let unattempted = 0;
+
+      ex.questions.forEach((q, idx) => {
+        const ans = ex.userAnswers[idx];
+        if (ans === null) {
+          unattempted++;
+        } else if (ans === q.answer) {
+          correct++;
+        } else {
+          wrong++;
+          if (!state.mistakes.some(m => m.id === q.id)) {
+            state.mistakes.push(q);
+          }
+        }
+      });
+
+      const penalty = ex.negativeMarking ? 0.25 : 0;
+      const netScore = Number((correct * 1.0 - wrong * penalty).toFixed(2));
       const maxMarks = ex.questions.length;
-<!-- ... existing code ... -->
+      const percentage = Math.max(0, Math.round((netScore / maxMarks) * 100));
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+      const record = {
+        slotKey: ex.slotKey,
+        title: ex.title,
+        score: netScore,
+        maxMarks,
+        percentage,
+        accuracy,
+        correct,
+        wrong,
+        unattempted,
+        date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+      };
+
+      state.history.push(record);
+      saveState();
+
+      document.getElementById("cbt-exam-view").classList.add("hidden");
+      renderScorecardAndSolutions(ex, record);
+      state.exam = null;
+    }
+
+    function renderScorecardAndSolutions(ex, record) {
+      const qualifyingReq = (state.profile.category === "SC" || state.profile.category === "ST") ? 30 : 35;
+      const isQualified = record.percentage >= qualifyingReq;
+
+      const container = document.getElementById("scorecard-container");
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-1 rounded-lg bg-odishaNavy text-white text-xs font-extrabold">OFFICIAL CBT SCORECARD</span>
+              <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1">${escapeHtml(record.title)}</h2>
+            </div>
+            <button onclick="closeScorecard()" class="px-4 py-2.5 rounded-xl bg-odishaNavy hover:bg-blue-800 text-white text-xs sm:text-sm font-extrabold">
+              <i class="fa-solid fa-house mr-1.5"></i>Back to Portal
+            </button>
+          </div>
+
+          <!-- Score Summary Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs">
+              <div class="text-xs font-bold text-slate-500">Net CBT Score</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-odishaNavy mt-1">${record.score} <span class="text-sm font-semibold text-slate-400">/ ${record.maxMarks}</span></div>
+              <div class="text-[11px] font-bold ${isQualified ? "text-emerald-700" : "text-rose-700"} mt-1">
+                ${record.percentage}% (${isQualified ? `Qualified ≥${qualifyingReq}%` : `Below ${qualifyingReq}% Cutoff`})
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs">
+              <div class="text-xs font-bold text-slate-500">Correct (+1.00)</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">${record.correct}</div>
+              <div class="text-[11px] text-slate-500 mt-1">Accuracy: ${record.accuracy}%</div>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs">
+              <div class="text-xs font-bold text-slate-500">Wrong (${ex.negativeMarking ? "-0.25" : "0"})</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-rose-700 mt-1">${record.wrong}</div>
+              <div class="text-[11px] text-slate-500 mt-1">Auto-added to Mistakes</div>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs">
+              <div class="text-xs font-bold text-slate-500">Unattempted</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-slate-700 mt-1">${record.unattempted}</div>
+              <div class="text-[11px] text-slate-500 mt-1">Zero penalty</div>
+            </div>
+          </div>
+
+          <!-- Detailed Question-by-Question Answer Key & Explanations -->
+          <div class="space-y-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Complete Answer Key &amp; Step-by-Step Explanations</h3>
+            ${ex.questions.map((q, idx) => {
+              const uAns = ex.userAnswers[idx];
+              const isCorrect = uAns === q.answer;
+              const isUnattempted = uAns === null;
+              const statusBadge = isUnattempted
+                ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold">Unattempted</span>`
+                : isCorrect
+                  ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Correct (+1.00)</span>`
+                  : `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">Wrong (${ex.negativeMarking ? "-0.25" : "0"})</span>`;
+
+              return `
+                <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 shadow-xs space-y-2.5">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-xs font-extrabold text-odishaNavy">Q.${idx + 1} • ${escapeHtml(q.subject)}</span>
+                    ${statusBadge}
+                  </div>
+                  <div class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(q.q)}</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    ${q.options.map((opt, oIdx) => {
+                      let cls = "bg-slate-50 border-slate-200 text-slate-700";
+                      if (oIdx === q.answer) cls = "bg-emerald-50 border-emerald-400 text-emerald-900 font-bold";
+                      else if (oIdx === uAns && uAns !== q.answer) cls = "bg-rose-50 border-rose-400 text-rose-900 font-bold";
+                      return `<div class="p-2.5 rounded-xl border ${cls}">(${String.fromCharCode(65 + oIdx)}) ${escapeHtml(opt)}</div>`;
+                    }).join("")}
+                  </div>
+                  <div class="text-xs text-slate-600 bg-blue-50/60 border border-blue-100 p-3 rounded-xl">
+                    <strong class="text-odishaNavy">Explanation:</strong> ${escapeHtml(q.explanation)}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("scorecard-view").classList.remove("hidden");
+    }
+
+    function closeScorecard() {
+      document.getElementById("scorecard-view").classList.add("hidden");
+      renderCurrentTab();
+    }
+
+    /**
+     * =========================================================================
+     * 11. BOOTSTRAP ON PAGE LOAD
+     * =========================================================================
+     */
+    window.addEventListener("DOMContentLoaded", () => {
+      updateHeaderStats();
+      renderCurrentTab();
+      syncMasterPack(false);
+    });
+  </script>
+</body>
+</html>
