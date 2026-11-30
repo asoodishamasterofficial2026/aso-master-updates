@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ASO ODISHA MASTER PRO — OPSC ASO CBT Mock Test & PYQ Portal</title>
+  <meta name="description" content="Mobile-friendly OPSC ASO CBT Mock Test & Year-Wise PYQ Portal with GitHub Cloud Sync, Negative Marking (-0.25), and Instant Answer Key Review." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Font: Inter & Noto Sans Oriya for crisp Odia script rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Oriya:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Oriya', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#070b14',
+              900: '#0b1120',
+              850: '#0f172a',
+              800: '#162036',
+              700: '#1e293b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbar & mobile touch enhancements */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #070b14;
+      color: #f8fafc;
+      font-family: 'Inter', 'Noto Sans Oriya', sans-serif;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+    }
+    .option-card {
+      transition: all 0.16s ease;
+    }
+    .option-card:active {
+      transform: scale(0.99);
+    }
+    /* Hide scrollbar for horizontal pill strips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-navy-950 text-slate-100 selection:bg-emerald-500 selection:text-white">
+
+  <!-- ==================== TOP APP BAR ==================== -->
+  <header id="app-header" class="sticky top-0 z-40 glass-card border-b border-slate-800/90 px-3 sm:px-6 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <!-- Brand / Back Button Area -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="global-back-btn" onclick="goBack()" class="hidden items-center gap-2 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:bg-slate-600 text-slate-100 font-semibold text-sm border border-slate-700 transition shrink-0">
+          <i class="fa-solid fa-arrow-left text-emerald-400"></i>
+          <span>Go Back</span>
+        </button>
+
+        <div id="brand-logo-wrap" onclick="navigateTo('dashboard')" class="flex items-center gap-2.5 cursor-pointer min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-emerald-950/50 shrink-0">
+            <i class="fa-solid fa-graduation-cap text-white text-lg"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base md:text-lg font-extrabold tracking-tight text-white truncate">
+              ASO ODISHA MASTER PRO
+            </h1>
+            <p class="text-[11px] sm:text-xs text-emerald-400 font-medium truncate">
+              OPSC ASO CBT Mock Test &amp; PYQ Portal
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Cloud Sync Button -->
+        <button id="header-sync-btn" onclick="syncFromGitHub(false)" title="Sync Latest Tests from GitHub" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold transition">
+          <i id="sync-icon" class="fa-solid fa-rotate"></i>
+          <span class="hidden sm:inline">Sync Latest Tests</span>
+          <span class="sm:hidden">Sync</span>
+        </button>
+
+        <!-- Student Profile Pill -->
+        <button onclick="openProfileModal()" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200 transition">
+          <i class="fa-solid fa-user-circle text-indigo-400 text-base"></i>
+          <span id="header-student-name" class="max-w-[90px] sm:max-w-[140px] truncate">Aspirant</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <div class="flex-1 flex max-w-7xl w-full mx-auto">
+    
+    <!-- Desktop Left Sidebar (Hidden during active Exam) -->
+    <aside id="desktop-sidebar" class="hidden lg:flex flex-col w-64 shrink-0 border-r border-slate-800/80 p-4 gap-2 bg-navy-900/40">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 px-3 pt-1 pb-1">
+        Navigation Menu
+      </div>
+      <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-item flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-left transition">
+        <i class="fa-solid fa-house w-5 text-center"></i>
+        <span>Dashboard Home</span>
+      </button>
+      <button onclick="navigateTo('library')" data-nav="library" class="nav-item flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-left transition">
+        <i class="fa-solid fa-layer-group w-5 text-center"></i>
+        <span>60 Mock Test Library</span>
+      </button>
+      <button onclick="navigateTo('pyq')" data-nav="pyq" class="nav-item flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-left transition">
+        <i class="fa-solid fa-book-open w-5 text-center"></i>
+        <span>Year-Wise ASO PYQs</span>
+      </button>
+      <button onclick="navigateTo('history')" data-nav="history" class="nav-item flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-left transition">
+        <i class="fa-solid fa-chart-line w-5 text-center"></i>
+        <span>Performance History</span>
+      </button>
+
+      <div class="border-t border-slate-800 my-2"></div>
+      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 px-3 pb-1">
+        Cloud &amp; Admin
+      </div>
+      <button onclick="navigateTo('admin')" data-nav="admin" class="nav-item flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-left transition">
+        <i class="fa-solid fa-cloud-arrow-up w-5 text-center"></i>
+        <span>Cloud Sync &amp; Uploader</span>
+      </button>
+
+      <!-- OPSC Marking Scheme Info Box -->
+      <div class="mt-auto p-3.5 rounded-2xl bg-indigo-950/40 border border-indigo-500/25 text-xs space-y-1.5">
+        <div class="font-bold text-indigo-300 flex items-center gap-1.5">
+          <i class="fa-solid fa-circle-info"></i> OPSC ASO Pattern
+        </div>
+        <p class="text-slate-400 leading-relaxed">
+          • Correct Answer: <span class="text-emerald-400 font-bold">+1.00</span><br>
+          • Wrong Answer: <span class="text-rose-400 font-bold">-0.25</span><br>
+          • Unattempted: <span class="text-slate-300 font-bold">0.00</span>
+        </p>
+      </div>
+    </aside>
+
+    <!-- Dynamic Router Viewport -->
+    <main id="main-viewport" class="flex-1 min-w-0 p-3 sm:p-6 pb-24 lg:pb-8">
+      <!-- Views are dynamically injected here -->
+    </main>
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION BAR ==================== -->
+  <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-card border-t border-slate-800 px-1 py-1.5">
+    <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
+      <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i class="fa-solid fa-house text-base mb-0.5"></i>
+        <span>Home</span>
+      </button>
+      <button onclick="navigateTo('library')" data-nav="library" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i class="fa-solid fa-layer-group text-base mb-0.5"></i>
+        <span>60 Tests</span>
+      </button>
+      <button onclick="navigateTo('pyq')" data-nav="pyq" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i class="fa-solid fa-book-open text-base mb-0.5"></i>
+        <span>PYQs</span>
+      </button>
+      <button onclick="navigateTo('history')" data-nav="history" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i class="fa-solid fa-chart-line text-base mb-0.5"></i>
+        <span>History</span>
+      </button>
+      <button onclick="navigateTo('admin')" data-nav="admin" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i class="fa-solid fa-sliders text-base mb-0.5"></i>
+        <span>Sync/Admin</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== STUDENT PROFILE MODAL ==================== -->
+  <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-navy-850 border border-slate-700 p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400">
+            <i class="fa-solid fa-user-graduate"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Student Profile</h3>
+            <p class="text-xs text-slate-400">Saved locally on your device</p>
+          </div>
+        </div>
+        <button onclick="closeProfileModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
+          <input id="profile-name-input" type="text" placeholder="e.g., Subrat Mohanty" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address (Optional)</label>
+          <input id="profile-email-input" type="email" placeholder="e.g., aspirant@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="closeProfileModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-300">
+          Cancel
+        </button>
+        <button onclick="saveProfile()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white shadow-lg shadow-emerald-950/50">
+          Save Profile
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUESTION PALETTE DRAWER (CBT EXAM) ==================== -->
+  <div id="palette-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl bg-navy-850 border border-slate-700 p-5 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div>
+          <h3 class="text-base font-bold text-white">Question Palette</h3>
+          <p class="text-xs text-slate-400">Tap any question number to jump directly</p>
+        </div>
+        <button onclick="togglePaletteModal(false)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Legend -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 py-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span>
+          <span class="text-slate-300">Answered (<span id="pal-ans-count">0</span>)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-3.5 h-3.5 rounded bg-amber-500 inline-block"></span>
+          <span class="text-slate-300">Marked (<span id="pal-mark-count">0</span>)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-3.5 h-3.5 rounded bg-rose-500/80 inline-block"></span>
+          <span class="text-slate-300">Skipped (<span id="pal-skip-count">0</span>)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-3.5 h-3.5 rounded bg-slate-700 inline-block"></span>
+          <span class="text-slate-300">Not Visited (<span id="pal-unvis-count">0</span>)</span>
+        </div>
+      </div>
+
+      <!-- Grid of numbers -->
+      <div id="palette-grid" class="grid grid-cols-5 sm:grid-cols-8 gap-2 overflow-y-auto py-2 pr-1">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="pt-3 mt-2 border-t border-slate-800 flex gap-2">
+        <button onclick="togglePaletteModal(false)" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-white">
+          Resume Test
+        </button>
+        <button onclick="togglePaletteModal(false); confirmSubmitExam();" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white">
+          Submit Test
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRMATION / MESSAGE MODAL ==================== -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-navy-850 border border-slate-700 p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div id="custom-modal-icon" class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-lg">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h3 id="custom-modal-title" class="text-base font-bold text-white">Notification</h3>
+          <p id="custom-modal-body" class="text-sm text-slate-300 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div id="custom-modal-actions" class="flex items-center justify-end gap-2 pt-2">
+        <!-- Buttons injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed top-16 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     * 1. CONFIGURATION & CONSTANTS
+     * ============================================================================
+     */
+    const DEFAULT_GITHUB_SYNC_URL = "https://raw.githubusercontent.com/asoodishamasterofficial2026/aso-master-updates/main/master_pack.json";
+
+    const STORAGE_KEYS = {
+      PROFILE: "aso_web_profile_v1",
+      SYNC_URL: "aso_web_sync_url_v1",
+      LAST_SYNC: "aso_web_last_sync_v1",
+      MOCK_TESTS: "aso_web_mock_tests_v1",
+      PYQ_PAPERS: "aso_web_pyq_papers_v1",
+      HISTORY: "aso_web_history_v1"
+    };
+
+    const SUBJECTS = [
+      { id: "General Awareness", label: "General Awareness & Odisha GK", short: "GK & Odisha", icon: "fa-globe", color: "emerald" },
+      { id: "Reasoning", label: "Reasoning & Mental Ability", short: "Reasoning", icon: "fa-brain", color: "indigo" },
+      { id: "Mathematics", label: "Mathematics", short: "Mathematics", icon: "fa-square-root-variable", color: "sky" },
+      { id: "English", label: "English Language", short: "English", icon: "fa-spell-check", color: "amber" },
+      { id: "Odia", label: "Odia Language", short: "Odia (ଓଡ଼ିଆ)", icon: "fa-language", color: "rose" },
+      { id: "Computer", label: "Computer Application", short: "Computer", icon: "fa-laptop-code", color: "purple" }
+    ];
+
+    /**
+     * ============================================================================
+     * 2. BUILT-IN SAMPLE DATA (Immediate Out-of-the-Box Playability)
+     * ============================================================================
+     */
+    const BUILTIN_MOCK_TESTS = {
+      "General Awareness_1": {
+        id: "General Awareness_1",
+        subject: "General Awareness",
+        testNumber: 1,
+        title: "General Awareness & Odisha GK — Mock Test 01",
+        durationMinutes: 15,
+        questions: [
+          {
+            q: "Who was the first Chief Minister of Odisha after independence?",
+            options: ["Harekrushna Mahatab", "Nabakrushna Choudhury", "Biju Patnaik", "Biswanath Das"],
+            answer: 0,
+            explanation: "Dr. Harekrushna Mahatab served as the first Chief Minister of Odisha from 1946 to 1950."
+          },
+          {
+            q: "Which wildlife sanctuary in Odisha is famous as the world's largest nesting beach for Olive Ridley sea turtles?",
+            options: ["Bhitarkanika", "Gahirmatha", "Simlipal", "Satkosia"],
+            answer: 1,
+            explanation: "Gahirmatha Marine Sanctuary in Kendrapara district is the world's largest rookery for Olive Ridley turtles."
+          },
+          {
+            q: "The famous Sun Temple at Konark was built by which ruler of the Eastern Ganga dynasty?",
+            options: ["Anantavarman Chodaganga", "Narasimhadeva I", "Kapilendra Deva", "Bhanudeva IV"],
+            answer: 1,
+            explanation: "King Narasimhadeva I built the Konark Sun Temple in the 13th century CE (c. 1250 CE)."
+          },
+          {
+            q: "Which Article of the Indian Constitution deals with the establishment of the Public Service Commission for the Union and States?",
+            options: ["Article 312", "Article 315", "Article 320", "Article 324"],
+            answer: 1,
+            explanation: "Article 315 provides for Public Service Commissions for the Union (UPSC) and for each State (such as OPSC)."
+          },
+          {
+            q: "Hirakud Dam, one of the longest major earthen dams in the world, is built across which river?",
+            options: ["Brahmani", "Baitarani", "Mahanadi", "Subarnarekha"],
+            answer: 2,
+            explanation: "Hirakud Dam is constructed across the Mahanadi River near Sambalpur, Odisha."
+          },
+          {
+            q: "In which year was Odisha formed as a separate linguistic province?",
+            options: ["1935", "1936", "1947", "1950"],
+            answer: 1,
+            explanation: "Odisha became a separate province on 1 April 1936, celebrated annually as Utkala Dibasa."
+          },
+          {
+            q: "Who among the following Odia poets was conferred the title 'Kabi Samrat'?",
+            options: ["Fakir Mohan Senapati", "Upendra Bhanja", "Gopabandhu Das", "Radhanath Ray"],
+            answer: 1,
+            explanation: "Upendra Bhanja is revered as 'Kabi Samrat' (Emperor of Poets) in Odia literature."
+          },
+          {
+            q: "Which wetland in Odisha was the first Indian wetland designated under the Ramsar Convention in 1981?",
+            options: ["Ansupa Lake", "Chilika Lake", "Tampara Lake", "Hirakud Reservoir"],
+            answer: 1,
+            explanation: "Chilika Lake was designated as India's first Ramsar site of international importance in 1981."
+          }
+        ]
+      },
+      "Reasoning_1": {
+        id: "Reasoning_1",
+        subject: "Reasoning",
+        testNumber: 1,
+        title: "Reasoning & Mental Ability — Mock Test 01",
+        durationMinutes: 15,
+        questions: [
+          {
+            q: "Find the next number in the series: 3, 8, 15, 24, 35, ?",
+            options: ["46", "48", "49", "50"],
+            answer: 1,
+            explanation: "Differences are +5, +7, +9, +11, so the next difference is +13: 35 + 13 = 48 (also n² - 1)."
+          },
+          {
+            q: "If 'ODISHA' is coded as 'PEJTIB', how is 'CUTTACK' coded in the same language?",
+            options: ["DVUUBDL", "DVUUBCL", "DUVUBDL", "CVUUBDL"],
+            answer: 0,
+            explanation: "Each letter shifts forward by +1: C→D, U→V, T→U, T→U, A→B, C→D, K→L."
+          },
+          {
+            q: "Pointing to a photograph, Rajesh said, 'He is the only son of my grandfather's only son.' How is the boy in the photograph related to Rajesh?",
+            options: ["Brother", "Cousin", "Father", "Himself"],
+            answer: 3,
+            explanation: "Grandfather's only son is Rajesh's father, and his only son is Rajesh himself."
+          },
+          {
+            q: "A person walks 10 km North, turns right and walks 6 km, then turns right again and walks 10 km. How far is he from the starting point?",
+            options: ["10 km", "16 km", "6 km", "4 km"],
+            answer: 2,
+            explanation: "North 10 km and South 10 km cancel out vertically, leaving a horizontal displacement of 6 km East."
+          },
+          {
+            q: "Select the odd one out from the given alternatives:",
+            options: ["Bhubaneswar", "Cuttack", "Rourkela", "Kolkata"],
+            answer: 3,
+            explanation: "Bhubaneswar, Cuttack, and Rourkela are cities in Odisha, whereas Kolkata is in West Bengal."
+          }
+        ]
+      },
+      "Mathematics_1": {
+        id: "Mathematics_1",
+        subject: "Mathematics",
+        testNumber: 1,
+        title: "Mathematics — Mock Test 01",
+        durationMinutes: 15,
+        questions: [
+          {
+            q: "If 20% of a number is 45, what is 40% of that same number?",
+            options: ["75", "80", "90", "100"],
+            answer: 2,
+            explanation: "40% is twice 20%, so 45 × 2 = 90."
+          },
+          {
+            q: "A train 150 meters long passes a pole in 15 seconds. What is the speed of the train in km/hr?",
+            options: ["30 km/hr", "36 km/hr", "40 km/hr", "45 km/hr"],
+            answer: 1,
+            explanation: "Speed = 150 / 15 = 10 m/s. Converting to km/hr: 10 × (18/5) = 36 km/hr."
+          },
+          {
+            q: "What is the simple interest on ₹5,000 at 8% per annum for 3 years?",
+            options: ["₹1,000", "₹1,200", "₹1,250", "₹1,500"],
+            answer: 1,
+            explanation: "SI = (P × R × T) / 100 = (5000 × 8 × 3) / 100 = ₹1,200."
+          },
+          {
+            q: "The ratio of two numbers is 3 : 4 and their HCF is 5. What is their LCM?",
+            options: ["45", "60", "75", "80"],
+            answer: 1,
+            explanation: "Numbers are 15 and 20. LCM(15, 20) = 60."
+          },
+          {
+            q: "If the cost price of 12 pens is equal to the selling price of 10 pens, find the profit percentage.",
+            options: ["16.67%", "20%", "25%", "15%"],
+            answer: 1,
+            explanation: "Profit % = ((12 - 10) / 10) × 100 = (2 / 10) × 100 = 20%."
+          }
+        ]
+      },
+      "English_1": {
+        id: "English_1",
+        subject: "English",
+        testNumber: 1,
+        title: "English Language — Mock Test 01",
+        durationMinutes: 15,
+        questions: [
+          {
+            q: "Choose the correct synonym of the word 'PRUDENT':",
+            options: ["Reckless", "Wise", "Hasty", "Arrogant"],
+            answer: 1,
+            explanation: "'Prudent' means acting with or showing care and thought for the future; wise."
+          },
+          {
+            q: "Fill in the blank with the appropriate preposition: 'The candidate is confident ______ his success in the OPSC ASO exam.'",
+            options: ["about", "of", "for", "with"],
+            answer: 1,
+            explanation: "The standard idiomatic usage is 'confident of' success."
+          },
+          {
+            q: "Identify the correct passive voice for: 'The committee approved the proposal.'",
+            options: [
+              "The proposal is approved by the committee.",
+              "The proposal was approved by the committee.",
+              "The proposal had approved by the committee.",
+              "The proposal has been approved by the committee."
+            ],
+            answer: 1,
+            explanation: "Simple past active ('approved') changes to simple past passive ('was approved')."
+          },
+          {
+            q: "Choose the one-word substitution for: 'A person who speaks many languages.'",
+            options: ["Monoglot", "Polyglot", "Linguist", "Orator"],
+            answer: 1,
+            explanation: "A 'polyglot' is a person who knows and is able to use several languages."
+          },
+          {
+            q: "Select the correctly spelt word:",
+            options: ["Accomodation", "Acommodation", "Accommodation", "Acomodation"],
+            answer: 2,
+            explanation: "'Accommodation' has double 'c' and double 'm'."
+          }
+        ]
+      },
+      "Odia_1": {
+        id: "Odia_1",
+        subject: "Odia",
+        testNumber: 1,
+        title: "Odia Language (ଓଡ଼ିଆ ବ୍ୟାକରଣ) — Mock Test 01",
+        durationMinutes: 15,
+        questions: [
+          {
+            q: "'ଉତ୍କଳ କମଳା ବିଳାସ ଦୀର୍ଘିକା' — ଏହି ପଦ୍ୟଟି କିଏ ରଚନା କରିଥିଲେ?",
+            options: ["ଗୋପବନ୍ଧୁ ଦାସ", "ରାଧାନାଥ ରାୟ", "ଫକୀର ମୋହନ ସେନାପତି", "ମଧୁସୂଦନ ରାଓ"],
+            answer: 1,
+            explanation: "କବିବର ରାଧାନାଥ ରାୟ 'ଚିଲିକା' ଖଣ୍ଡକାବ୍ୟରେ ଏହି ପଦ୍ୟ ରଚନା କରିଥିଲେ।"
+          },
+          {
+            q: "'ଅନ୍ଧାର' ଶବ୍ଦର ବିପରୀତ ଅର୍ଥବୋଧକ ଶବ୍ଦ କ'ଣ?",
+            options: ["ରାତ୍ରି", "ଆଲୋକ", "ତିମିର", "ଛାୟା"],
+            answer: 1,
+            explanation: "'ଅନ୍ଧାର'ର ବିପରୀତ ଶବ୍ଦ ହେଉଛି 'ଆଲୋକ'।"
+          },
+          {
+            q: "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି 'ପଦ୍ମ' ଶବ୍ଦର ପ୍ରତିଶବ୍ଦ ନୁହେଁ?",
+            options: ["କମଳ", "ସରୋଜ", "ନଳିନୀ", "ନଭ"],
+            answer: 3,
+            explanation: "'ନଭ' ଶବ୍ଦର ଅର୍ଥ ଆକାଶ, ଅନ୍ୟ ତିନୋଟି ପଦ୍ମର ପ୍ରତିଶବ୍ଦ।"
+          },
+          {
+            q: "'ବିଦ୍ୟାଳୟ' ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ କ'ଣ ହେବ?",
+            options: ["ବିଦ୍ୟା + ଆଳୟ", "ବିଦ୍ୟ + ଆଳୟ", "ବିଦ୍ୟା + ଅଳୟ", "ବିଦ୍ + ଆଳୟ"],
+            answer: 0,
+            explanation: "ବିଦ୍ୟା + ଆଳୟ = ବିଦ୍ୟାଳୟ (ସ୍ୱର ସନ୍ଧି)।"
+          },
+          {
+            q: "ଓଡ଼ିଆ ସାହିତ୍ୟର ପ୍ରଥମ ପୂର୍ଣ୍ଣାଙ୍ଗ ଉପନ୍ୟାସ 'ଛ ମାଣ ଆଠ ଗୁଣ୍ଠ'ର ରଚୟିତା କିଏ?",
+            options: ["କାଳିନ୍ଦୀ ଚରଣ ପାଣିଗ୍ରାହୀ", "ଫକୀର ମୋହନ ସେନାପତି", "ଗୋପୀନାଥ ମହାନ୍ତି", "ସୁରେନ୍ଦ୍ର ମହାନ୍ତି"],
+            answer: 1,
+            explanation: "ବ୍ୟାସକବି ଫକୀର ମୋହନ ସେନାପତି 'ଛ ମାଣ ଆଠ ଗୁଣ୍ଠ' ରଚନା କରିଥିଲେ।"
+          }
+        ]
+      },
+      "Computer_1": {
+        id: "Computer_1",
+        subject: "Computer",
+        testNumber: 1,
+        title: "Computer Application — Mock Test 01",
+        durationMinutes: 15,
+        questions: [
+          {
+            q: "Which shortcut key is used to undo the last action in Microsoft Word and Excel?",
+            options: ["Ctrl + Y", "Ctrl + Z", "Ctrl + U", "Ctrl + X"],
+            answer: 1,
+            explanation: "Ctrl + Z undoes the last action, while Ctrl + Y redoes it."
+          },
+          {
+            q: "Which type of memory is volatile and loses its data when power is turned off?",
+            options: ["ROM", "SSD", "RAM", "Hard Disk"],
+            answer: 2,
+            explanation: "RAM (Random Access Memory) is volatile primary memory."
+          },
+          {
+            q: "In MS Excel, every formula must begin with which symbol?",
+            options: ["#", "@", "=", "&"],
+            answer: 2,
+            explanation: "All formulas in Microsoft Excel start with an equals sign (=)."
+          },
+          {
+            q: "What does 'HTTP' stand for in web addresses?",
+            options: [
+              "HyperText Transfer Protocol",
+              "High Transfer Text Process",
+              "Hyperlink Terminal Transfer Protocol",
+              "Host Text Transfer Program"
+            ],
+            answer: 0,
+            explanation: "HTTP stands for HyperText Transfer Protocol."
+          },
+          {
+            q: "1 Gigabyte (GB) is equal to how many Megabytes (MB) in binary storage terms?",
+            options: ["1000 MB", "1024 MB", "512 MB", "2048 MB"],
+            answer: 1,
+            explanation: "In binary computing units, 1 GB = 1024 MB (2^10 MB)."
+          }
+        ]
+      }
+    };
+
+    const BUILTIN_PYQ_PAPERS = {
+      "OPSC_ASO_2022": {
+        id: "OPSC_ASO_2022",
+        year: "2022",
+        title: "OPSC ASO Secretariat 2022 — Official Paper Highlights",
+        shift: "General Studies & Mental Ability",
+        durationMinutes: 20,
+        questions: [
+          {
+            q: "[OPSC ASO 2022] Which Indian state launched the 'Mo Bus' public transit service that won the UN Public Service Award?",
+            options: ["Kerala", "Odisha", "Telangana", "Maharashtra"],
+            answer: 1,
+            explanation: "Capital Region Urban Transport (CRUT), Odisha won the prestigious UN Public Service Award for 'Mo Bus'."
+          },
+          {
+            q: "[OPSC ASO 2022] The Tropic of Cancer passes through how many Indian states?",
+            options: ["6", "7", "8", "9"],
+            answer: 2,
+            explanation: "The Tropic of Cancer passes through 8 Indian states: Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura, and Mizoram."
+          },
+          {
+            q: "[OPSC ASO 2022] Who was the Chairman of the Drafting Committee of the Indian Constitution?",
+            options: ["Dr. Rajendra Prasad", "Dr. B.R. Ambedkar", "Jawaharlal Nehru", "B.N. Rau"],
+            answer: 1,
+            explanation: "Dr. B.R. Ambedkar chaired the 7-member Drafting Committee formed on August 29, 1947."
+          },
+          {
+            q: "[OPSC ASO 2022] Which classical dance form originated in Odisha?",
+            options: ["Kuchipudi", "Odissi", "Kathakali", "Sattriya"],
+            answer: 1,
+            explanation: "Odissi is one of India's oldest surviving classical dance forms, originating in the temples of Odisha."
+          },
+          {
+            q: "[OPSC ASO 2022] If A + B = 90° and sin A = 3/5, what is the value of cos B?",
+            options: ["4/5", "3/5", "3/4", "5/3"],
+            answer: 1,
+            explanation: "Since B = 90° - A, cos B = cos(90° - A) = sin A = 3/5."
+          }
+        ]
+      },
+      "OPSC_ASO_2019": {
+        id: "OPSC_ASO_2019",
+        year: "2019",
+        title: "OPSC ASO Secretariat 2019 — Official Paper Highlights",
+        shift: "Combined Paper Set",
+        durationMinutes: 20,
+        questions: [
+          {
+            q: "[OPSC ASO 2019] Which hill station is popularly known as the 'Kashmir of Odisha'?",
+            options: ["Mahendragiri", "Daringbadi", "Deomali", "Gandhamardan"],
+            answer: 1,
+            explanation: "Daringbadi in Kandhamal district is renowned as the 'Kashmir of Odisha'."
+          },
+          {
+            q: "[OPSC ASO 2019] Which Constitutional Amendment lowered the voting age in India from 21 years to 18 years?",
+            options: ["42nd Amendment", "44th Amendment", "61st Amendment", "73rd Amendment"],
+            answer: 2,
+            explanation: "The 61st Constitutional Amendment Act, 1988 lowered the voting age from 21 to 18."
+          },
+          {
+            q: "[OPSC ASO 2019] Which is the highest mountain peak in Odisha?",
+            options: ["Mahendragiri", "Deomali", "Malayagiri", "Niyamgiri"],
+            answer: 1,
+            explanation: "Deomali in Koraput district (approx. 1,672 m) is the highest peak in Odisha."
+          },
+          {
+            q: "[OPSC ASO 2019] Find the missing term: AZ, BY, CX, DW, ?",
+            options: ["EU", "EV", "FV", "EW"],
+            answer: 1,
+            explanation: "First letter moves forward (A, B, C, D, E) and second moves backward (Z, Y, X, W, V)."
+          }
+        ]
+      },
+      "OPSC_ASO_2015": {
+        id: "OPSC_ASO_2015",
+        year: "2015",
+        title: "OPSC ASO Secretariat 2015 — Official Paper Highlights",
+        shift: "Previous Year Archive",
+        durationMinutes: 20,
+        questions: [
+          {
+            q: "[OPSC ASO 2015] Who wrote the famous patriotic Odia song 'Bande Utkala Janani'?",
+            options: ["Gopabandhu Das", "Laxmikanta Mohapatra", "Madhusudan Das", "Gangadhar Meher"],
+            answer: 1,
+            explanation: "Kantakabi Laxmikanta Mohapatra composed 'Bande Utkala Janani' in 1912."
+          },
+          {
+            q: "[OPSC ASO 2015] Which gas is predominantly responsible for the Greenhouse Effect on Earth?",
+            options: ["Nitrogen", "Oxygen", "Carbon Dioxide", "Argon"],
+            answer: 2,
+            explanation: "Carbon dioxide (CO₂) is the primary anthropogenic greenhouse gas trapping outgoing infrared radiation."
+          },
+          {
+            q: "[OPSC ASO 2015] What is the average of the first five prime numbers?",
+            options: ["5.2", "5.6", "5.8", "6.0"],
+            answer: 1,
+            explanation: "First five prime numbers are 2, 3, 5, 7, 11. Sum = 28. Average = 28 / 5 = 5.6."
+          }
+        ]
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 3. APPLICATION STATE & STORAGE HELPERS
+     * ============================================================================
+     */
+    const state = {
+      routeStack: [{ view: "dashboard", params: {} }],
+      selectedSubject: "General Awareness",
+      pyqTimedMode: true,
+      libraryTimedMode: true,
+      profile: { name: "Aspirant", email: "" },
+      syncUrl: DEFAULT_GITHUB_SYNC_URL,
+      lastSync: null,
+      mockTests: {},
+      pyqPapers: {},
+      history: [],
+      // Active CBT Exam Session
+      exam: null,
+      timerInterval: null,
+      // Active Scorecard Review
+      activeResult: null
+    };
+
+    function loadAppState() {
+      try {
+        const savedProfile = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROFILE));
+        if (savedProfile && savedProfile.name) state.profile = savedProfile;
+
+        const savedUrl = localStorage.getItem(STORAGE_KEYS.SYNC_URL);
+        if (savedUrl) state.syncUrl = savedUrl;
+
+        const savedLastSync = localStorage.getItem(STORAGE_KEYS.LAST_SYNC);
+        if (savedLastSync) state.lastSync = savedLastSync;
+
+        const savedMocks = JSON.parse(localStorage.getItem(STORAGE_KEYS.MOCK_TESTS)) || {};
+        state.mockTests = { ...BUILTIN_MOCK_TESTS, ...savedMocks };
+
+        const savedPyqs = JSON.parse(localStorage.getItem(STORAGE_KEYS.PYQ_PAPERS)) || {};
+        state.pyqPapers = { ...BUILTIN_PYQ_PAPERS, ...savedPyqs };
+
+        const savedHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY)) || [];
+        state.history = Array.isArray(savedHistory) ? savedHistory : [];
+      } catch (err) {
+        console.error("Error loading local state:", err);
+        state.mockTests = { ...BUILTIN_MOCK_TESTS };
+        state.pyqPapers = { ...BUILTIN_PYQ_PAPERS };
+      }
+      updateProfileUI();
+    }
+
+    function saveDataToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.MOCK_TESTS, JSON.stringify(state.mockTests));
+        localStorage.setItem(STORAGE_KEYS.PYQ_PAPERS, JSON.stringify(state.pyqPapers));
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
+        localStorage.setItem(STORAGE_KEYS.SYNC_URL, state.syncUrl);
+        if (state.lastSync) localStorage.setItem(STORAGE_KEYS.LAST_SYNC, state.lastSync);
+      } catch (err) {
+        showToast("Storage warning: Browser localStorage limit may be near.", "warning");
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 4. SMART PARSER FOR GITHUB master_pack.json & CSV FILES
+     * ============================================================================
+     */
+    function normalizeQuestion(rawQ) {
+      if (!rawQ || typeof rawQ !== "object") return null;
+      const questionText = rawQ.q || rawQ.question || rawQ.Question || rawQ.text || "";
+      if (!questionText.trim()) return null;
+
+      let options = [];
+      if (Array.isArray(rawQ.options) && rawQ.options.length >= 2) {
+        options = rawQ.options.map(o => String(o));
+      } else {
+        const optA = rawQ.option_a || rawQ.optA || rawQ.A || rawQ.a || "";
+        const optB = rawQ.option_b || rawQ.optB || rawQ.B || rawQ.b || "";
+        const optC = rawQ.option_c || rawQ.optC || rawQ.C || rawQ.c || "";
+        const optD = rawQ.option_d || rawQ.optD || rawQ.D || rawQ.d || "";
+        options = [optA, optB, optC, optD].map(o => String(o));
+      }
+
+      // Normalize answer index (0-3) whether stored as index (0..3), 1..4, 'A'..'D', or matching option text
+      let ansIdx = 0;
+      const rawAns = rawQ.answer !== undefined ? rawQ.answer : (rawQ.correct !== undefined ? rawQ.correct : rawQ.ans);
+      if (typeof rawAns === "number") {
+        ansIdx = rawAns >= 1 && rawAns <= 4 && rawAns > options.length - 1 ? rawAns - 1 : rawAns;
+      } else if (typeof rawAns === "string") {
+        const cleaned = rawAns.trim().toUpperCase();
+        if (["A", "OPTION A", "1"].includes(cleaned)) ansIdx = 0;
+        else if (["B", "OPTION B", "2"].includes(cleaned)) ansIdx = 1;
+        else if (["C", "OPTION C", "3"].includes(cleaned)) ansIdx = 2;
+        else if (["D", "OPTION D", "4"].includes(cleaned)) ansIdx = 3;
+        else {
+          const matchIndex = options.findIndex(opt => opt.trim().toLowerCase() === rawAns.trim().toLowerCase());
+          ansIdx = matchIndex >= 0 ? matchIndex : 0;
+        }
+      }
+
+      if (ansIdx < 0 || ansIdx >= options.length) ansIdx = 0;
+
+      return {
+        q: questionText.trim(),
+        options,
+        answer: ansIdx,
+        explanation: String(rawQ.explanation || rawQ.Explanation || rawQ.solution || "Refer to OPSC ASO standard answer key.")
+      };
+    }
+
+    function normalizeSubjectName(rawSubj) {
+      if (!rawSubj) return "General Awareness";
+      const s = String(rawSubj).toLowerCase();
+      if (s.includes("gk") || s.includes("general") || s.includes("awareness") || s.includes("odisha")) return "General Awareness";
+      if (s.includes("reason") || s.includes("mental")) return "Reasoning";
+      if (s.includes("math") || s.includes("quant") || s.includes("arith")) return "Mathematics";
+      if (s.includes("eng")) return "English";
+      if (s.includes("odia") || s.includes("oriya")) return "Odia";
+      if (s.includes("comp") || s.includes("it")) return "Computer";
+      return "General Awareness";
+    }
+
+    function ingestMasterPackData(payload) {
+      let importedMocks = 0;
+      let importedPyqs = 0;
+
+      if (!payload || typeof payload !== "object") {
+        throw new Error("Invalid JSON format received.");
+      }
+
+      // Case A: Standard master_pack.json with { mock_tests: {...}, pyq_papers: {...} }
+      const mockSource = payload.mock_tests || payload.mocks || payload.tests || null;
+      if (mockSource) {
+        if (Array.isArray(mockSource)) {
+          mockSource.forEach((item, idx) => {
+            const subj = normalizeSubjectName(item.subject || item.category);
+            const tNum = Number(item.testNumber || item.test_no || (idx + 1));
+            const qs = (item.questions || []).map(normalizeQuestion).filter(Boolean);
+            if (qs.length > 0) {
+              const id = item.id || `${subj}_${tNum}`;
+              state.mockTests[id] = {
+                id,
+                subject: subj,
+                testNumber: tNum,
+                title: item.title || `${subj} — Mock Test ${String(tNum).padStart(2, "0")}`,
+                durationMinutes: Number(item.durationMinutes || item.duration || Math.max(10, Math.ceil(qs.length * 0.9))),
+                questions: qs
+              };
+              importedMocks++;
+            }
+          });
+        } else if (typeof mockSource === "object") {
+          Object.entries(mockSource).forEach(([key, val]) => {
+            if (Array.isArray(val)) {
+              // e.g. { "General Awareness_1": [ ...questions ] }
+              const parts = key.split("_");
+              const subj = normalizeSubjectName(parts[0]);
+              const tNum = Number(parts[1]) || 1;
+              const qs = val.map(normalizeQuestion).filter(Boolean);
+              if (qs.length > 0) {
+                state.mockTests[key] = {
+                  id: key,
+                  subject: subj,
+                  testNumber: tNum,
+                  title: `${subj} — Mock Test ${String(tNum).padStart(2, "0")}`,
+                  durationMinutes: Math.max(10, Math.ceil(qs.length * 0.9)),
+                  questions: qs
+                };
+                importedMocks++;
+              }
+            } else if (val && typeof val === "object") {
+              const subj = normalizeSubjectName(val.subject || key.split("_")[0]);
+              const tNum = Number(val.testNumber || val.test_no || key.split("_")[1] || 1);
+              const qs = (val.questions || []).map(normalizeQuestion).filter(Boolean);
+              if (qs.length > 0) {
+                const id = val.id || `${subj}_${tNum}`;
+                state.mockTests[id] = {
+                  id,
+                  subject: subj,
+                  testNumber: tNum,
+                  title: val.title || `${subj} — Mock Test ${String(tNum).padStart(2, "0")}`,
+                  durationMinutes: Number(val.durationMinutes || val.duration || Math.max(10, Math.ceil(qs.length * 0.9))),
+                  questions: qs
+                };
+                importedMocks++;
+              }
+            }
+          });
+        }
+      }
+
+      // Case B: PYQ papers { pyq_papers: {...} }
+      const pyqSource = payload.pyq_papers || payload.pyqs || null;
+      if (pyqSource) {
+        if (Array.isArray(pyqSource)) {
+          pyqSource.forEach((item, idx) => {
+            const yr = String(item.year || `202${idx}`);
+            const qs = (item.questions || []).map(normalizeQuestion).filter(Boolean);
+            if (qs.length > 0) {
+              const id = item.id || `OPSC_ASO_${yr}_${idx + 1}`;
+              state.pyqPapers[id] = {
+                id,
+                year: yr,
+                title: item.title || `OPSC ASO ${yr} Official Paper`,
+                shift: item.shift || "Previous Year Paper",
+                durationMinutes: Number(item.durationMinutes || item.duration || Math.max(15, Math.ceil(qs.length * 0.9))),
+                questions: qs
+              };
+              importedPyqs++;
+            }
+          });
+        } else if (typeof pyqSource === "object") {
+          Object.entries(pyqSource).forEach(([key, val]) => {
+            if (Array.isArray(val)) {
+              const yrMatch = key.match(/\d{4}/);
+              const yr = yrMatch ? yrMatch[0] : key;
+              const qs = val.map(normalizeQuestion).filter(Boolean);
+              if (qs.length > 0) {
+                state.pyqPapers[key] = {
+                  id: key,
+                  year: yr,
+                  title: `OPSC ASO ${yr} Paper`,
+                  shift: "Synced PYQ Set",
+                  durationMinutes: Math.max(15, Math.ceil(qs.length * 0.9)),
+                  questions: qs
+                };
+                importedPyqs++;
+              }
+            } else if (val && typeof val === "object") {
+              const yrMatch = (val.year || key).toString().match(/\d{4}/);
+              const yr = yrMatch ? yrMatch[0] : (val.year || "PYQ");
+              const qs = (val.questions || []).map(normalizeQuestion).filter(Boolean);
+              if (qs.length > 0) {
+                const id = val.id || key;
+                state.pyqPapers[id] = {
+                  id,
+                  year: String(yr),
+                  title: val.title || `OPSC ASO ${yr} Paper`,
+                  shift: val.shift || "Synced PYQ Set",
+                  durationMinutes: Number(val.durationMinutes || val.duration || Math.max(15, Math.ceil(qs.length * 0.9))),
+                  questions: qs
+                };
+                importedPyqs++;
+              }
+            }
+          });
+        }
+      }
+
+      // Case C: Flat array of questions at root level
+      if (Array.isArray(payload)) {
+        const qs = payload.map(normalizeQuestion).filter(Boolean);
+        if (qs.length > 0) {
+          const subj = normalizeSubjectName(payload[0]?.subject);
+          const id = `${subj}_1`;
+          state.mockTests[id] = {
+            id,
+            subject: subj,
+            testNumber: 1,
+            title: `${subj} — Imported Test 01`,
+            durationMinutes: Math.max(10, Math.ceil(qs.length * 0.9)),
+            questions: qs
+          };
+          importedMocks++;
+        }
+      }
+
+      return { importedMocks, importedPyqs };
+    }
+
+    async function syncFromGitHub(silent = false) {
+      const syncIcon = document.getElementById("sync-icon");
+      if (syncIcon) syncIcon.classList.add("fa-spin");
+
+      try {
+        // Cache-busting query string so mobile browsers always get the freshest GitHub push
+        const separator = state.syncUrl.includes("?") ? "&" : "?";
+        const fetchUrl = `${state.syncUrl}${separator}t=${Date.now()}`;
+
+        const response = await fetch(fetchUrl, { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: Could not fetch master_pack.json`);
+        }
+        const data = await response.json();
+        const { importedMocks, importedPyqs } = ingestMasterPackData(data);
+
+        state.lastSync = new Date().toLocaleString([], {
+          day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+        });
+        saveDataToStorage();
+        renderCurrentRoute();
+
+        if (!silent) {
+          showToast(
+            `Cloud Sync Complete! Loaded ${importedMocks} Mock Test(s) & ${importedPyqs} PYQ Paper(s).`,
+            "success"
+          );
+        }
+      } catch (err) {
+        console.error("GitHub Sync Error:", err);
+        if (!silent) {
+          showToast(`Sync notice: ${err.message}. Using offline/cached tests.`, "warning");
+        }
+      } finally {
+        if (syncIcon) syncIcon.classList.remove("fa-spin");
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 5. SINGLE-PAGE NAVIGATION & HISTORY STACK (Unified 'Go Back' Header)
+     * ============================================================================
+     */
+    function getCurrentRoute() {
+      return state.routeStack[state.routeStack.length - 1];
+    }
+
+    function navigateTo(view, params = {}, replace = false) {
+      // Prevent accidental exit during active CBT exam
+      if (getCurrentRoute().view === "exam" && view !== "exam" && view !== "scorecard") {
+        showConfirmDialog(
+          "Leave Ongoing Exam?",
+          "Your current test timer is running. Leaving now will discard this attempt. Do you want to exit?",
+          "Exit Exam",
+          "bg-rose-600 hover:bg-rose-500",
+          () => {
+            stopExamTimer();
+            state.exam = null;
+            if (replace) {
+              state.routeStack[state.routeStack.length - 1] = { view, params };
+            } else {
+              state.routeStack.push({ view, params });
+            }
+            renderCurrentRoute();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        );
+        return;
+      }
+
+      if (replace) {
+        state.routeStack[state.routeStack.length - 1] = { view, params };
+      } else {
+        state.routeStack.push({ view, params });
+      }
+      renderCurrentRoute();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goBack() {
+      if (getCurrentRoute().view === "exam") {
+        showConfirmDialog(
+          "Exit Ongoing Exam?",
+          "Are you sure you want to leave this test? Unsubmitted progress will be lost.",
+          "Yes, Go Back",
+          "bg-rose-600 hover:bg-rose-500",
+          () => {
+            stopExamTimer();
+            state.exam = null;
+            if (state.routeStack.length > 1) {
+              state.routeStack.pop();
+            } else {
+              state.routeStack = [{ view: "dashboard", params: {} }];
+            }
+            renderCurrentRoute();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        );
+        return;
+      }
+
+      if (state.routeStack.length > 1) {
+        state.routeStack.pop();
+      } else {
+        state.routeStack = [{ view: "dashboard", params: {} }];
+      }
+      renderCurrentRoute();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateNavigationChrome() {
+      const current = getCurrentRoute();
+      const backBtn = document.getElementById("global-back-btn");
+      const sidebar = document.getElementById("desktop-sidebar");
+      const bottomNav = document.getElementById("mobile-bottom-nav");
+
+      // Show unified 'Go Back' button on all sub-screens
+      if (current.view !== "dashboard" || state.routeStack.length > 1) {
+        backBtn.classList.remove("hidden");
+        backBtn.classList.add("flex");
+      } else {
+        backBtn.classList.add("hidden");
+        backBtn.classList.remove("flex");
+      }
+
+      // Hide side/bottom nav during distraction-free CBT exam mode
+      if (current.view === "exam") {
+        sidebar.classList.add("lg:hidden");
+        sidebar.classList.remove("lg:flex");
+        bottomNav.classList.add("hidden");
+      } else {
+        sidebar.classList.remove("lg:hidden");
+        sidebar.classList.add("lg:flex");
+        bottomNav.classList.remove("hidden");
+      }
+
+      // Highlight active nav tab
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        const isMatch = btn.dataset.nav === current.view;
+        btn.className = isMatch
+          ? "nav-item flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold text-left bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 transition"
+          : "nav-item flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-left text-slate-400 hover:text-white hover:bg-slate-800/70 transition";
+      });
+
+      document.querySelectorAll(".mobile-nav-item").forEach(btn => {
+        const isMatch = btn.dataset.nav === current.view;
+        btn.className = isMatch
+          ? "mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-emerald-400 bg-emerald-500/10 transition"
+          : "mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold text-slate-400 hover:text-slate-200 transition";
+      });
+    }
+
+    function renderCurrentRoute() {
+      updateNavigationChrome();
+      const current = getCurrentRoute();
+      const viewport = document.getElementById("main-viewport");
+
+      switch (current.view) {
+        case "dashboard":
+          viewport.innerHTML = renderDashboardView();
+          break;
+        case "library":
+          viewport.innerHTML = renderLibraryView();
+          break;
+        case "pyq":
+          viewport.innerHTML = renderPyqView();
+          break;
+        case "exam":
+          viewport.innerHTML = renderExamView();
+          break;
+        case "scorecard":
+          viewport.innerHTML = renderScorecardView();
+          break;
+        case "history":
+          viewport.innerHTML = renderHistoryView();
+          break;
+        case "admin":
+          viewport.innerHTML = renderAdminView();
+          break;
+        default:
+          viewport.innerHTML = renderDashboardView();
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 6. VIEW RENDERERS
+     * ============================================================================
+     */
+    function computeUserStats() {
+      const totalAttempts = state.history.length;
+      if (totalAttempts === 0) {
+        return { totalAttempts: 0, avgScore: "0.00", bestAccuracy: "0%", readyTestsCount: Object.keys(state.mockTests).length };
+      }
+      const totalScore = state.history.reduce((acc, item) => acc + Number(item.score || 0), 0);
+      const bestAcc = Math.max(...state.history.map(item => Number(item.accuracy || 0)));
+      return {
+        totalAttempts,
+        avgScore: (totalScore / totalAttempts).toFixed(2),
+        bestAccuracy: `${bestAcc.toFixed(0)}%`,
+        readyTestsCount: Object.keys(state.mockTests).length
+      };
+    }
+
+    function renderDashboardView() {
+      const stats = computeUserStats();
+      const totalPyqs = Object.keys(state.pyqPapers).length;
+
+      return `
+        <div class="space-y-6">
+          <!-- Hero Welcome Banner -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-950 via-navy-850 to-emerald-950/70 border border-indigo-500/30 p-5 sm:p-7 shadow-xl">
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="space-y-2 max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  OPSC ASO Exam Portal • Web &amp; Mobile Edition
+                </div>
+                <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+                  Welcome back, ${escapeHtml(state.profile.name)}!
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Practice with official OPSC ASO negative marking (<span class="text-emerald-400 font-bold">+1.00</span> / <span class="text-rose-400 font-bold">-0.25</span>), instant Answer Key solutions, and live GitHub Cloud Sync across Android, iOS, and Desktop.
+                </p>
+              </div>
+              <div class="flex flex-wrap sm:flex-nowrap gap-2.5 shrink-0">
+                <button onclick="navigateTo('library')" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-950/60 flex items-center justify-center gap-2 transition">
+                  <i class="fa-solid fa-play"></i>
+                  <span>Start Mock Test</span>
+                </button>
+                <button onclick="navigateTo('pyq')" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-sm border border-slate-700 flex items-center justify-center gap-2 transition">
+                  <i class="fa-solid fa-book-open text-indigo-400"></i>
+                  <span>ASO PYQs</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats Grid -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="rounded-2xl bg-navy-850 border border-slate-800 p-4 space-y-1">
+              <div class="flex items-center justify-between text-slate-400 text-xs font-semibold">
+                <span>Tests Attempted</span>
+                <i class="fa-solid fa-clipboard-check text-emerald-400"></i>
+              </div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white">${stats.totalAttempts}</div>
+              <div class="text-[11px] text-slate-500">Saved on this browser</div>
+            </div>
+
+            <div class="rounded-2xl bg-navy-850 border border-slate-800 p-4 space-y-1">
+              <div class="flex items-center justify-between text-slate-400 text-xs font-semibold">
+                <span>Average Score</span>
+                <i class="fa-solid fa-star-half-stroke text-amber-400"></i>
+              </div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white">${stats.avgScore}</div>
+              <div class="text-[11px] text-slate-500">With -0.25 negative marking</div>
+            </div>
+
+            <div class="rounded-2xl bg-navy-850 border border-slate-800 p-4 space-y-1">
+              <div class="flex items-center justify-between text-slate-400 text-xs font-semibold">
+                <span>Best Accuracy</span>
+                <i class="fa-solid fa-bullseye text-indigo-400"></i>
+              </div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">${stats.bestAccuracy}</div>
+              <div class="text-[11px] text-slate-500">Peak precision rate</div>
+            </div>
+
+            <div class="rounded-2xl bg-navy-850 border border-slate-800 p-4 space-y-1">
+              <div class="flex items-center justify-between text-slate-400 text-xs font-semibold">
+                <span>Active Test Sets</span>
+                <i class="fa-solid fa-cloud-arrow-down text-sky-400"></i>
+              </div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white">${stats.readyTestsCount + totalPyqs}</div>
+              <div class="text-[11px] text-slate-500">${stats.readyTestsCount} Mocks + ${totalPyqs} PYQs</div>
+            </div>
+          </div>
+
+          <!-- Cloud Sync Status Card -->
+          <div class="rounded-2xl bg-navy-850 border border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 text-lg">
+                <i class="fa-brands fa-github"></i>
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-white">GitHub Cloud Sync Connected</h3>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  Last Synced: <span class="text-slate-200 font-semibold">${state.lastSync ? escapeHtml(state.lastSync) : "Built-in Pack Ready (Tap Sync for latest GitHub updates)"}</span>
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="syncFromGitHub(false)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                <i class="fa-solid fa-rotate"></i>
+                <span>Sync Now</span>
+              </button>
+              <button onclick="navigateTo('admin')" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-semibold border border-slate-700 transition">
+                Configure
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Subject Launchpad -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base sm:text-lg font-bold text-white">60 Mock Test Library by Subject</h3>
+              <button onclick="navigateTo('library')" class="text-xs sm:text-sm font-semibold text-emerald-400 hover:text-emerald-300">
+                View All 60 Slots <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${SUBJECTS.map(subj => {
+                const readyCount = Object.values(state.mockTests).filter(t => t.subject === subj.id).length;
+                return `
+                  <button onclick="state.selectedSubject='${subj.id}'; navigateTo('library');" class="group text-left rounded-2xl bg-navy-850 hover:bg-navy-800 border border-slate-800 hover:border-emerald-500/40 p-4 transition flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-11 h-11 rounded-xl bg-slate-800 group-hover:bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-lg transition">
+                        <i class="fa-solid ${subj.icon}"></i>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="text-sm font-bold text-white truncate">${subj.label}</div>
+                        <div class="text-xs text-slate-400 mt-0.5">${readyCount} of 10 Mock Tests Ready</div>
+                      </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-right text-slate-500 group-hover:text-emerald-400 transition"></i>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLibraryView() {
+      const currentSubj = SUBJECTS.find(s => s.id === state.selectedSubject) || SUBJECTS[0];
+
+      // Build 10 test slots per subject
+      const slotsHtml = Array.from({ length: 10 }, (_, idx) => {
+        const testNum = idx + 1;
+        const testId = `${currentSubj.id}_${testNum}`;
+        const testObj = state.mockTests[testId];
+        const isReady = Boolean(testObj && Array.isArray(testObj.questions) && testObj.questions.length > 0);
+
+        if (isReady) {
+          return `
+            <div class="rounded-2xl bg-navy-850 border border-slate-800 hover:border-emerald-500/40 p-4 flex flex-col justify-between gap-4 transition">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold">
+                    <i class="fa-solid fa-circle-check mr-1"></i> READY
+                  </span>
+                  <span class="text-xs text-slate-400 font-medium">
+                    <i class="fa-regular fa-clock mr-1"></i>${testObj.durationMinutes || 15} Mins
+                  </span>
+                </div>
+                <h4 class="text-sm sm:text-base font-bold text-white leading-snug">
+                  ${escapeHtml(testObj.title || `${currentSubj.short} — Mock Test ${String(testNum).padStart(2, "0")}`)}
+                </h4>
+                <p class="text-xs text-slate-400">
+                  ${testObj.questions.length} MCQs • +1.00 / -0.25 Marking
+                </p>
+              </div>
+              <button onclick="startExam('mock', '${testId}', state.libraryTimedMode)" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-play"></i>
+                <span>Start Test (${state.libraryTimedMode ? "Timed" : "Practice"})</span>
+              </button>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="rounded-2xl bg-navy-900/60 border border-slate-800/70 p-4 flex flex-col justify-between gap-4 opacity-85">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 text-[11px] font-semibold">
+                    <i class="fa-solid fa-cloud mr-1"></i> SYNC TO UNLOCK
+                  </span>
+                  <span class="text-xs text-slate-500">Slot #${String(testNum).padStart(2, "0")}</span>
+                </div>
+                <h4 class="text-sm sm:text-base font-bold text-slate-300">
+                  ${currentSubj.short} — Mock Test ${String(testNum).padStart(2, "0")}
+                </h4>
+                <p class="text-xs text-slate-500">
+                  Upload via Owner Panel or click Sync Latest Tests when published.
+                </p>
+              </div>
+              <button onclick="syncFromGitHub(false)" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-rotate"></i>
+                <span>Check Cloud Updates</span>
+              </button>
+            </div>
+          `;
+        }
+      }).join("");
+
+      return `
+        <div class="space-y-5">
+          <!-- Header & Mode Switch -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-2xl font-extrabold text-white">60 Mock Test Library</h2>
+              <p class="text-xs sm:text-sm text-slate-400">6 OPSC ASO Subjects × 10 Full Mock Slots</p>
+            </div>
+
+            <!-- Timed vs Practice Mode Toggle -->
+            <div class="inline-flex items-center p-1 rounded-xl bg-navy-850 border border-slate-800 self-start">
+              <button onclick="state.libraryTimedMode=true; renderCurrentRoute();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.libraryTimedMode ? "bg-emerald-600 text-white" : "text-slate-400 hover:text-white"}">
+                <i class="fa-solid fa-stopwatch mr-1"></i> Timed Exam
+              </button>
+              <button onclick="state.libraryTimedMode=false; renderCurrentRoute();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${!state.libraryTimedMode ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"}">
+                <i class="fa-solid fa-book-reader mr-1"></i> Untimed Practice
+              </button>
+            </div>
+          </div>
+
+          <!-- Horizontal Subject Filter Pills (Touch friendly) -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${SUBJECTS.map(subj => {
+              const active = subj.id === currentSubj.id;
+              return `
+                <button onclick="state.selectedSubject='${subj.id}'; renderCurrentRoute();" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 border transition ${
+                  active
+                    ? "bg-emerald-600 border-emerald-500 text-white shadow-lg shadow-emerald-950/50"
+                    : "bg-navy-850 border-slate-800 text-slate-300 hover:bg-slate-800"
+                }">
+                  <i class="fa-solid ${subj.icon}"></i>
+                  <span>${subj.short}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <!-- 10 Test Cards Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${slotsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPyqView() {
+      const papers = Object.values(state.pyqPapers).sort((a, b) => String(b.year).localeCompare(String(a.year)));
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-2xl font-extrabold text-white">Year-Wise OPSC ASO PYQs</h2>
+              <p class="text-xs sm:text-sm text-slate-400">Authentic Odisha Secretariat ASO Previous Year Question Papers</p>
+            </div>
+
+            <!-- Timed vs Untimed Toggle -->
+            <div class="inline-flex items-center p-1 rounded-xl bg-navy-850 border border-slate-800 self-start">
+              <button onclick="state.pyqTimedMode=true; renderCurrentRoute();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.pyqTimedMode ? "bg-emerald-600 text-white" : "text-slate-400 hover:text-white"}">
+                <i class="fa-solid fa-stopwatch mr-1"></i> Timed Exam
+              </button>
+              <button onclick="state.pyqTimedMode=false; renderCurrentRoute();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${!state.pyqTimedMode ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"}">
+                <i class="fa-solid fa-book-reader mr-1"></i> Untimed Practice
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${papers.map(paper => `
+              <div class="rounded-2xl bg-navy-850 border border-slate-800 hover:border-indigo-500/40 p-5 flex flex-col justify-between gap-4 transition">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-3 py-1 rounded-lg bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-extrabold">
+                      OPSC ASO ${escapeHtml(paper.year)}
+                    </span>
+                    <span class="text-xs text-slate-400 font-medium">
+                      <i class="fa-regular fa-clock mr-1"></i>${paper.durationMinutes || 20} Mins
+                    </span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-bold text-white">${escapeHtml(paper.title)}</h3>
+                  <p class="text-xs text-slate-400">
+                    ${escapeHtml(paper.shift || "Official Paper")} • ${paper.questions.length} Questions • Official -0.25 Negative Marking
+                  </p>
+                </div>
+
+                <button onclick="startExam('pyq', '${paper.id}', state.pyqTimedMode)" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-indigo-950/50 transition">
+                  <i class="fa-solid fa-play"></i>
+                  <span>Attempt PYQ (${state.pyqTimedMode ? "Timed Mode" : "Practice Mode"})</span>
+                </button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 7. MOBILE-FRIENDLY CBT EXAM ENGINE
+     * ============================================================================
+     */
+    function startExam(sourceType, paperId, isTimed) {
+      const sourceObj = sourceType === "pyq" ? state.pyqPapers[paperId] : state.mockTests[paperId];
+      if (!sourceObj || !Array.isArray(sourceObj.questions) || sourceObj.questions.length === 0) {
+        showToast("This test paper currently has no questions.", "warning");
+        return;
+      }
+
+      const totalSeconds = (Number(sourceObj.durationMinutes) || 15) * 60;
+
+      state.exam = {
+        sourceType,
+        paperId,
+        title: sourceObj.title,
+        subject: sourceObj.subject || `OPSC ASO ${sourceObj.year || "PYQ"}`,
+        isTimed,
+        totalSeconds,
+        remainingSeconds: totalSeconds,
+        elapsedSeconds: 0,
+        currentIndex: 0,
+        questions: sourceObj.questions,
+        // userAnswers[i] = null | 0 | 1 | 2 | 3
+        userAnswers: new Array(sourceObj.questions.length).fill(null),
+        // marked[i] = boolean
+        marked: new Array(sourceObj.questions.length).fill(false),
+        // visited[i] = boolean
+        visited: sourceObj.questions.map((_, idx) => idx === 0)
+      };
+
+      navigateTo("exam", { paperId });
+      startExamTimer();
+    }
+
+    function startExamTimer() {
+      stopExamTimer();
+      state.timerInterval = setInterval(() => {
+        if (!state.exam) return;
+        state.exam.elapsedSeconds += 1;
+        if (state.exam.isTimed) {
+          state.exam.remainingSeconds -= 1;
+          if (state.exam.remainingSeconds <= 0) {
+            state.exam.remainingSeconds = 0;
+            stopExamTimer();
+            showToast("Time's up! Submitting your exam automatically.", "info");
+            finalizeAndScoreExam();
+            return;
+          }
+        }
+        const timerEl = document.getElementById("cbt-timer-display");
+        if (timerEl) {
+          timerEl.textContent = formatSeconds(
+            state.exam.isTimed ? state.exam.remainingSeconds : state.exam.elapsedSeconds
+          );
+          if (state.exam.isTimed && state.exam.remainingSeconds <= 60) {
+            timerEl.classList.add("text-rose-400", "animate-pulse");
+          }
+        }
+      }, 1000);
+    }
+
+    function stopExamTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderExamView() {
+      const ex = state.exam;
+      if (!ex) return renderDashboardView();
+
+      const idx = ex.currentIndex;
+      const qObj = ex.questions[idx];
+      const selectedOpt = ex.userAnswers[idx];
+      const isMarked = ex.marked[idx];
+      const optionLetters = ["A", "B", "C", "D"];
+
+      const answeredCount = ex.userAnswers.filter(a => a !== null).length;
+
+      return `
+        <div class="max-w-4xl mx-auto space-y-4">
+          <!-- CBT Exam Top Status Bar -->
+          <div class="rounded-2xl bg-navy-850 border border-slate-800 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                ${ex.isTimed ? "Timed CBT Exam Mode" : "Untimed Practice Mode"}
+              </div>
+              <h2 class="text-sm sm:text-base font-bold text-white truncate">${escapeHtml(ex.title)}</h2>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <!-- Live Timer / Stopwatch -->
+              <div class="px-3 py-2 rounded-xl bg-navy-950 border border-slate-700 flex items-center gap-2">
+                <i class="fa-solid ${ex.isTimed ? "fa-hourglass-half text-amber-400" : "fa-stopwatch text-indigo-400"} text-xs"></i>
+                <span id="cbt-timer-display" class="font-mono text-sm sm:text-base font-extrabold text-white">
+                  ${formatSeconds(ex.isTimed ? ex.remainingSeconds : ex.elapsedSeconds)}
+                </span>
+              </div>
+
+              <!-- Question Palette Button -->
+              <button onclick="togglePaletteModal(true)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-bold text-slate-100 flex items-center gap-2">
+                <i class="fa-solid fa-grip text-emerald-400"></i>
+                <span>${answeredCount}/${ex.questions.length}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="rounded-2xl bg-navy-850 border border-slate-800 p-4 sm:p-6 space-y-5 shadow-xl">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <span class="px-3 py-1 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-extrabold">
+                Question ${idx + 1} of ${ex.questions.length}
+              </span>
+              <div class="flex items-center gap-2 text-xs">
+                <span class="text-emerald-400 font-semibold">+1.00</span>
+                <span class="text-slate-600">|</span>
+                <span class="text-rose-400 font-semibold">-0.25</span>
+                ${isMarked ? `<span class="ml-1 px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">Marked</span>` : ""}
+              </div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="text-base sm:text-lg font-semibold text-white leading-relaxed">
+              ${escapeHtml(qObj.q)}
+            </div>
+
+            <!-- Touch-Friendly Option Cards -->
+            <div class="space-y-2.5">
+              ${qObj.options.map((optText, oIdx) => {
+                const isSelected = selectedOpt === oIdx;
+                return `
+                  <button onclick="selectExamOption(${oIdx})" class="option-card w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3.5 ${
+                    isSelected
+                      ? "bg-emerald-600/20 border-emerald-500 text-white shadow-md shadow-emerald-950/40"
+                      : "bg-navy-900/90 hover:bg-navy-800 border-slate-800 text-slate-200"
+                  }">
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${
+                      isSelected
+                        ? "bg-emerald-500 text-white"
+                        : "bg-slate-800 text-slate-300"
+                    }">
+                      ${optionLetters[oIdx] || oIdx + 1}
+                    </span>
+                    <span class="text-sm sm:text-base font-medium leading-snug flex-1">${escapeHtml(optText)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Bottom Action Bar (Thumb Optimized) -->
+          <div class="rounded-2xl bg-navy-850 border border-slate-800 p-3 sm:p-4 space-y-2.5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button onclick="prevExamQuestion()" ${idx === 0 ? "disabled" : ""} class="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-xs sm:text-sm font-bold text-slate-200 flex items-center justify-center gap-1.5 transition">
+                <i class="fa-solid fa-chevron-left"></i>
+                <span>Previous</span>
+              </button>
+
+              <button onclick="clearExamResponse()" class="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-300 flex items-center justify-center gap-1.5 transition">
+                <i class="fa-solid fa-eraser text-rose-400"></i>
+                <span>Clear</span>
+              </button>
+
+              <button onclick="toggleMarkForReview()" class="py-3 px-3 rounded-xl ${isMarked ? "bg-amber-600 text-white" : "bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30"} text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
+                <i class="fa-solid fa-bookmark"></i>
+                <span>${isMarked ? "Unmark" : "Mark Review"}</span>
+              </button>
+
+              ${
+                idx < ex.questions.length - 1
+                  ? `<button onclick="nextExamQuestion()" class="py-3 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-bold text-white flex items-center justify-center gap-1.5 transition">
+                      <span>Save &amp; Next</span>
+                      <i class="fa-solid fa-chevron-right"></i>
+                    </button>`
+                  : `<button onclick="confirmSubmitExam()" class="py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs sm:text-sm font-bold text-white flex items-center justify-center gap-1.5 transition">
+                      <i class="fa-solid fa-paper-plane"></i>
+                      <span>Submit Test</span>
+                    </button>`
+              }
+            </div>
+
+            <!-- Always-accessible Submit Bar -->
+            <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
+              <button onclick="togglePaletteModal(true)" class="text-xs font-semibold text-slate-400 hover:text-white">
+                <i class="fa-solid fa-table-cells mr-1 text-emerald-400"></i> View Question Grid
+              </button>
+              <button onclick="confirmSubmitExam()" class="px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition">
+                Finish &amp; Submit Exam
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectExamOption(optIdx) {
+      if (!state.exam) return;
+      state.exam.userAnswers[state.exam.currentIndex] = optIdx;
+      renderCurrentRoute();
+    }
+
+    function clearExamResponse() {
+      if (!state.exam) return;
+      state.exam.userAnswers[state.exam.currentIndex] = null;
+      renderCurrentRoute();
+    }
+
+    function toggleMarkForReview() {
+      if (!state.exam) return;
+      const idx = state.exam.currentIndex;
+      state.exam.marked[idx] = !state.exam.marked[idx];
+      if (idx < state.exam.questions.length - 1) {
+        state.exam.currentIndex += 1;
+        state.exam.visited[state.exam.currentIndex] = true;
+      }
+      renderCurrentRoute();
+    }
+
+    function prevExamQuestion() {
+      if (!state.exam || state.exam.currentIndex <= 0) return;
+      state.exam.currentIndex -= 1;
+      state.exam.visited[state.exam.currentIndex] = true;
+      renderCurrentRoute();
+    }
+
+    function nextExamQuestion() {
+      if (!state.exam || state.exam.currentIndex >= state.exam.questions.length - 1) return;
+      state.exam.currentIndex += 1;
+      state.exam.visited[state.exam.currentIndex] = true;
+      renderCurrentRoute();
+    }
+
+    function jumpToExamQuestion(targetIdx) {
+      if (!state.exam) return;
+      state.exam.currentIndex = targetIdx;
+      state.exam.visited[targetIdx] = true;
+      togglePaletteModal(false);
+      renderCurrentRoute();
+    }
+
+    function togglePaletteModal(show) {
+      const modal = document.getElementById("palette-modal");
+      if (!show || !state.exam) {
+        modal.classList.add("hidden");
+        return;
+      }
+
+      const ex = state.exam;
+      let ansCount = 0, markCount = 0, skipCount = 0, unvisCount = 0;
+
+      const gridHtml = ex.questions.map((_, i) => {
+        const isAns = ex.userAnswers[i] !== null;
+        const isMark = ex.marked[i];
+        const isVis = ex.visited[i];
+        const isCurr = i === ex.currentIndex;
+
+        let bgClass = "bg-slate-800 text-slate-300 border-slate-700";
+        if (isMark) {
+          markCount++;
+          bgClass = "bg-amber-500 text-navy-950 font-extrabold border-amber-400";
+        } else if (isAns) {
+          ansCount++;
+          bgClass = "bg-emerald-500 text-white font-extrabold border-emerald-400";
+        } else if (isVis) {
+          skipCount++;
+          bgClass = "bg-rose-500/80 text-white font-bold border-rose-400";
+        } else {
+          unvisCount++;
+        }
+
+        const ringClass = isCurr ? "ring-2 ring-white ring-offset-2 ring-offset-navy-850" : "";
+
+        return `
+          <button onclick="jumpToExamQuestion(${i})" class="h-10 rounded-xl border text-xs flex items-center justify-center ${bgClass} ${ringClass}">
+            ${i + 1}
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("pal-ans-count").textContent = ansCount;
+      document.getElementById("pal-mark-count").textContent = markCount;
+      document.getElementById("pal-skip-count").textContent = skipCount;
+      document.getElementById("pal-unvis-count").textContent = unvisCount;
+      document.getElementById("palette-grid").innerHTML = gridHtml;
+      modal.classList.remove("hidden");
+    }
+
+    function confirmSubmitExam() {
+      if (!state.exam) return;
+      const answered = state.exam.userAnswers.filter(a => a !== null).length;
+      const total = state.exam.questions.length;
+      const unattempted = total - answered;
+
+      showConfirmDialog(
+        "Submit Exam Now?",
+        `You have answered ${answered} out of ${total} questions (${unattempted} unattempted). Remember: Wrong answers carry -0.25 negative marking.`,
+        "Submit & View Scorecard",
+        "bg-emerald-600 hover:bg-emerald-500",
+        () => finalizeAndScoreExam()
+      );
+    }
+
+    function finalizeAndScoreExam() {
+      const ex = state.exam;
+      if (!ex) return;
+      stopExamTimer();
+
+      let correct = 0;
+      let wrong = 0;
+      let unattempted = 0;
+
+      const breakdown = ex.questions.map((qObj, idx) => {
+        const userAns = ex.userAnswers[idx];
+        const isCorrect = userAns !== null && userAns === qObj.answer;
+        if (userAns === null) {
+          unattempted++;
+        } else if (isCorrect) {
+          correct++;
+        } else {
+          wrong++;
+        }
+
+        return {
+          q: qObj.q,
+          options: qObj.options,
+          correctAnswer: qObj.answer,
+          userAnswer: userAns,
+          explanation: qObj.explanation
+        };
+      });
+
+      // OPSC ASO Official Marking: +1 for correct, -0.25 for wrong
+      const rawScore = correct * 1.0 - wrong * 0.25;
+      const maxMarks = ex.questions.length * 1.0;
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? (correct / attempted) * 100 : 0;
+
+      const resultRecord = {
+        attemptId: `ATT_${Date.now()}`,
+        date: new Date().toLocaleString([], { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }),
+        title: ex.title,
+        subject: ex.subject,
+        mode: ex.isTimed ? "Timed Exam" : "Untimed Practice",
+        timeTakenSeconds: ex.elapsedSeconds,
+        totalQuestions: ex.questions.length,
+        correct,
+        wrong,
+        unattempted,
+        score: Number(rawScore.toFixed(2)),
+        maxMarks,
+        accuracy: Number(accuracy.toFixed(1)),
+        breakdown
+      };
+
+      state.history.unshift(resultRecord);
+      saveDataToStorage();
+
+      state.activeResult = resultRecord;
+      state.exam = null;
+      navigateTo("scorecard", { attemptId: resultRecord.attemptId }, true);
+    }
+
+    /**
+     * ============================================================================
+     * 8. RESULT SCORECARD & INTERACTIVE ANSWER KEY REVIEW
+     * ============================================================================
+     */
+    function renderScorecardView() {
+      const res = state.activeResult;
+      if (!res) return renderDashboardView();
+
+      const optionLetters = ["A", "B", "C", "D"];
+      const scorePct = res.maxMarks > 0 ? Math.max(0, (res.score / res.maxMarks) * 100).toFixed(1) : 0;
+
+      return `
+        <div class="max-w-4xl mx-auto space-y-6">
+          <!-- Scorecard Summary Card -->
+          <div class="rounded-3xl bg-gradient-to-br from-navy-850 via-indigo-950/60 to-navy-900 border border-indigo-500/30 p-5 sm:p-7 shadow-xl space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+                  OPSC ASO Exam Scorecard
+                </span>
+                <h2 class="text-lg sm:text-2xl font-extrabold text-white mt-2">${escapeHtml(res.title)}</h2>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  Candidate: <span class="text-slate-200 font-semibold">${escapeHtml(state.profile.name)}</span> • ${escapeHtml(res.date)} • Time: ${formatSeconds(res.timeTakenSeconds)}
+                </p>
+              </div>
+              <div class="text-left sm:text-right">
+                <div class="text-xs uppercase font-bold text-slate-400">Net Score</div>
+                <div class="text-3xl sm:text-4xl font-extrabold text-emerald-400">
+                  ${res.score} <span class="text-base font-semibold text-slate-400">/ ${res.maxMarks}</span>
+                </div>
+                <div class="text-xs text-indigo-300 font-semibold">${scorePct}% Marks</div>
+              </div>
+            </div>
+
+            <!-- 4 Breakdown Stat Boxes -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="rounded-2xl bg-emerald-950/40 border border-emerald-500/30 p-3.5 text-center">
+                <div class="text-xs font-bold text-emerald-300">Correct (+1.00)</div>
+                <div class="text-2xl font-extrabold text-white mt-1">${res.correct}</div>
+                <div class="text-[11px] text-emerald-400">+${res.correct.toFixed(2)} pts</div>
+              </div>
+
+              <div class="rounded-2xl bg-rose-950/40 border border-rose-500/30 p-3.5 text-center">
+                <div class="text-xs font-bold text-rose-300">Wrong (-0.25)</div>
+                <div class="text-2xl font-extrabold text-white mt-1">${res.wrong}</div>
+                <div class="text-[11px] text-rose-400">-${(res.wrong * 0.25).toFixed(2)} pts</div>
+              </div>
+
+              <div class="rounded-2xl bg-slate-800/60 border border-slate-700 p-3.5 text-center">
+                <div class="text-xs font-bold text-slate-300">Unattempted</div>
+                <div class="text-2xl font-extrabold text-white mt-1">${res.unattempted}</div>
+                <div class="text-[11px] text-slate-400">0.00 pts</div>
+              </div>
+
+              <div class="rounded-2xl bg-indigo-950/50 border border-indigo-500/30 p-3.5 text-center">
+                <div class="text-xs font-bold text-indigo-300">Accuracy</div>
+                <div class="text-2xl font-extrabold text-white mt-1">${res.accuracy}%</div>
+                <div class="text-[11px] text-indigo-300">${res.correct}/${res.correct + res.wrong} Attempted</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button onclick="goBack()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 border border-slate-700 transition">
+                <i class="fa-solid fa-arrow-left text-emerald-400"></i>
+                <span>Go Back</span>
+              </button>
+              <button onclick="navigateTo('library')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span>Practice More Tests</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Detailed Answer Key Review -->
+          <div class="space-y-3.5">
+            <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+              <i class="fa-solid fa-key text-amber-400"></i>
+              <span>Detailed Answer Key &amp; Solutions</span>
+            </h3>
+
+            ${res.breakdown.map((item, idx) => {
+              const isUnattempted = item.userAnswer === null;
+              const isCorrect = !isUnattempted && item.userAnswer === item.correctAnswer;
+
+              let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">Unattempted (0)</span>`;
+              let borderClass = "border-slate-800";
+              if (isCorrect) {
+                statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold"><i class="fa-solid fa-check mr-1"></i>Correct (+1.00)</span>`;
+                borderClass = "border-emerald-500/30";
+              } else if (!isUnattempted) {
+                statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold"><i class="fa-solid fa-xmark mr-1"></i>Wrong (-0.25)</span>`;
+                borderClass = "border-rose-500/30";
+              }
+
+              return `
+                <div class="rounded-2xl bg-navy-850 border ${borderClass} p-4 sm:p-5 space-y-3.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-indigo-400">Q.${idx + 1}</span>
+                    ${statusBadge}
+                  </div>
+
+                  <div class="text-sm sm:text-base font-semibold text-white leading-relaxed">
+                    ${escapeHtml(item.q)}
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${item.options.map((opt, oIdx) => {
+                      const isRightOpt = oIdx === item.correctAnswer;
+                      const isUserOpt = oIdx === item.userAnswer;
+                      let optStyle = "bg-navy-900/80 border-slate-800 text-slate-300";
+                      let tag = "";
+
+                      if (isRightOpt) {
+                        optStyle = "bg-emerald-500/15 border-emerald-500/50 text-emerald-200 font-semibold";
+                        tag = `<span class="ml-auto text-[11px] font-bold text-emerald-400">Correct Answer</span>`;
+                      } else if (isUserOpt && !isRightOpt) {
+                        optStyle = "bg-rose-500/15 border-rose-500/50 text-rose-200 font-semibold";
+                        tag = `<span class="ml-auto text-[11px] font-bold text-rose-400">Your Choice</span>`;
+                      }
+
+                      return `
+                        <div class="p-3 rounded-xl border ${optStyle} text-xs sm:text-sm flex items-center gap-2.5">
+                          <span class="w-6 h-6 rounded-md bg-slate-800 flex items-center justify-center text-xs font-bold shrink-0">
+                            ${optionLetters[oIdx] || oIdx + 1}
+                          </span>
+                          <span class="flex-1">${escapeHtml(opt)}</span>
+                          ${tag}
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+
+                  <!-- Explanation Box -->
+                  <div class="p-3 rounded-xl bg-indigo-950/35 border border-indigo-500/20 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <span class="font-bold text-indigo-300"><i class="fa-solid fa-lightbulb mr-1"></i>Explanation:</span>
+                    ${escapeHtml(item.explanation)}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 9. PERFORMANCE HISTORY VIEW
+     * ============================================================================
+     */
+    function renderHistoryView() {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-2xl font-extrabold text-white">Performance History</h2>
+              <p class="text-xs sm:text-sm text-slate-400">Review your past mock test attempts &amp; answer keys</p>
+            </div>
+            ${
+              state.history.length > 0
+                ? `<button onclick="confirmClearHistory()" class="px-4 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 text-xs font-bold self-start">
+                    <i class="fa-solid fa-trash-can mr-1"></i> Clear History
+                  </button>`
+                : ""
+            }
+          </div>
+
+          ${
+            state.history.length === 0
+              ? `<div class="rounded-3xl bg-navy-850 border border-slate-800 p-8 text-center space-y-3">
+                  <div class="w-14 h-14 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center mx-auto text-2xl">
+                    <i class="fa-solid fa-chart-simple"></i>
+                  </div>
+                  <h3 class="text-base font-bold text-white">No Attempts Recorded Yet</h3>
+                  <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">
+                    Take any mock test or OPSC ASO PYQ paper to view your net score, negative marking breakdown, and accuracy trends here.
+                  </p>
+                  <button onclick="navigateTo('library')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold">
+                    Start Your First Test
+                  </button>
+                </div>`
+              : `<div class="space-y-3">
+                  ${state.history.map((att, idx) => `
+                    <div class="rounded-2xl bg-navy-850 border border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">
+                            ${escapeHtml(att.mode || "CBT Exam")}
+                          </span>
+                          <span class="text-xs text-slate-400">${escapeHtml(att.date)}</span>
+                        </div>
+                        <h4 class="text-sm sm:text-base font-bold text-white">${escapeHtml(att.title)}</h4>
+                        <div class="text-xs text-slate-400 flex flex-wrap gap-3 pt-0.5">
+                          <span>Score: <strong class="text-emerald-400">${att.score}/${att.maxMarks}</strong></span>
+                          <span>Correct: <strong class="text-slate-200">${att.correct}</strong></span>
+                          <span>Wrong: <strong class="text-rose-400">${att.wrong}</strong></span>
+                          <span>Accuracy: <strong class="text-indigo-300">${att.accuracy}%</strong></span>
+                        </div>
+                      </div>
+
+                      <button onclick="openPastScorecard(${idx})" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700 shrink-0 self-start sm:self-center">
+                        View Answer Key <i class="fa-solid fa-arrow-right ml-1 text-emerald-400"></i>
+                      </button>
+                    </div>
+                  `).join("")}
+                </div>`
+          }
+        </div>
+      `;
+    }
+
+    function openPastScorecard(historyIdx) {
+      const item = state.history[historyIdx];
+      if (!item) return;
+      state.activeResult = item;
+      navigateTo("scorecard", { attemptId: item.attemptId });
+    }
+
+    function confirmClearHistory() {
+      showConfirmDialog(
+        "Clear All Test History?",
+        "This will permanently delete your saved test attempts on this browser.",
+        "Clear History",
+        "bg-rose-600 hover:bg-rose-500",
+        () => {
+          state.history = [];
+          saveDataToStorage();
+          renderCurrentRoute();
+          showToast("Performance history cleared.", "info");
+        }
+      );
+    }
+
+    /**
+     * ============================================================================
+     * 10. CLOUD SYNC & OWNER / ADMIN UPLOADER VIEW
+     * ============================================================================
+     */
+    function renderAdminView() {
+      return `
+        <div class="max-w-3xl mx-auto space-y-6">
+          <div>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-white">Cloud Sync &amp; Owner Uploader</h2>
+            <p class="text-xs sm:text-sm text-slate-400">Sync with your GitHub master_pack.json or import CSV/JSON question sets directly in the browser</p>
+          </div>
+
+          <!-- GitHub Raw URL Configuration -->
+          <div class="rounded-2xl bg-navy-850 border border-slate-800 p-5 space-y-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                <i class="fa-brands fa-github"></i>
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-white">GitHub master_pack.json Raw URL</h3>
+                <p class="text-xs text-slate-400">Connected directly to your existing desktop update repository</p>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <input id="admin-sync-url" type="url" value="${escapeHtml(state.syncUrl)}" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-xs sm:text-sm text-slate-200 font-mono" />
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button onclick="saveAndSyncCustomUrl()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2">
+                  <i class="fa-solid fa-rotate"></i>
+                  <span>Save URL &amp; Sync Now</span>
+                </button>
+                <button onclick="resetDefaultSyncUrl()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-semibold">
+                  Reset Default GitHub URL
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Local File Uploader (JSON or CSV) -->
+          <div class="rounded-2xl bg-navy-850 border border-slate-800 p-5 space-y-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
+                <i class="fa-solid fa-file-import"></i>
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-white">Import Local JSON or CSV Test Pack</h3>
+                <p class="text-xs text-slate-400">Upload master_pack.json or a subject CSV template to preview on mobile immediately</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Target Subject (for CSV imports)</label>
+                <select id="csv-target-subject" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-sm text-white">
+                  ${SUBJECTS.map(s => `<option value="${s.id}">${s.label}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Mock Test Slot Number (1–10)</label>
+                <select id="csv-target-slot" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-sm text-white">
+                  ${Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}">Mock Test #${String(i + 1).padStart(2, "0")}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+
+            <div class="border-2 border-dashed border-slate-700 hover:border-emerald-500/50 rounded-2xl p-5 text-center space-y-2 transition">
+              <i class="fa-solid fa-cloud-arrow-up text-2xl text-emerald-400"></i>
+              <div class="text-xs sm:text-sm font-semibold text-slate-200">
+                Select a <code class="text-emerald-400">.json</code> or <code class="text-indigo-400">.csv</code> file from your phone or PC
+              </div>
+              <p class="text-[11px] text-slate-400">
+                CSV Columns supported: <code>Question, Option A, Option B, Option C, Option D, Answer, Explanation</code>
+              </p>
+              <input id="local-pack-file" type="file" accept=".json,.csv" onchange="handleLocalFileUpload(event)" class="block w-full max-w-xs mx-auto text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-white hover:file:bg-emerald-500 cursor-pointer pt-2" />
+            </div>
+          </div>
+
+          <!-- Export Updated master_pack.json -->
+          <div class="rounded-2xl bg-navy-850 border border-slate-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white">Export Combined master_pack.json</h3>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Download your current Mock Tests &amp; PYQ library as <code>master_pack.json</code> to push to GitHub.
+              </p>
+            </div>
+            <button onclick="exportMasterPackJson()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 self-start sm:self-center">
+              <i class="fa-solid fa-download"></i>
+              <span>Download master_pack.json</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveAndSyncCustomUrl() {
+      const input = document.getElementById("admin-sync-url");
+      if (!input || !input.value.trim()) {
+        showToast("Please enter a valid GitHub Raw URL.", "warning");
+        return;
+      }
+      state.syncUrl = input.value.trim();
+      saveDataToStorage();
+      syncFromGitHub(false);
+    }
+
+    function resetDefaultSyncUrl() {
+      state.syncUrl = DEFAULT_GITHUB_SYNC_URL;
+      saveDataToStorage();
+      renderCurrentRoute();
+      showToast("Reset to official ASO Odisha Master Pro GitHub URL.", "info");
+    }
+
+    function handleLocalFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const content = e.target.result;
+        try {
+          if (file.name.toLowerCase().endsWith(".json")) {
+            const parsed = JSON.parse(content);
+            const { importedMocks, importedPyqs } = ingestMasterPackData(parsed);
+            saveDataToStorage();
+            showToast(`Imported ${importedMocks} Mock Test(s) & ${importedPyqs} PYQ(s) from JSON!`, "success");
+            navigateTo("library");
+          } else if (file.name.toLowerCase().endsWith(".csv")) {
+            const subj = document.getElementById("csv-target-subject").value;
+            const slot = Number(document.getElementById("csv-target-slot").value) || 1;
+            const questions = parseCsvQuestions(content);
+            if (questions.length === 0) {
+              throw new Error("No valid questions found in CSV. Check column headers.");
+            }
+            const id = `${subj}_${slot}`;
+            state.mockTests[id] = {
+              id,
+              subject: subj,
+              testNumber: slot,
+              title: `${subj} — Mock Test ${String(slot).padStart(2, "0")}`,
+              durationMinutes: Math.max(10, Math.ceil(questions.length * 0.9)),
+              questions
+            };
+            saveDataToStorage();
+            showToast(`Imported ${questions.length} questions into ${subj} Test #${slot}!`, "success");
+            state.selectedSubject = subj;
+            navigateTo("library");
+          }
+        } catch (err) {
+          showToast(`Import failed: ${err.message}`, "error");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function parseCsvQuestions(csvText) {
+      const rows = [];
+      let currentRow = [];
+      let currentVal = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const char = csvText[i];
+        const nextChar = csvText[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && nextChar === '"') {
+            currentVal += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === "," && !inQuotes) {
+          currentRow.push(currentVal.trim());
+          currentVal = "";
+        } else if ((char === "\n" || (char === "\r" && nextChar === "\n")) && !inQuotes) {
+          if (char === "\r") i++;
+          currentRow.push(currentVal.trim());
+          if (currentRow.some(cell => cell !== "")) rows.push(currentRow);
+          currentRow = [];
+          currentVal = "";
+        } else {
+          currentVal += char;
+        }
+      }
+      if (currentVal !== "" || currentRow.length > 0) {
+        currentRow.push(currentVal.trim());
+        if (currentRow.some(cell => cell !== "")) rows.push(currentRow);
+      }
+
+      if (rows.length < 2) return [];
+
+      const headers = rows[0].map(h => h.toLowerCase().trim());
+      const qIdx = headers.findIndex(h => h.includes("question") || h === "q");
+      const aIdx = headers.findIndex(h => h.includes("option a") || h === "a" || h === "opt_a");
+      const bIdx = headers.findIndex(h => h.includes("option b") || h === "b" || h === "opt_b");
+      const cIdx = headers.findIndex(h => h.includes("option c") || h === "c" || h === "opt_c");
+      const dIdx = headers.findIndex(h => h.includes("option d") || h === "d" || h === "opt_d");
+      const ansIdx = headers.findIndex(h => h.includes("answer") || h.includes("correct") || h === "ans");
+      const expIdx = headers.findIndex(h => h.includes("expl") || h.includes("sol"));
+
+      const parsedQuestions = [];
+      for (let r = 1; r < rows.length; r++) {
+        const row = rows[r];
+        const qText = row[qIdx >= 0 ? qIdx : 0];
+        const optA = row[aIdx >= 0 ? aIdx : 1];
+        const optB = row[bIdx >= 0 ? bIdx : 2];
+        const optC = row[cIdx >= 0 ? cIdx : 3];
+        const optD = row[dIdx >= 0 ? dIdx : 4];
+        const ansRaw = row[ansIdx >= 0 ? ansIdx : 5];
+        const expText = expIdx >= 0 ? row[expIdx] : "";
+
+        const norm = normalizeQuestion({
+          q: qText,
+          options: [optA || "", optB || "", optC || "", optD || ""],
+          answer: ansRaw,
+          explanation: expText
+        });
+        if (norm) parsedQuestions.push(norm);
+      }
+      return parsedQuestions;
+    }
+
+    function exportMasterPackJson() {
+      const pack = {
+        version: "2.0-web",
+        exportedAt: new Date().toISOString(),
+        mock_tests: state.mockTests,
+        pyq_papers: state.pyqPapers
+      };
+      const blob = new Blob([JSON.stringify(pack, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "master_pack.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("master_pack.json downloaded!", "success");
+    }
+
+    /**
+     * ============================================================================
+     * 11. PROFILE MODAL, CUSTOM CONFIRM DIALOG & TOAST SYSTEM
+     * ============================================================================
+     */
+    function updateProfileUI() {
+      const nameEl = document.getElementById("header-student-name");
+      if (nameEl) nameEl.textContent = state.profile.name || "Aspirant";
+    }
+
+    function openProfileModal() {
+      document.getElementById("profile-name-input").value = state.profile.name || "";
+      document.getElementById("profile-email-input").value = state.profile.email || "";
+      document.getElementById("profile-modal").classList.remove("hidden");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profile-modal").classList.add("hidden");
+    }
+
+    function saveProfile() {
+      const nameVal = document.getElementById("profile-name-input").value.trim() || "Aspirant";
+      const emailVal = document.getElementById("profile-email-input").value.trim();
+      state.profile = { name: nameVal, email: emailVal };
+      localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(state.profile));
+      updateProfileUI();
+      closeProfileModal();
+      renderCurrentRoute();
+      showToast(`Welcome, ${nameVal}! Profile saved.`, "success");
+    }
+
+    function showConfirmDialog(title, bodyText, confirmLabel, confirmBtnClass, onConfirm) {
+      const modal = document.getElementById("custom-modal");
+      document.getElementById("custom-modal-title").textContent = title;
+      document.getElementById("custom-modal-body").textContent = bodyText;
+      document.getElementById("custom-modal-icon").className =
+        "w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 text-lg";
+      document.getElementById("custom-modal-icon").innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i>`;
+
+      const actionsEl = document.getElementById("custom-modal-actions");
+      actionsEl.innerHTML = "";
+
+      const cancelBtn = document.createElement("button");
+      cancelBtn.className = "px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-300";
+      cancelBtn.textContent = "Cancel";
+      cancelBtn.onclick = () => modal.classList.add("hidden");
+
+      const okBtn = document.createElement("button");
+      okBtn.className = `px-5 py-2.5 rounded-xl ${confirmBtnClass} text-sm font-bold text-white`;
+      okBtn.textContent = confirmLabel;
+      okBtn.onclick = () => {
+        modal.classList.add("hidden");
+        if (typeof onConfirm === "function") onConfirm();
+      };
+
+      actionsEl.appendChild(cancelBtn);
+      actionsEl.appendChild(okBtn);
+      modal.classList.remove("hidden");
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+
+      let badgeClass = "bg-slate-800 border-slate-700 text-slate-100";
+      let iconHtml = `<i class="fa-solid fa-circle-info text-sky-400"></i>`;
+      if (type === "success") {
+        badgeClass = "bg-emerald-950/95 border-emerald-500/50 text-emerald-100";
+        iconHtml = `<i class="fa-solid fa-circle-check text-emerald-400"></i>`;
+      } else if (type === "warning") {
+        badgeClass = "bg-amber-950/95 border-amber-500/50 text-amber-100";
+        iconHtml = `<i class="fa-solid fa-triangle-exclamation text-amber-400"></i>`;
+      } else if (type === "error") {
+        badgeClass = "bg-rose-950/95 border-rose-500/50 text-rose-100";
+        iconHtml = `<i class="fa-solid fa-circle-xmark text-rose-400"></i>`;
+      }
+
+      toast.className = `pointer-events-auto rounded-2xl border ${badgeClass} p-3.5 shadow-2xl flex items-start gap-3 text-xs sm:text-sm font-medium transition-all duration-300`;
+      toast.innerHTML = `
+        <div class="mt-0.5 text-base shrink-0">${iconHtml}</div>
+        <div class="flex-1 leading-snug">${escapeHtml(message)}</div>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(-8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /**
+     * ============================================================================
+     * 12. INITIALIZATION ON PAGE LOAD
+     * ============================================================================
+     */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadAppState();
+      renderCurrentRoute();
+      // Silently attempt background sync with GitHub master_pack.json on startup
+      syncFromGitHub(true);
+    });
+  </script>
+</body>
+</html>
