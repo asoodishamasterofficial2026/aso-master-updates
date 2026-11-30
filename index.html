@@ -407,7 +407,7 @@
      */
     const ENABLE_PAYWALL = false; // 100% free access for launch; can be enabled later
     const LOCAL_PACK_URL = "./master_pack.json";
-    const REMOTE_PACK_URL = "https://asoodishamasterofficial2026.github.io/aso-master-updates/master_pack.json";
+    const REMOTE_PACK_URL = "https://raw.githubusercontent.com/asoodishamasterofficial2026/aso-master-updates/main/master_pack.json";
     const STORAGE_KEY = "aso_odisha_master_pro_v3";
 
     /**
@@ -1543,45 +1543,9 @@
                 Extracted directly from your uploaded OPSC ASO PYQ PDFs with verified answer keys, explanations &amp; official year-wise marking rules.
               </p>
             </div>
-            <button onclick="togglePyqExporter()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 text-xs font-extrabold flex items-center gap-2 self-start transition">
-              <i class="fa-solid fa-file-export"></i>
-              <span>PYQ Replacer &amp; master_pack.json</span>
-            </button>
-          </div>
-
-          <!-- Owner PYQ Replacer & master_pack.json Exporter Drawer -->
-          <div id="pyq-exporter-drawer" class="hidden rounded-2xl bg-slate-900 text-slate-100 p-5 border border-slate-700 space-y-4">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="text-sm sm:text-base font-extrabold text-amber-300">Owner Tool: Replace Any PYQ Slot &amp; Export master_pack.json</h3>
-                <p class="text-xs text-slate-400">Paste JSON array of questions to override any PYQ slot locally, or download the complete master_pack.json for GitHub.</p>
-              </div>
-              <button onclick="togglePyqExporter()" class="text-slate-400 hover:text-white p-1">
-                <i class="fa-solid fa-xmark"></i>
-              </button>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-300 mb-1">Target PYQ Slot</label>
-                <select id="exporter-slot-select" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-600 text-xs text-white">
-                  ${PYQ_SLOTS.map(p => `<option value="${p.id}">${p.id} — ${escapeHtml(p.title)}</option>`).join("")}
-                </select>
-              </div>
-              <div class="md:col-span-2 flex items-end gap-2 flex-wrap">
-                <button onclick="applyPyqSlotOverride()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
-                  Apply Override to Selected Slot
-                </button>
-                <button onclick="downloadMasterPackJson()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">
-                  <i class="fa-solid fa-download mr-1"></i>Download master_pack.json
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-bold text-slate-300 mb-1">JSON Question Array (Format: [{"s":"General Awareness","t":"Topic","q":"Question?","o":["A","B","C","D"],"a":0,"e":"Explanation"}])</label>
-              <textarea id="exporter-json-input" rows="4" placeholder='[{"s":"General Awareness","t":"Odisha GK","q":"Sample question?","o":["Opt A","Opt B","Opt C","Opt D"],"a":0,"e":"Reason"}]' class="w-full p-3 rounded-xl bg-slate-800 border border-slate-600 text-xs font-mono text-emerald-300 focus:outline-none"></textarea>
-            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold self-start">
+              Official Year-Wise Marking Rules
+            </span>
           </div>
 
           <!-- 9 Official Objective PYQ Cards -->
@@ -1840,55 +1804,9 @@
 
     /**
      * =========================================================================
-     * 9. PYQ REPLACER & HISTORY HELPERS
+     * 9. HISTORY & REVISION NOTEBOOK HELPERS
      * =========================================================================
      */
-    function togglePyqExporter() {
-      document.getElementById("pyq-exporter-drawer").classList.toggle("hidden");
-    }
-
-    function applyPyqSlotOverride() {
-      const slotId = document.getElementById("exporter-slot-select").value;
-      const rawText = document.getElementById("exporter-json-input").value.trim();
-      if (!rawText) {
-        showToast("Please paste a valid JSON array of questions first.", "error");
-        return;
-      }
-      try {
-        const parsed = JSON.parse(rawText);
-        if (!Array.isArray(parsed) || parsed.length === 0) {
-          throw new Error("JSON must be a non-empty array.");
-        }
-        state.customPacks[slotId] = parsed;
-        saveState();
-        renderCurrentTab();
-        showToast(`Replaced ${slotId} with ${parsed.length} real PYQ questions!`, "success");
-      } catch (err) {
-        showToast(`Invalid JSON format: ${err.message}`, "error");
-      }
-    }
-
-    function downloadMasterPackJson() {
-      const exportPayload = {
-        version: "2026.1",
-        updatedAt: new Date().toISOString(),
-        tests: {
-          ...EMBEDDED_REAL_PYQS,
-          ...state.customPacks
-        }
-      };
-      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: "application/json;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "master_pack.json";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast("master_pack.json downloaded (UTF-8 encoded).", "success");
-    }
-
     function clearHistory() {
       openConfirmModal("Clear Local Score History?", "This removes your saved attempt history from this browser.", () => {
         state.history = [];
